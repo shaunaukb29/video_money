@@ -1,0 +1,116 @@
+name: Build and Release Linux FootageFix Engine
+
+on:
+  push:
+    tags:
+      - "video-engine-v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (e.g. video-engine-v0.1.0)"
+        required: true
+        default: "video-engine-v0.1.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-release-linux-x86_64:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      FOOTAGEFIX_COMMIT: "3cdb49db2a41fdab7c03daf86c941d242476c39f"
+      REPO_URL: "https://github.com/lelanddutcher/video-file-repair.git"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install FFmpeg and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg build-essential pkg-config
+
+      - name: Clone and checkout pinned FootageFix commit
+        run: |
+          git clone "${REPO_URL}" engine/footagefix
+          git -C engine/footagefix checkout "${FOOTAGEFIX_COMMIT}"
+
+      - name: Build FootageFix CLI (release)
+        run: |
+          cargo build --release --manifest-path engine/footagefix/Cargo.toml -p footagefix
+
+      - name: Run FootageFix core unit smoke tests
+        run: |
+          cargo test --release --manifest-path engine/footagefix/Cargo.toml -p footagefix-core --lib
+
+      - name: Prepare release binary and verify CLI startup
+        run: |
+          mkdir -p dist
+          cp engine/footagefix/target/release/footagefix dist/footagefix-linux-x86_64
+          chmod +x dist/footagefix-linux-x86_64
+          ./dist/footagefix-linux-x86_64 --help
+          ./dist/footagefix-linux-x86_64 diagnose --help
+          ./dist/footagefix-linux-x86_64 fix --help
+
+      - name: Run genuine diagnosis and repair test on controlled damaged fixture
+        run: |
+          mkdir -p /tmp/ci_smoke
+          ffmpeg -y -hide_banner -loglevel error \
+            -f lavfi -i testsrc2=size=640x360:rate=30:duration=3 \
+            -f lavfi -i sine=frequency=440:sample_rate=48000:duration=3 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart \
+            /tmp/ci_smoke/healthy.mp4
+          python3 -c '
+          from pathlib import Path
+          data = Path("/tmp/ci_smoke/healthy.mp4").read_bytes()
+          Path("/tmp/ci_smoke/truncated.mp4").write_bytes(data[:int(len(data) * 0.70)])
+          '
+          ./dist/footagefix-linux-x86_64 --json diagnose /tmp/ci_smoke/truncated.mp4
+          ./dist/footagefix-linux-x86_64 --json fix /tmp/ci_smoke/truncated.mp4 \
+            --output /tmp/ci_smoke/repaired.mp4 --full-decode --force
+          ffprobe -v error -show_format -show_streams -of json /tmp/ci_smoke/repaired.mp4
+          ffmpeg -nostdin -v error -xerror -i /tmp/ci_smoke/repaired.mp4 -f null -
+
+      - name: Generate SHA256SUMS.txt and BUILD_INFO.txt
+        run: |
+          (cd dist && sha256sum footagefix-linux-x86_64 > SHA256SUMS.txt)
+          {
+            echo "footagefix_commit=${FOOTAGEFIX_COMMIT}"
+            echo "rustc_version=$(rustc --version)"
+            echo "cargo_version=$(cargo --version)"
+            echo "target=$(uname -s)-$(uname -m)"
+            echo "built_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > dist/BUILD_INFO.txt
+          cat dist/SHA256SUMS.txt
+          cat dist/BUILD_INFO.txt
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: footagefix-linux-x86_64
+          path: |
+            dist/footagefix-linux-x86_64
+            dist/SHA256SUMS.txt
+            dist/BUILD_INFO.txt
+
+      - name: Publish versioned GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="${{ inputs.release_tag }}"
+          fi
+          gh release delete "${TAG}" --yes 2>/dev/null || true
+          gh release create "${TAG}" \
+            dist/footagefix-linux-x86_64 \
+            dist/SHA256SUMS.txt \
+            dist/BUILD_INFO.txt \
+            --title "FootageFix Linux Engine (${TAG})" \
+            --notes "Linux x86-64 FootageFix CLI built from pinned commit ${FOOTAGEFIX_COMMIT}."

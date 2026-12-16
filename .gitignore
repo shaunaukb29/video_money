@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Cloned / compiled engines & release dist
+engine/
+bin/
+dist/
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Media and test fixtures (never commit media)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.dat
+*.DAT
+tests/fixtures/
+tmp/
+/tmp/
+
+# Logs and reports
+*.log
+.DS_Store
