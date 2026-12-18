@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from src.cleanup import cleanup_expired_jobs, cleanup_job
-from src.config import AppConfig
+from src.config import AppConfig, R2Config, UpstashConfig
 from src.engine_bootstrap import resolve_or_fetch_footagefix
 from src.storage import JobWorkspace, build_repaired_filename, sanitize_filename
 from src.validation import validate_uploaded_file, verify_binary_checksum
@@ -107,11 +107,14 @@ class TestValidationAndStorage(unittest.TestCase):
                 footagefix_release_url=None,
                 temp_root=Path(td),
                 max_upload_mb=100,
+                max_processing_mb=100,
                 job_ttl_minutes=60,
                 diagnose_timeout_seconds=30,
                 repair_timeout_seconds=300,
                 decode_timeout_seconds=180,
                 max_concurrent_jobs=2,
+                r2=R2Config(None, None, None, None),
+                upstash=UpstashConfig(None),
             )
             self.assertIsNone(resolve_or_fetch_footagefix(cfg_bad_hash))
 
@@ -123,11 +126,14 @@ class TestValidationAndStorage(unittest.TestCase):
                 footagefix_release_url="https://github.com/example/repo/releases/latest/download/footagefix",
                 temp_root=Path(td),
                 max_upload_mb=100,
+                max_processing_mb=100,
                 job_ttl_minutes=60,
                 diagnose_timeout_seconds=30,
                 repair_timeout_seconds=300,
                 decode_timeout_seconds=180,
                 max_concurrent_jobs=2,
+                r2=R2Config(None, None, None, None),
+                upstash=UpstashConfig(None),
             )
             self.assertIsNone(resolve_or_fetch_footagefix(cfg_unpinned))
 

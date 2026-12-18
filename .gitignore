@@ -28,6 +28,9 @@ tests/fixtures/
 tmp/
 /tmp/
 
+# Node / component build deps
+node_modules/
+
 # Logs and reports
 *.log
 .DS_Store

@@ -31,9 +31,9 @@ A public-facing Streamlit web application for diagnosing and repairing corrupted
 
 ## File-Size & Hosting Limitations
 
-- **Initial upload cap:** `150 MB` per file (configured in `.streamlit/config.toml` and `src/config.py` via `VIDEO_REPAIR_MAX_UPLOAD_MB`).
-- **Streamlit Community Cloud constraints:** Community Cloud enforces a 200 MB upload ceiling and ~2.7 GB RAM / 2 CPU cores. Multi-gigabyte videos are not supported in this single-node deployment; `MAX_CONCURRENT_JOBS` defaults to `2` to prevent out-of-memory errors.
-- **Linux deployment:** Hosting on Linux requires a Linux x86-64 `footagefix` binary (see `.github/workflows/build-engine.yml`). Set `FOOTAGEFIX_BIN` and `FOOTAGEFIX_SHA256` to enforce checksum verification at startup.
+- **Initial processing cap:** `100 MB` per file (configured in `.streamlit/config.toml` and `src/config.py` via `MAX_PROCESSING_MB`). When `UPSTASH_BLOB_TOKEN` is configured, direct browser-to-Upstash multipart uploads support up to `1024 MB` (main) and `200 MB` (reference) via `st.App` (`/api/upload`) without passing video bytes through Streamlit, subject to Upstash Free Tier limits (1 GB storage, 10 GB/month egress).
+- **Streamlit Community Cloud constraints:** Community Cloud enforces a 200 MB standard upload ceiling and ~2.7 GB RAM / 2 CPU cores. Multi-gigabyte videos are not supported in this single-node deployment; `MAX_CONCURRENT_JOBS` defaults to `1` to prevent out-of-memory errors.
+- **Linux deployment:** Hosting on Linux requires a Linux x86-64 `footagefix` binary (see `.github/workflows/build-engine.yml`). Set `FOOTAGEFIX_RELEASE_URL` (pinned release asset URL) and `FOOTAGEFIX_SHA256` (or `FOOTAGEFIX_BIN`) to enforce checksum verification at startup.
 
 ---
 
