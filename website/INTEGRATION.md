@@ -30,4 +30,4 @@ Create a separate Vercel project connected to the repository:
 - Output Directory: `dist`
 - Install Command: blank
 
-The `website/vercel.json` file applies noindex response headers and security headers. Keep these protections in place for the preview. Do not treat a successful Vercel deployment as the public product launch.
+The `website/vercel.json` file applies security headers. Substantive guide pages are indexable; the pre-release privacy, terms and license notices remain noindex in their page metadata. Do not describe the repair workspace as operational until the browser application is integrated and validated.

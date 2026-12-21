@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Revora's static, noindex preview website using only Python's stdlib."""
+"""Generate Revora's static public website using only Python's standard library."""
 from pathlib import Path
 from html import escape
 import shutil
@@ -17,15 +17,15 @@ NAV = [
 
 PAGES = {
     "/": {
-        "title": "Free Online Video Repair — Revora",
-        "description": "Revora is being built as a free video repair utility. Explore practical guides to damaged MP4 and MOV recordings while the repair workspace is prepared.",
-        "label": "A clearer path through damaged footage",
-        "h1": "A second chance for damaged footage.",
-        "lead": "Revora is being built as a free video repair utility for people facing corrupted, truncated or interrupted recordings. Start with clear guidance; the repair workspace is not live yet.",
+        "title": "Video Repair & Recovery Guides for Damaged MP4 and MOV | Revora",
+        "description": "Clear guidance for corrupted, truncated and interrupted MP4 and MOV videos. Understand common errors, preserve your original recording and learn what recovery may involve.",
+        "label": "Video repair and recovery guidance",
+        "h1": "Clear answers for damaged video files.",
+        "lead": "Revora is online with practical guidance for people dealing with corrupted, truncated or interrupted MP4 and MOV recordings. Explore the guides today while our free repair workspace is prepared for release.",
         "type": "home",
         "content": """<section class="section"><div class="wrap"><div class="section-heading"><span class="eyebrow">A practical approach</span><h2>Understand the problem before attempting recovery.</h2><p>Video damage can have different causes. A missing container index is not the same as missing video data, and a repair attempt should never be presented as a guarantee.</p></div><div class="card-grid"><article class="info-card"><span class="card-index">01</span><h3>Understand the damage</h3><p>Learn what common MP4 and MOV errors mean and what they do — and do not — tell you about the recording.</p></article><article class="info-card"><span class="card-index">02</span><h3>Know what may be needed</h3><p>Some structural recovery methods may require a healthy reference clip recorded with compatible camera settings.</p></article><article class="info-card"><span class="card-index">03</span><h3>Judge the result carefully</h3><p>A file that opens is not necessarily fully recovered. Verification matters, and limitations should be explained.</p></article></div></div></section>
-<section class="section section--flush-top"><div class="wrap"><div class="section-heading"><span class="eyebrow">Video repair guides</span><h2>Start with the issue you're seeing.</h2><p>These preview guides explain common structural problems without promising that every recording can be restored.</p></div><div class="guide-list"><a class="guide-link" href="/moov-atom-not-found/"><div><strong>“Moov atom not found”</strong><span>What the message means and why it appears.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/recover-interrupted-recording/"><div><strong>Recover an interrupted recording</strong><span>What can happen when recording stops unexpectedly.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/reference-video/"><div><strong>What is a reference video?</strong><span>When a healthy clip from the same camera may help.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/compatibility/"><div><strong>Formats and compatibility</strong><span>Why device names alone cannot guarantee recovery.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a></div></div></section>
-<section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The public repair workflow and its supported cases will be documented only after the final application has been tested.</p></div></div></section>""",
+<section class="section section--flush-top"><div class="wrap"><div class="section-heading"><span class="eyebrow">Practical recovery guides</span><h2>Start with the problem in front of you.</h2><p>Understand common video errors, what they reveal about a recording and which precautions can help protect the original file.</p></div><div class="guide-list"><a class="guide-link" href="/moov-atom-not-found/"><div><strong>“Moov atom not found”</strong><span>What the message means and why it appears.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/recover-interrupted-recording/"><div><strong>Recover an interrupted recording</strong><span>What can happen when recording stops unexpectedly.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/reference-video/"><div><strong>What is a reference video?</strong><span>When a healthy clip from the same camera may help.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/compatibility/"><div><strong>Formats and compatibility</strong><span>Why device names alone cannot guarantee recovery.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a></div></div></section>
+<section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Recovery advice without false promises.</h2><p>Different faults need different approaches. A missing container index may be recoverable when the encoded media remains intact; missing or overwritten footage cannot simply be recreated. We explain the distinction before making claims about what a tool can do.</p></div></div></section>""",
     },
     "/moov-atom-not-found/": {
         "title": "“Moov Atom Not Found” — What It Means | Revora",
@@ -37,7 +37,7 @@ PAGES = {
 <h2>Why might it be missing?</h2><p>Some recordings are not fully finalised until recording stops. If power is lost, a battery is removed, a device crashes or storage is interrupted, the final container index may not be written correctly. File copying or storage damage can also leave the container structure incomplete.</p>
 <h2>Does that mean the video is recoverable?</h2><p>Not necessarily. Recovery depends on whether the encoded media data is still present and whether enough information is available to rebuild a usable container. A damaged index and missing media payload are different problems. A repair attempt cannot recreate footage that was never written or has been overwritten.</p><div class="article-callout"><p><strong>Important:</strong> keep the original file unchanged. Work from a copy and avoid recording new footage onto the same storage card until you understand what happened.</p></div>
 <h2>When might a reference video be needed?</h2><p>Some recovery approaches need a healthy recording made by the same camera using compatible settings. The reference can help identify stream parameters; it does not contain the missing picture or sound from the damaged recording. See the <a href="/reference-video/">reference video guide</a> for practical matching advice.</p>
-<h2>What should you do next?</h2><ol><li>Make a separate copy of the damaged file and preserve the original.</li><li>Note the camera or device, recording mode and circumstances surrounding the interruption.</li><li>Check whether the file is truly empty or whether it contains data despite the playback error.</li><li>Use a repair method that explains its requirements and validates the resulting file.</li></ol><p>Revora's repair workspace is still being prepared. This preview page is informational and does not accept video uploads.</p>""",
+<h2>What should you do next?</h2><ol><li>Make a separate copy of the damaged file and preserve the original.</li><li>Note the camera or device, recording mode and circumstances surrounding the interruption.</li><li>Check whether the file is truly empty or whether it contains data despite the playback error.</li><li>Use a repair method that explains its requirements and validates the resulting file.</li></ol><p>Revora's free repair workspace is being prepared for release. This guide is available now; file uploads and automated repair are not enabled yet.</p>""",
     },
     "/recover-interrupted-recording/": {
         "title": "Recover an Interrupted Video Recording | Revora",
@@ -50,7 +50,7 @@ PAGES = {
 <h2>What can and cannot be reconstructed?</h2><p>If the video and audio data was written successfully but the file's index was not finalised, a structural repair may be possible. If parts of the encoded media were never recorded, overwritten or physically damaged, software cannot reliably recreate the missing original content.</p><p>A generated file should also be checked beyond whether it simply opens. Duration, track presence, audio/video synchronisation and full playback are all relevant to judging the result.</p>
 <div class="article-callout"><p><strong>Do not format the card just because the camera prompts you to.</strong> Formatting or continued use can make later recovery harder, especially when the underlying issue is storage-related.</p></div>
 <h2>Will a reference recording help?</h2><p>Sometimes. Certain structural recovery methods need a healthy clip from the same camera and compatible recording settings. A reference is not a replacement for the damaged clip; it cannot supply the missing scenes. Read <a href="/reference-video/">how to choose a reference video</a>.</p>
-<h2>Revora status</h2><p>The Revora repair workspace is not live in this preview. We will publish its supported cases and processing details after the application has completed validation. This page is guidance only and does not provide a recovery service.</p>""",
+<h2>Revora status</h2><p>Revora's free repair workspace is being prepared for release. This guide explains the recovery considerations; it does not currently process or repair files.</p>""",
     },
     "/reference-video/": {
         "title": "What Is a Video Repair Reference File? | Revora",
@@ -63,22 +63,21 @@ PAGES = {
 <h2>How long should the reference be?</h2><p>A short, normally completed clip is often sufficient for identifying stream configuration. It should contain the same type of video and audio streams as the damaged recording. Avoid using a reference that is itself corrupted or only partially recorded.</p>
 <div class="article-callout"><p><strong>Keep the files separate.</strong> Label the damaged recording and the healthy reference clearly. Never overwrite the original damaged file with a reference clip or a repaired output.</p></div>
 <h2>Common reference-video mistakes</h2><ul><li>Using a clip from a different camera model or recording mode.</li><li>Matching resolution but not codec, frame rate or HDR settings.</li><li>Providing another damaged or incomplete recording.</li><li>Assuming the reference contains or can recreate missing footage.</li></ul>
-<h2>Will every repair need a reference?</h2><p>No. The need for a reference depends on the damage pattern and the recovery method. Some container repairs may not need one; other index-reconstruction approaches may depend on a compatible sample. The application should explain this requirement before attempting a repair.</p><p>Revora's repair workspace is still in development. This preview does not accept uploads.</p>""",
+<h2>Will every repair need a reference?</h2><p>No. The need for a reference depends on the damage pattern and the recovery method. Some container repairs may not need one; other index-reconstruction approaches may depend on a compatible sample. The application should explain this requirement before attempting a repair.</p><p>Revora's free repair workspace is being prepared for release. This guide is available now; uploads are not enabled yet.</p>""",
     },
     "/how-it-works/": {
-        "title": "How Revora Video Repair Is Intended to Work | Revora",
-        "description": "A preview of Revora's intended video repair workflow: inspect a damaged recording, understand recovery requirements, attempt repair and verify the output.",
-        "label": "The intended workflow",
-        "h1": "How Revora is intended to work",
-        "lead": "The planned experience is designed to make each stage understandable: inspect the file, explain the recovery path, attempt repair and report what validation can actually confirm.",
-        "content": """<div class="preview-notice"><strong>Workflow preview:</strong> the repair application is not live yet. The steps below describe the intended product experience; final behaviour and supported cases will be documented after release validation.</div>
-<h2>1. Inspect the recording</h2><p>The first step is to check whether the uploaded file is a supported video container and inspect the structure that remains. A diagnosis should distinguish a healthy file, a potentially repairable structure, a case that may need a reference clip and a case where no safe recovery method is available.</p>
-<h2>2. Explain the recovery requirements</h2><p>Before a repair attempt, the tool should explain the likely issue, the proposed method and whether a compatible healthy reference recording is needed. The goal is to help people understand what will happen rather than presenting every damaged file as recoverable.</p>
-<h2>3. Attempt a bounded repair</h2><p>When a supported recovery method is available, the application should work on a separate copy and preserve the original. It should provide clear failure handling for unsupported inputs, incompatible references, timeouts and interrupted jobs.</p>
-<h2>4. Verify the result</h2><p>A successful command is not enough to prove that a recording is fully recovered. The output should be inspected for container and track information and checked for decodable media. Any remaining errors, missing tracks or uncertainty should be reflected in the result label.</p>
-<h2>5. Explain limitations and next steps</h2><p>Some damage cannot be repaired by reconstructing container metadata. If essential encoded data is absent or corrupted, a tool should say so plainly. Results should distinguish full validation, partial validation and inconclusive verification.</p>
-<div class="article-callout"><p><strong>Our standard:</strong> preserve the source, attempt only a supported operation, verify the output independently and describe uncertainty clearly.</p></div>
-<h2>What is available today?</h2><p>This site is currently a noindex preview containing educational content. It does not provide a working upload or repair interface.</p>""",
+        "title": "How Video Repair Works: Diagnose, Repair and Verify | Revora",
+        "description": "Learn the stages of video repair, from inspecting MP4 and MOV structure to identifying damage, choosing a recovery method and checking the output.",
+        "label": "Video repair explained",
+        "h1": "How does video repair work?",
+        "lead": "Video repair starts by identifying what is damaged. The right recovery path depends on whether the problem is a missing container index, an interrupted write, a truncated stream or missing media data.",
+        "content": """<h2>1. Inspect the file structure</h2><p>MP4 and MOV recordings contain track information, timing data and encoded audio or video samples. An inspection checks which parts of that structure are present and whether the file can be parsed. A playback error alone does not explain exactly what is damaged.</p>
+<h2>2. Identify the type of damage</h2><p>A missing or incomplete container index is different from a truncated media stream. Some recordings are left unfinished when power or storage is interrupted; others may contain damaged or missing encoded data. The distinction matters because a structural repair cannot recreate video frames that were never written or have been overwritten.</p>
+<h2>3. Choose a recovery method</h2><p>The method should match the diagnosed problem. Some container-level repairs can be attempted without a reference file. Other reconstruction approaches may need a healthy recording from the same camera and compatible settings to identify stream parameters.</p>
+<h2>4. Verify the output</h2><p>A successful repair command is not proof that a video is fully recovered. The resulting file should be checked for container structure, expected tracks, duration and decodable audio and video. Where possible, the output should also be played through to check for missing sections or synchronisation problems.</p>
+<h2>5. Preserve the original</h2><p>Recovery should be attempted on a copy, not by overwriting the only damaged recording. Keep the original unchanged and retain any healthy reference clip separately.</p>
+<div class="article-callout"><p><strong>Important:</strong> no repair method can guarantee recovery. The result depends on which data remains in the damaged recording and whether a suitable recovery method exists.</p></div>
+<h2>Revora's repair workspace</h2><p>Revora's free repair workspace is being prepared for release. The guidance on this page is available now; automated file inspection and repair are not enabled yet.</p>""",
     },
     "/compatibility/": {
         "title": "Video Repair Format and Device Compatibility | Revora",
@@ -87,25 +86,26 @@ PAGES = {
         "h1": "Formats, devices and compatibility",
         "lead": "A video file's extension or camera brand is not enough to predict whether it can be repaired. The container, codecs, recording settings and exact damage pattern all matter.",
         "content": """<h2>Initial format focus</h2><p>The current project baseline targets MP4 and MOV container repair. This should not be interpreted as a promise that every MP4 or MOV file — or every device that creates them — can be recovered.</p>
-<table class="status-table"><thead><tr><th>Area</th><th>Preview status</th></tr></thead><tbody><tr><td>MP4 / MOV containers</td><td>Initial target formats; individual repair cases require validation.</td></tr><tr><td>Other containers</td><td>Not confirmed for the first release.</td></tr><tr><td>Specific camera models</td><td>No model-level guarantee is published on this preview site.</td></tr><tr><td>Damage patterns</td><td>Must be tested separately; successful truncation repair does not prove missing-index recovery.</td></tr></tbody></table>
+<table class="status-table"><thead><tr><th>Area</th><th>What is currently established</th></tr></thead><tbody><tr><td>MP4 / MOV containers</td><td>Initial target formats; individual repair cases require validation.</td></tr><tr><td>Other containers</td><td>Not confirmed for the first release.</td></tr><tr><td>Specific camera models</td><td>We do not publish model-level guarantees without scenario-specific evidence.</td></tr><tr><td>Damage patterns</td><td>Must be tested separately; successful truncation repair does not prove missing-index recovery.</td></tr></tbody></table>
 <h2>Why the camera model is not the whole story</h2><p>The same camera can create different media streams depending on resolution, frame rate, codec, bit depth, HDR mode, audio settings and firmware. Two files can both end in <code>.MP4</code> while having different internal structures.</p>
 <h2>What compatibility evidence should include</h2><p>A useful compatibility claim should identify the actual device and recording mode, the original file type, the damage introduced or observed, whether a reference was used, the repair result and how the output was independently checked. Synthetic test files are useful for controlled testing but should not be described as proof of real-camera compatibility.</p>
 <h2>Unsupported and unverified cases</h2><p>Zero-byte files, deleted-file recovery, physically damaged storage and missing encoded media are different problems from rebuilding a damaged MP4/MOV index. They should not be implied to be supported unless separately implemented and validated.</p>
 <div class="article-callout"><p><strong>We will publish compatibility by tested scenario, not by marketing category.</strong> A brand name alone is not evidence that every model or recording mode works.</p></div>
-<h2>Compatibility updates</h2><p>This is a preview page. The public compatibility matrix will be updated only when the corresponding test evidence is available in the release documentation.</p>""",
+<h2>Compatibility updates</h2><p>A model-by-model compatibility matrix will be published only when the corresponding device, recording mode and damage scenario have been tested and documented.</p>""",
     },
     "/about/": {
-        "title": "About Revora — A Free Video Recovery Utility | Revora",
-        "description": "Learn about Revora's goal: make video recovery more understandable with clear diagnostics, careful repair attempts and honest validation.",
-        "label": "Why Revora is being built",
+        "title": "About Revora: Free Video Repair and Recovery | Revora",
+        "description": "Revora is a free video repair project focused on clear guidance, careful recovery methods and honest explanations of what damaged footage may be possible to restore.",
+        "label": "About Revora",
         "h1": "Video recovery should be clear, not mysterious.",
-        "lead": "Revora is being built around a simple idea: people with damaged footage deserve an honest explanation of what may be wrong, what can be attempted and what the result actually proves.",
+        "lead": "Revora is a free video-repair project focused on helping people understand damaged footage, protect their original recordings and make informed recovery decisions.",
         "content": """<h2>A focused utility</h2><p>When an important recording will not open, people often have little information beyond an error message. Revora is intended to provide a focused first step for supported MP4 and MOV recovery scenarios, without registration or payment barriers.</p>
 <h2>Useful outcomes over impressive promises</h2><p>Not every damaged recording can be recovered. A missing container index may sometimes be rebuilt when the media data remains intact; missing or overwritten footage cannot be recreated simply by changing the container. The product should explain that difference clearly.</p>
 <h2>Evidence before broad claims</h2><p>Device and damage-pattern support should be based on reproducible tests. We aim to describe the exact conditions tested, whether a healthy reference was required and how a repaired output was validated.</p>
-<h2>Where the project stands</h2><p>Revora's website and repair workspace are being prepared. This version is a preview for content and design review, not an active recovery service.</p>""",
+<h2>Where the project stands</h2><p>Revora's website and recovery guides are online. The free browser-based repair workspace is being prepared for release and will be opened after the supported workflows have been validated.</p>""",
     },
     "/privacy/": {
+        "index": False,
         "title": "Privacy Preview — Revora",
         "description": "Privacy information for the Revora website preview. The repair workspace is not active and this preview does not accept video uploads.",
         "label": "Privacy information",
@@ -117,6 +117,7 @@ PAGES = {
 <h2>Contact and questions</h2><p>A verified contact channel and the final privacy terms will be added before the public repair service is launched. This preview intentionally does not publish an unverified privacy or “processed locally” claim.</p>""",
     },
     "/terms/": {
+        "index": False,
         "title": "Terms Preview — Revora",
         "description": "Temporary terms notice for the Revora website preview. The repair service is not live and no video uploads are accepted.",
         "label": "Service terms",
@@ -128,6 +129,7 @@ PAGES = {
 <h2>Accuracy of information</h2><p>The guide content is general information, not a guarantee that a particular video can be repaired. Recovery depends on the condition and structure of the source recording.</p>""",
     },
     "/licenses/": {
+        "index": False,
         "title": "Third-Party Licenses Preview — Revora",
         "description": "A preview notice for Revora's third-party license inventory. Final shipped application dependencies and notices will be documented before launch.",
         "label": "Third-party notices",
@@ -151,31 +153,32 @@ def header(path: str) -> str:
         current = ' aria-current="page"' if path == href else ""
         nav_items.append(f'<a href="{href}"{current}>{escape(label)}</a>')
     return f'''<a class="skip-link" href="#main">Skip to content</a>
-<div class="preview-bar"><strong>Website preview</strong> · The repair workspace is not live yet. No video uploads are accepted.</div>
+<div class="preview-bar"><strong>Revora is online</strong> · Explore practical video-recovery guidance. The free repair workspace is being prepared for release.</div>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Revora home">{icon_svg()}<span class="brand-name">Revora</span></a>
 <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true">☰</span><span>Menu</span></button>
 <nav class="site-nav" id="primary-navigation" data-site-nav>{''.join(nav_items)}</nav></div></header>'''
 
 
 def footer() -> str:
-    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>A free video repair utility in development. Clear explanations, careful recovery attempts and honest outcomes.</p></div><div class="footer-col"><h2>Explore</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/privacy/">Privacy preview</a><a href="/terms/">Terms preview</a><a href="/licenses/">Third-party licenses</a></div></div><div class="footer-bottom"><span>© 2026 Revora. Website preview.</span><span>Recovery depends on the condition of the original recording.</span></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>Free video-recovery guidance for damaged MP4 and MOV recordings. Clear explanations, careful methods and honest outcomes.</p></div><div class="footer-col"><h2>Explore</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/privacy/">Privacy information</a><a href="/terms/">Terms information</a><a href="/licenses/">Third-party licenses</a></div></div><div class="footer-bottom"><span>© 2026 Revora. Video repair and recovery guidance.</span><span>Recovery depends on the condition of the original recording.</span></div></div></footer>'''
 
 
 def page_html(path: str, page: dict) -> str:
     canonical = BASE_URL + (path if path == "/" else path)
     title = escape(page["title"])
     desc = escape(page["description"])
+    robots_directive = "index, follow" if page.get("index", True) else "noindex, nofollow, noarchive"
     if page.get("type") == "home":
-        main = f'''<main id="main"><section class="home-hero"><div class="wrap hero-grid"><div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="hero-copy">{escape(page['lead'])}</p><div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2m0 3.5h.01" stroke-linecap="round"/></svg><span><strong>Preview, not a live repair tool.</strong> The upload and recovery workspace is still being prepared. This site currently provides guidance only.</span></div></div><div class="hero-art"><svg class="reel-large" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#B43F68"/><g fill="#FBE8EF"><circle cx="32" cy="15" r="7"/><circle cx="15" cy="32" r="7"/><circle cx="49" cy="32" r="7"/><circle cx="32" cy="49" r="7"/><circle cx="32" cy="32" r="5"/></g></svg><span class="art-caption">Understand · Recover · Verify</span></div></div></section>{page['content']}</main>'''
+        main = f'''<main id="main"><section class="home-hero"><div class="wrap hero-grid"><div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="hero-copy">{escape(page['lead'])}</p><div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2m0 3.5h.01" stroke-linecap="round"/></svg><span><strong>Guides are available now.</strong> The free repair workspace is being prepared for release; video uploads are not enabled yet.</span></div></div><div class="hero-art"><svg class="reel-large" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#B43F68"/><g fill="#FBE8EF"><circle cx="32" cy="15" r="7"/><circle cx="15" cy="32" r="7"/><circle cx="49" cy="32" r="7"/><circle cx="32" cy="49" r="7"/><circle cx="32" cy="32" r="5"/></g></svg><span class="art-caption">Understand · Recover · Verify</span></div></div></section>{page['content']}</main>'''
     else:
-        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Related guides"><h2>Related guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">The intended workflow</a></aside></div></main>'''
+        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Related guides"><h2>Related guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How video repair works</a></aside></div></main>'''
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="robots" content="{robots_directive}">
+  <meta name="googlebot" content="{robots_directive}">
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{escape(canonical)}">
@@ -210,9 +213,23 @@ def main() -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(page_html(path, page), encoding="utf-8")
     (DIST / "404.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page not found | Revora</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css"></head><body>{header('')}<main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">404 · Page not found</span><h1>We couldn't find that page.</h1><p class="lead">The address may have changed or the page may not exist. Head back to the Revora homepage to continue browsing.</p><p class="return-link"><a href="/">Return to Revora</a></p></div></section></main>{footer()}</body></html>''', encoding="utf-8")
-    # A staging preview must not submit draft/noindex URLs to search engines.
-    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# Preview environment: pages carry a noindex directive.\n# Add a sitemap directive only when launch approval removes the noindex tags.\n", encoding="utf-8")
-    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <!-- Intentionally empty while this preview is noindex. Populate with approved canonical URLs before launch. -->\n</urlset>\n', encoding="utf-8")
+    # Publish only substantive, useful pages. Incomplete legal placeholders remain noindex.
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + BASE_URL + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    sitemap_urls = []
+    for path, page in PAGES.items():
+        if page.get("index", True):
+            loc = BASE_URL + path
+            sitemap_urls.append(f"  <url><loc>{escape(loc)}</loc></url>")
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(sitemap_urls)
+        + "\n</urlset>\n"
+    )
+    (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     print(f"Generated {len(PAGES)} static pages in {DIST}")
 
 

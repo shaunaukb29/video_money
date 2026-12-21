@@ -1,17 +1,25 @@
-# Revora website foundation
+# Revora website
 
-This directory is a standalone, static website preview. It is intentionally separate from the existing Streamlit application at the repository root. It contains no upload flow and does not integrate the old server-side repair app.
+This is Revora's public static website: a live set of video-recovery guides and project information, with the free browser-based repair workspace being prepared for release. The site does not currently accept video uploads or perform repairs.
 
-## Current status
+## Routes
 
-- 10 static routes are generated into `dist/` from `build_site.py`.
-- The entire preview is `noindex, nofollow` in page metadata and Vercel response headers.
-- The sitemap is intentionally empty until launch approval removes the noindex directives.
-- The privacy and terms pages are temporary preview notices, not final legal policies.
-- The canonical host is currently set to `https://revora.vercel.app`; update `BASE_URL` in `build_site.py` and regenerate all pages when the final custom domain is selected.
-- The supplied original Revora logo is retained at `assets/revora-logo-original.png`. The website currently uses a simple vector film-reel mark and live text wordmark so it renders crisply at small sizes.
+The generator creates ten static routes in `dist/`:
 
-## Local preview
+- `/`
+- `/moov-atom-not-found/`
+- `/recover-interrupted-recording/`
+- `/reference-video/`
+- `/how-it-works/`
+- `/compatibility/`
+- `/about/`
+- `/privacy/`
+- `/terms/`
+- `/licenses/`
+
+The homepage and substantive guidance pages are indexable. The privacy, terms and licenses pages are temporary pre-release notices and remain `noindex` until replaced with complete, reviewed documents.
+
+## Local build
 
 From this directory:
 
@@ -22,29 +30,24 @@ python3 -m http.server 4173 --directory dist
 
 Open `http://localhost:4173`.
 
-## Deploy to Vercel
+## Vercel
 
-Create a separate Vercel project connected to this repository and set:
+- Root Directory: `website`
+- Framework Preset: Other
+- Build Command: leave blank (generated static HTML is committed in `dist/`)
+- Output Directory: `dist`
+- Install Command: leave blank
 
-- **Root Directory:** `website`
-- **Framework Preset:** Other
-- **Build Command:** leave blank (the generated static HTML in `dist/` is already committed)
-- **Output Directory:** `dist`
-- **Install Command:** leave blank
+The Vercel configuration retains security headers but does not apply a site-wide `X-Robots-Tag: noindex`. Indexability is controlled per-page by the generated robots meta tags.
 
-Deploy as a preview while the `noindex` safeguards remain. Do not submit this preview to Search Console or treat it as the public product launch.
+## Before enabling the repair workspace
 
-## Before public indexing / launch
+1. Integrate the finished browser repair application.
+2. Reconcile capability claims with the actual evidence ledger and release tests.
+3. Complete the privacy and network audit, then replace the pre-release privacy notice.
+4. Complete the software licensing review and publish the final inventory.
+5. Publish complete terms and verified contact details.
+6. Test the user journey, mobile layout, accessibility, performance and failure handling.
+7. Update relevant copy to describe only verified, available functionality.
 
-1. Integrate the final browser-based repair application and verify the end-to-end workflow.
-2. Reconcile device/format/damage claims with the final evidence ledger.
-3. Complete the privacy/network audit and publish a real privacy notice.
-4. Complete the licensing review and publish required notices.
-5. Finalise terms, contact details and custom-domain decision.
-6. Review and approve all content claims.
-7. Change the canonical base URL to the final domain.
-8. Remove the noindex tags and `X-Robots-Tag` header only after approval.
-9. Populate `sitemap.xml` with only canonical, indexable, successful routes and add its URL to `robots.txt`.
-10. Run a final crawl, accessibility check, link check and deployment test.
-
-The site deliberately does not contain fabricated tool functionality, upload controls, testimonials, reviews, or claims that files are processed locally.
+The current site does not contain fake upload controls, simulated repair results, fabricated testimonials or claims that files are processed locally.
