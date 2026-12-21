@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>How Revora Video Repair Is Intended to Work | Revora</title>
+  <meta name="description" content="A preview of Revora&#x27;s intended video repair workflow: inspect a damaged recording, understand recovery requirements, attempt repair and verify the output.">
+  <link rel="canonical" href="https://revora.vercel.app/how-it-works/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Revora">
+  <meta property="og:title" content="How Revora Video Repair Is Intended to Work | Revora">
+  <meta property="og:description" content="A preview of Revora&#x27;s intended video repair workflow: inspect a damaged recording, understand recovery requirements, attempt repair and verify the output.">
+  <meta property="og:url" content="https://revora.vercel.app/how-it-works/">
+  <meta property="og:image" content="https://revora.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://revora.vercel.app/assets/og-image.png">
+  <meta name="theme-color" content="#fcfaf9">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="preview-bar"><strong>Website preview</strong> · The repair workspace is not live yet. No video uploads are accepted.</div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Revora home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#B43F68"/><circle cx="32" cy="32" r="21" fill="#FFE7EF"/><g fill="#B43F68"><circle cx="32" cy="18" r="5.5"/><circle cx="18" cy="32" r="5.5"/><circle cx="46" cy="32" r="5.5"/><circle cx="32" cy="46" r="5.5"/><circle cx="32" cy="32" r="4.2"/></g></svg><span class="brand-name">Revora</span></a>
+<button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true">☰</span><span>Menu</span></button>
+<nav class="site-nav" id="primary-navigation" data-site-nav><a href="/how-it-works/" aria-current="page">How it works</a><a href="/compatibility/">Compatibility</a><a href="/about/">About</a></nav></div></header><main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> The intended workflow</div><span class="eyebrow">The intended workflow</span><h1>How Revora is intended to work</h1><p class="lead">The planned experience is designed to make each stage understandable: inspect the file, explain the recovery path, attempt repair and report what validation can actually confirm.</p></div></section><div class="wrap article-layout"><article class="article-body"><div class="preview-notice"><strong>Workflow preview:</strong> the repair application is not live yet. The steps below describe the intended product experience; final behaviour and supported cases will be documented after release validation.</div>
+<h2>1. Inspect the recording</h2><p>The first step is to check whether the uploaded file is a supported video container and inspect the structure that remains. A diagnosis should distinguish a healthy file, a potentially repairable structure, a case that may need a reference clip and a case where no safe recovery method is available.</p>
+<h2>2. Explain the recovery requirements</h2><p>Before a repair attempt, the tool should explain the likely issue, the proposed method and whether a compatible healthy reference recording is needed. The goal is to help people understand what will happen rather than presenting every damaged file as recoverable.</p>
+<h2>3. Attempt a bounded repair</h2><p>When a supported recovery method is available, the application should work on a separate copy and preserve the original. It should provide clear failure handling for unsupported inputs, incompatible references, timeouts and interrupted jobs.</p>
+<h2>4. Verify the result</h2><p>A successful command is not enough to prove that a recording is fully recovered. The output should be inspected for container and track information and checked for decodable media. Any remaining errors, missing tracks or uncertainty should be reflected in the result label.</p>
+<h2>5. Explain limitations and next steps</h2><p>Some damage cannot be repaired by reconstructing container metadata. If essential encoded data is absent or corrupted, a tool should say so plainly. Results should distinguish full validation, partial validation and inconclusive verification.</p>
+<div class="article-callout"><p><strong>Our standard:</strong> preserve the source, attempt only a supported operation, verify the output independently and describe uncertainty clearly.</p></div>
+<h2>What is available today?</h2><p>This site is currently a noindex preview containing educational content. It does not provide a working upload or repair interface.</p></article><aside class="article-aside" aria-label="Related guides"><h2>Related guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">The intended workflow</a></aside></div></main><footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#B43F68"/><circle cx="32" cy="32" r="21" fill="#FFE7EF"/><g fill="#B43F68"><circle cx="32" cy="18" r="5.5"/><circle cx="18" cy="32" r="5.5"/><circle cx="46" cy="32" r="5.5"/><circle cx="32" cy="46" r="5.5"/><circle cx="32" cy="32" r="4.2"/></g></svg><span class="brand-name">Revora</span></a><p>A free video repair utility in development. Clear explanations, careful recovery attempts and honest outcomes.</p></div><div class="footer-col"><h2>Explore</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/privacy/">Privacy preview</a><a href="/terms/">Terms preview</a><a href="/licenses/">Third-party licenses</a></div></div><div class="footer-bottom"><span>© 2026 Revora. Website preview.</span><span>Recovery depends on the condition of the original recording.</span></div></div></footer></body>
+</html>

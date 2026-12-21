@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Preview environment: pages carry a noindex directive.
+# Add a sitemap directive only when launch approval removes the noindex tags.
