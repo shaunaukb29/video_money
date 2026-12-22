@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://revora.vercel.app/sitemap.xml
+Sitemap: https://revora-tech.vercel.app/sitemap.xml

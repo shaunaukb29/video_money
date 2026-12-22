@@ -1,53 +1,40 @@
 # Revora website
 
-This is Revora's public static website: a live set of video-recovery guides and project information, with the free browser-based repair workspace being prepared for release. The site does not currently accept video uploads or perform repairs.
+Static, crawlable product website and public recovery evidence library for Revora. This site is separate from the legacy Streamlit app at the repository root. The browser-based repair engine is developed separately and is not integrated into this site yet; no simulated upload form is shown.
 
-## Routes
+## Indexable routes
 
-The generator creates ten static routes in `dist/`:
-
-- `/`
+- `/` — homepage
 - `/moov-atom-not-found/`
 - `/recover-interrupted-recording/`
 - `/reference-video/`
 - `/how-it-works/`
 - `/compatibility/`
 - `/about/`
-- `/privacy/`
-- `/terms/`
-- `/licenses/`
+- `/recovery-evidence/`
 
-The homepage and substantive guidance pages are indexable. The privacy, terms and licenses pages are temporary pre-release notices and remain `noindex` until replaced with complete, reviewed documents.
+Temporary legal/notice routes `/privacy/`, `/terms/` and `/licenses/` remain noindex pending final reviews.
 
-## Local build
-
-From this directory:
+## Build locally
 
 ```bash
 python3 build_site.py
 python3 -m http.server 4173 --directory dist
 ```
 
-Open `http://localhost:4173`.
-
 ## Vercel
 
 - Root Directory: `website`
 - Framework Preset: Other
-- Build Command: leave blank (generated static HTML is committed in `dist/`)
+- Build Command: blank
 - Output Directory: `dist`
-- Install Command: leave blank
+- Install Command: blank
+- Include files outside root: OFF
 
-The Vercel configuration retains security headers but does not apply a site-wide `X-Robots-Tag: noindex`. Indexability is controlled per-page by the generated robots meta tags.
+The canonical host is `https://revora-tech.vercel.app`. Update `BASE_URL` and regenerate pages if the production hostname changes.
 
-## Before enabling the repair workspace
+## Evidence and limitations
 
-1. Integrate the finished browser repair application.
-2. Reconcile capability claims with the actual evidence ledger and release tests.
-3. Complete the privacy and network audit, then replace the pre-release privacy notice.
-4. Complete the software licensing review and publish the final inventory.
-5. Publish complete terms and verified contact details.
-6. Test the user journey, mobile layout, accessibility, performance and failure handling.
-7. Update relevant copy to describe only verified, available functionality.
+`recovery-evidence.html` is the human-readable evidence page. `data/recovery-evidence.json` is a curated, machine-readable summary of the user-supplied development evidence. Camera damage tests are controlled fault injections on healthy originals; no naturally field-corrupted recordings have been tested. Browser verification sampled frames and is never described as complete full-file validation. Synthetic large-file benchmarks are not camera-compatibility tests.
 
-The current site does not contain fake upload controls, simulated repair results, fabricated testimonials or claims that files are processed locally.
+No paid file-size tiers are planned. This is not an unlimited-capacity claim: browser storage, available memory, device resources, export support and file format affect practical limits.

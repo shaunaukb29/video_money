@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0-public-curated",
+  "generated_at": "2026-12-22",
+  "engine_branch": "experiment/browser-opfs-wasm",
+  "footagefix_commit": "3cdb49db2a41fdab7c03daf86c941d242476c39f",
+  "test_environment": {
+    "os": "macOS 26.6.2 (Build 25G83)",
+    "hardware": "Apple M2, 8 cores, 8 GiB RAM",
+    "browser": "Headless Chromium 160.0.8195.19",
+    "cross_origin_isolated": true,
+    "ffmpeg_ffprobe": "9.0.2",
+    "rustc": "1.100.1",
+    "wasm_pack": "0.15.2"
+  },
+  "global_disclosures": [
+    "All damaged camera cases are controlled fault injections applied to disposable copies of healthy originals.",
+    "No naturally field-corrupted recordings have been tested.",
+    "Every result applies only to the exact tested file and encoding configuration, not an entire device model line.",
+    "WebCodecs verification sampled 4–12 keyframe-aligned frames and is not full-file proof of playback integrity."
+  ],
+  "records": [
+    {
+      "id": "canon_6d_missing_moov",
+      "device": "Canon EOS 6D",
+      "authentic_device_recording": true,
+      "damage": "Atom-aware moov removal",
+      "reference_required": true,
+      "reference_type": "Independent same-model clip (mvi_9113.mov)",
+      "method": "generic_scan",
+      "status": "partially_recovered",
+      "input_bytes": 19383100,
+      "output_bytes": 19585648,
+      "duration_seconds": 0.234,
+      "tracks": "3 tracks rebuilt: video, PCM audio, metadata/timecode",
+      "ffmpeg": {
+        "exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 10,
+        "status": "partially_validated"
+      },
+      "test_id": "canon_6d_missing_moov",
+      "source": "https://samples.ffmpeg.org/mov/canon_6d/mvi_9112.mov",
+      "sha256": {
+        "original": "180778393f0ed01cbda59d0215b6bf46f77eaa481e2a804329554f20c8b91f78",
+        "damaged": "08a29127e23b4841f6ffa5040505b6635d3b7b78e053c39e348100022682e164",
+        "output": "4db6fc78894127b8dec573c629022534660c7e4abb65140e60cabe1b9934d377"
+      }
+    },
+    {
+      "id": "canon_6d_trunc_mild",
+      "device": "Canon EOS 6D",
+      "authentic_device_recording": true,
+      "damage": "Mild EOF truncation; first 92% retained",
+      "reference_required": false,
+      "reference_type": "None",
+      "method": "remux",
+      "status": "partially_recovered",
+      "input_bytes": 17900259,
+      "output_bytes": 18421232,
+      "frames_missing_at_end": 12,
+      "ffmpeg": {
+        "exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 10,
+        "status": "partially_validated"
+      },
+      "test_id": "canon_6d_trunc_mild",
+      "sha256": {
+        "original": "180778393f0ed01cbda59d0215b6bf46f77eaa481e2a804329554f20c8b91f78",
+        "damaged": "3ae6aa1a1a7b93c448f6b8b10c39e5a327fa83b59d25c690a7036493e97a891d",
+        "output": "3995e6206d18e1f0838791c251cbecd789d16aff97270ec022d7b50ad3ab684d"
+      }
+    },
+    {
+      "id": "canon_6d_trunc_moderate",
+      "device": "Canon EOS 6D",
+      "authentic_device_recording": true,
+      "damage": "Moderate EOF truncation; first 70% retained",
+      "reference_required": false,
+      "reference_type": "None",
+      "method": "remux",
+      "status": "partially_recovered",
+      "input_bytes": 13619762,
+      "output_bytes": 14002064,
+      "frames_missing_at_end": 39,
+      "ffmpeg": {
+        "exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 10,
+        "status": "partially_validated"
+      },
+      "test_id": "canon_6d_trunc_moderate",
+      "sha256": {
+        "original": "180778393f0ed01cbda59d0215b6bf46f77eaa481e2a804329554f20c8b91f78",
+        "damaged": "a324dfbc1a880b1fb975784e0286e560f5bbbfc01b65a7ea5c4072470bd5272b",
+        "output": "1dd3f54cbc1d873630d01cacb098d8fb0ec489630772b27c8a872f90cb08180d"
+      }
+    },
+    {
+      "id": "gopro_hero5_missing_moov_ref",
+      "device": "GoPro HERO5 Black",
+      "authentic_device_recording": true,
+      "damage": "Trailing moov atom removed",
+      "reference_required": true,
+      "reference_type": "Self-reference (hero5.mp4)",
+      "method": "generic_scan",
+      "status": "partially_recovered",
+      "input_bytes": 11538189,
+      "output_bytes": 11599902,
+      "duration_seconds": 0.234,
+      "tracks": "5 tracks: H.264 video, AAC audio, 3 data tracks",
+      "gpmf": {
+        "bytes": 164664,
+        "byte_identical": true,
+        "sha256_prefix": "5c28e86b0272d095"
+      },
+      "ffmpeg": {
+        "video_exit_code": 0,
+        "audio_exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 12,
+        "status": "partially_validated"
+      },
+      "test_id": "gopro_hero5_missing_moov_ref",
+      "source": "https://raw.githubusercontent.com/gopro/gpmf-parser/main/samples/hero5.mp4",
+      "sha256": {
+        "original": "04e45b2f41dff195b525fa18b7ed5517e5fc2d651127d1b57d1d931de306f915",
+        "output": "c1698d4d4267b1e6f767d5ec4ed0ce9c3adc45e0ce3779dfbc132dfacedb9038"
+      }
+    },
+    {
+      "id": "gopro_hero6_missing_moov_ref",
+      "device": "GoPro HERO6 Black",
+      "authentic_device_recording": true,
+      "damage": "Trailing moov atom removed",
+      "reference_required": true,
+      "reference_type": "Self-reference (hero6.mp4)",
+      "method": "generic_scan",
+      "status": "partially_recovered",
+      "input_bytes": 8819684,
+      "output_bytes": 8865744,
+      "duration_seconds": 0.184,
+      "tracks": "5 tracks: H.264 video, AAC audio, 3 data tracks",
+      "gpmf": {
+        "bytes": 108868,
+        "byte_identical": true,
+        "sha256_prefix": "52cc71f369fa832c"
+      },
+      "ffmpeg": {
+        "video_exit_code": 0,
+        "audio_exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 12,
+        "status": "partially_validated"
+      },
+      "test_id": "gopro_hero6_missing_moov_ref",
+      "source": "https://raw.githubusercontent.com/gopro/gpmf-parser/main/samples/hero6.mp4",
+      "sha256": {
+        "original": "84aebc4e370ef9081f9015bf310d7a858d431258f6b0f2160d731c4308249c67",
+        "output": "baea11973b3f362cc95a7fa81c7a6512b89fa1722ba7bbb6b6ad598121582a4e"
+      }
+    },
+    {
+      "id": "iphone14_missing_moov_ref",
+      "device": "Apple iPhone 14",
+      "authentic_device_recording": true,
+      "format": "MOV · HEVC Main 10 HDR HLG · 1920x1080 · 30 fps · AAC",
+      "damage": "Trailing moov atom removed",
+      "reference_required": true,
+      "reference_type": "Self-reference (IMG_1860_2.MOV)",
+      "method": "generic_scan",
+      "status": "partially_recovered",
+      "input_bytes": 11327191,
+      "output_bytes": 11336998,
+      "duration_seconds": 0.151,
+      "tracks": "3 tracks rebuilt",
+      "ffmpeg": {
+        "exit_code": 0,
+        "errors": 0
+      },
+      "webcodecs": {
+        "frames_decoded": 0,
+        "status": "inconclusive; HEVC Main 10 decoder absent in headless Chromium"
+      },
+      "test_id": "iphone14_missing_moov_ref",
+      "sha256": {
+        "original": "e32539ca45cd3e90c2a61c607647724403970cf9fe271a47849bb3a033c627f9",
+        "damaged": "bad42cde9b1b7a591e8c8f436be532ffc03ec20e82224454f6142ffaa7bbc25a",
+        "output": "2d0ef7a389aaafb54b3888872ce68b794853f1f1d70e552b37c6331d9e3e86b2"
+      }
+    },
+    {
+      "id": "synth_generic_250m",
+      "device": "Synthetic FFmpeg test footage",
+      "authentic_device_recording": false,
+      "format": "MP4 · H.264 1280x720 30 fps · AAC 48 kHz",
+      "damage": "Atom-aware moov removal",
+      "reference_required": true,
+      "reference_type": "Compatible synthetic reference clip",
+      "method": "generic_scan",
+      "status": "partially_recovered",
+      "input_bytes": 320397011,
+      "output_bytes": 320730171,
+      "export": {
+        "file_system_access_seconds": 0.604,
+        "file_system_access_chunks": 155,
+        "blob_seconds": 0.69
+      },
+      "webcodecs": {
+        "frames_decoded": 12,
+        "status": "partially_validated"
+      },
+      "test_id": "synth_generic_250m"
+    },
+    {
+      "id": "synth_remux_250m",
+      "device": "Synthetic FFmpeg test footage",
+      "authentic_device_recording": false,
+      "format": "MP4 · H.264 1280x720 30 fps · AAC 48 kHz",
+      "damage": "EOF truncation; first 88% retained",
+      "reference_required": false,
+      "reference_type": "None",
+      "method": "remux",
+      "status": "partially_recovered",
+      "input_bytes": 282180020,
+      "output_bytes": 282210968,
+      "export": {
+        "file_system_access_seconds": 0.692,
+        "blob_seconds": 0.973,
+        "file_system_access_chunks": 137
+      },
+      "webcodecs": {
+        "frames_decoded": 12,
+        "status": "partially_validated"
+      },
+      "test_id": "synth_remux_250m"
+    },
+    {
+      "id": "gopro_hero5_missing_moov_noref",
+      "device": "GoPro HERO5 Black",
+      "authentic_device_recording": true,
+      "damage": "Trailing moov atom removed",
+      "reference_required": false,
+      "status": "failed_safely_blocked",
+      "output_bytes": 0,
+      "reason": "Built-in profile selected wrong resolution/frame rate; verifier blocked invalid output.",
+      "test_id": "gopro_hero5_missing_moov_noref"
+    },
+    {
+      "id": "gopro_hero6_missing_moov_noref",
+      "device": "GoPro HERO6 Black",
+      "authentic_device_recording": true,
+      "damage": "Trailing moov atom removed",
+      "reference_required": false,
+      "status": "failed_safely_blocked",
+      "output_bytes": 0,
+      "reason": "Built-in profile selected wrong resolution/frame rate; verifier blocked invalid output.",
+      "test_id": "gopro_hero6_missing_moov_noref"
+    },
+    {
+      "id": "iphone14_missing_moov_noref_g5",
+      "device": "Apple iPhone 14",
+      "authentic_device_recording": true,
+      "damage": "Trailing moov atom removed",
+      "reference_required": false,
+      "status": "ambiguous_profile_with_decode_errors",
+      "output_bytes": 11331883,
+      "reason": "Selected Apple iPhone 12 Pro in a 99.9% profile tie; cu_qp_delta / CABAC_MAX_BIN decode errors. Not a clean recovery.",
+      "test_id": "iphone14_missing_moov_noref_g5"
+    }
+  ],
+  "large_file_reliability": {
+    "largest_end_to_end_synthetic_input_bytes": 320397011,
+    "largest_end_to_end_synthetic_output_bytes": 320730171,
+    "repeated_remux_100m_jobs": "5/5",
+    "repeated_generic_scan_100m_jobs": "3/3",
+    "opfs_cleanup": "No pending cleanup records in the reported repeated test runs.",
+    "not_tested": [
+      "500 MiB",
+      "1 GiB"
+    ],
+    "remux_250m_input_bytes": 282180020,
+    "remux_250m_output_bytes": 282210968
+  },
+  "limitations": {
+    "natural_field_corruption": "Not tested",
+    "devices_not_tested": [
+      "DJI drones",
+      "Modern MP4/MOV dashcams",
+      "Multi-chapter GoPro recordings"
+    ],
+    "formats_not_wired": [
+      "WebM",
+      "MKV",
+      "AVI",
+      "fragmented MP4",
+      "MPEG-TS",
+      "Sony RSV",
+      "Insta360 INSV",
+      "canon_repi without an authentic repi fixture"
+    ],
+    "browser_coverage": "Headless Chromium on macOS only; Firefox and Safari not benchmarked.",
+    "webcodecs": "Sampled 4–12 keyframe-aligned frames; never evidence of complete full-file validation.",
+    "hosting": "Production COOP/COEP headers require live-host verification for SharedArrayBuffer cancellation."
+  },
+  "data_note": "SHA-256 hashes are included where supplied in the underlying test record. This curated dataset is a public summary, not a replacement for the original test reports."
+}

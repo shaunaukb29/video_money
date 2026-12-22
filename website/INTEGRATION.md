@@ -1,33 +1,29 @@
-# Adding this website to the existing repository
+# Website integration notes
 
-The uploaded repository archive did not contain Git history, so this package is an overlay, not a Git commit. Apply it to a fresh clone of `shaunaukb29/video_money`.
+This folder is a static website overlay. It does not contain or replace the separately developed Rust/WASM browser repair engine. It deliberately avoids a non-functional upload control.
+
+## Apply to the website branch
+
+Copy the `website/` folder into the repository on the website branch. Then run:
 
 ```bash
-git switch -c revora-website-foundation
-# Extract the website-only ZIP at the repository root so it creates ./website/
 python3 website/build_site.py
 git status --short
 ```
 
-Review the changes. The existing Streamlit app and its engine files should remain unchanged. Then commit only the website folder:
+Review and commit only website changes. Keep the legacy Streamlit app and Antigravity engine branch separate.
 
-```bash
-git add website
-git commit -m "Add Revora static website foundation"
-git push -u origin revora-website-foundation
-```
+## Vercel
 
-Do not push credentials or tokens. Revoke the personal access token that was pasted into chat before using GitHub again.
-
-## Vercel setup
-
-Create a separate Vercel project connected to the repository:
-
-- Project name: `revora` (the `revora.vercel.app` alias is subject to availability in your Vercel account)
 - Root Directory: `website`
 - Framework Preset: Other
 - Build Command: blank
 - Output Directory: `dist`
 - Install Command: blank
+- Include files outside root directory: OFF
 
-The `website/vercel.json` file applies security headers. Substantive guide pages are indexable; the pre-release privacy, terms and license notices remain noindex in their page metadata. Do not describe the repair workspace as operational until the browser application is integrated and validated.
+Canonical host: `https://revora-tech.vercel.app`. Eight public routes are listed in the sitemap. Legal notice pages remain noindex. The site generator has no global noindex header.
+
+## Product boundary
+
+The evidence page describes the development engine and exact test environment. It is not proof that the same tested build is deployed to the public website. Before integration, verify the release artifact, browser compatibility, network/privacy behaviour, file handling and live COOP/COEP headers.
