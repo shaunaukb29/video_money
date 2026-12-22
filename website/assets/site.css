@@ -418,3 +418,36 @@ body { background:var(--paper); color:#28232b; }
   .footer-grid { grid-template-columns:1fr 1fr; }
   .footer-brand { grid-column:1/-1; }
 }
+
+/* Readable diagnostic commands and technical evidence tables. */
+.article-body pre {
+  overflow-x: auto;
+  margin: 18px 0 24px;
+  padding: 17px 19px;
+  border: 1px solid #303b4e;
+  border-radius: 12px;
+  background: #171d2b;
+  color: #f3eaf0;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.article-body pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+}
+.article-body code:not(pre code) {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: #f5edf1;
+  color: #80304d;
+  font-size: .92em;
+}
+.article-body .evidence-table code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+}

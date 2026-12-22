@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 import shutil
 import datetime
+import json
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -29,7 +30,7 @@ PAGES = {
 <section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The public repair workflow and its supported cases will be documented only after the final application has been tested.</p></div></div></section>""",
     },
     "/moov-atom-not-found/": {
-        "title": "“Moov Atom Not Found” — What It Means | Revora",
+        "title": "Moov Atom Not Found: MP4/MOV Recovery Guide | Revora",
         "description": "Understand the “moov atom not found” error in MP4 and MOV videos, why it can happen, and when a reference recording may be needed.",
         "label": "MP4 and MOV container errors",
         "h1": "What does “moov atom not found” mean?",
@@ -41,7 +42,7 @@ PAGES = {
 <h2>What should you do next?</h2><ol><li>Make a separate copy of the damaged file and preserve the original.</li><li>Note the camera or device, recording mode and circumstances surrounding the interruption.</li><li>Check whether the file is truly empty or whether it contains data despite the playback error.</li><li>Use a repair method that explains its requirements and validates the resulting file.</li></ol><p>The browser repair workspace is being prepared for release. Current development tests and their limitations are documented in the <a href="/recovery-evidence/">recovery evidence library</a>.</p>""",
     },
     "/recover-interrupted-recording/": {
-        "title": "Recover an Interrupted Video Recording | Revora",
+        "title": "Interrupted Video Recording: Causes and Recovery | Revora",
         "description": "Learn why a video recording may become unreadable after a battery, power or storage interruption, and what to preserve before attempting recovery.",
         "label": "Recording stopped unexpectedly",
         "h1": "When a video recording is interrupted",
@@ -54,7 +55,7 @@ PAGES = {
 <h2>Revora status</h2><p>The browser repair workspace is being prepared for release. Current development tests are documented in the <a href="/recovery-evidence/">public recovery evidence library</a>; they do not establish support for every naturally damaged recording.</p>""",
     },
     "/reference-video/": {
-        "title": "What Is a Video Repair Reference File? | Revora",
+        "title": "Video Repair Reference File: How to Choose One | Revora",
         "description": "Learn what a healthy reference video is, why some MP4/MOV recovery methods need one, and how to choose a compatible sample.",
         "label": "A healthy sample from the same camera",
         "h1": "What is a reference video?",
@@ -112,10 +113,12 @@ PAGES = {
         "label": "Privacy information",
         "h1": "Privacy at Revora",
         "lead": "This page is a temporary preview notice, not the final privacy policy for the repair service.",
-        "content": """<div class="preview-notice"><strong>Preview only:</strong> this website does not currently provide an upload or video repair feature. Do not submit or send video recordings to this preview site.</div>
-<h2>What this preview does</h2><p>This version of the Revora website contains informational pages only. It does not provide a video upload form, process recordings or offer an active repair workflow.</p>
-<h2>Before the repair service launches</h2><p>A complete privacy notice will be published after the final application architecture, data flows, hosting, temporary storage, deletion behaviour and any third-party requests have been reviewed. It will explain what information is processed, where processing takes place, how long data is retained and how users can clear or remove it.</p>
-<h2>Contact and questions</h2><p>A verified contact channel and the final privacy terms will be added before the public repair service is launched. This preview intentionally does not publish an unverified privacy or “processed locally” claim.</p>""",
+        "content": """<div class="preview-notice"><strong>Website notice:</strong> the current Revora site is an informational website. It does not currently provide an account, video-upload form, contact form or active repair workflow. Do not send recordings to Revora through this site.</div>
+<h2>Information handled by this website</h2><p>The current website pages are static HTML, CSS, JavaScript and image assets. The published site code does not include user accounts, video uploads, embedded forms or third-party analytics scripts. Visiting the website necessarily sends a request to the hosting platform so it can deliver the page. The hosting provider may process technical request and security information as part of operating the service; see <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a> for its own practices.</p>
+<h2>Video recordings</h2><p>The current informational website does not accept or process video recordings. The future browser repair application is still being prepared. A separate, complete privacy notice will be published before that application is opened to users, after its actual network behaviour, browser storage, file handling, cancellation, cleanup and any third-party requests have been audited.</p>
+<h2>Analytics and cookies</h2><p>The website source does not add an analytics product or advertising tag. This notice does not make claims about cookies or technical storage that may be set by the hosting platform or the visitor's browser.</p>
+<h2>Questions and corrections</h2><p>For a website-content or privacy-notice correction, use the <a href="https://github.com/shaunaukb29/video_money">public Revora project repository</a>. Do not include private recordings, passwords or other sensitive information in a public issue.</p>
+<p><strong>Last reviewed:</strong> 22 December 2026. This website notice is not the final privacy policy for the future repair application.</p>""",
     },
     "/terms/": {
         "title": "Terms Preview — Revora",
@@ -143,29 +146,71 @@ PAGES = {
 
 
 PAGES["/"] = {
-    "title": "Free Online Video Repair for MP4 & MOV | Revora",
-    "description": "Free browser-based video repair for damaged MP4 and MOV files. Explore documented Canon, GoPro and iPhone tests, large-file benchmarks and practical guides.",
+    "title": "Free MP4 & MOV Video Repair Guides and Tests | Revora",
+    "description": "Practical MP4 and MOV recovery guidance with documented Canon, GoPro and iPhone tests. Learn what repair may require and how results are checked.",
     "label": "Free video repair · Evidence-led recovery",
     "h1": "Give damaged footage a second chance.",
     "lead": "Understand what went wrong with a damaged MP4 or MOV recording, what recovery may require, and how to judge whether a repaired file is really usable.",
     "type": "home",
     "content": (ROOT / "homepage.html").read_text(encoding="utf-8"),
 }
-PAGES["/how-it-works/"]["title"] = "How Video Repair Works: Diagnose, Recover & Verify | Revora"
-PAGES["/how-it-works/"]["description"] = "Learn how a careful MP4/MOV recovery workflow diagnoses file structure, identifies reference requirements, attempts repair and checks the output."
+
+
+# Practical diagnostic additions: read-only inspection only; no repair command is suggested here.
+PAGES["/moov-atom-not-found/"]["content"] += r"""
+<h2>Check what the file contains before trying a repair</h2>
+<p>Keep the original untouched and run diagnostic checks against a separate copy. If FFmpeg is installed, <code>ffprobe</code> can report container and stream information when it can parse the file:</p>
+<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
+<p>This command reads the file and prints format and stream information; it does not repair or modify it. The result may be incomplete or may contain an error when the container index is missing. A failed probe is not, by itself, proof that the encoded media payload is gone. See the official <a href="https://ffmpeg.org/ffprobe.html">FFprobe documentation</a> for the available inspection options.</p>
+<h2>What the moov atom describes</h2>
+<p>In QuickTime files, the <code>moov</code> atom is a container for information describing the movie. It includes track and metadata structures that refer to media samples; it is not generally the location of the encoded audio and video samples themselves. The actual layout depends on the file and its recording or muxing process. Apple describes <a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">QuickTime movie atoms</a>, and the Library of Congress provides a <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">QuickTime format description</a>.</p>
+<h2>Why changing the extension is not a repair</h2>
+<p>Renaming <code>.mov</code> to <code>.mp4</code>, or the reverse, changes the filename but not the bytes or container structure. It cannot rebuild a missing index or replace missing media samples. Likewise, a remux operation that helps one type of truncation does not prove that a missing-<code>moov</code> file can be reconstructed without a compatible reference.</p>
+<h2>Before using a recovery tool</h2>
+<ul><li>Preserve an untouched copy of the original file.</li><li>Record the exact file size and calculate a SHA-256 hash if you need to confirm that the source remains unchanged.</li><li>Note the camera model and the recording mode, including resolution, frame rate, codec, bit depth/HDR and audio settings where known.</li><li>Keep any healthy sample from the same recording setup separate from the damaged file.</li><li>Do not treat a successful command exit or a file that opens once as proof that the whole recording is complete.</li></ul>
+<p>For reference matching, see <a href="/reference-video/">how to choose a compatible reference recording</a>. For the specific test conditions Revora has documented, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
+"""
+PAGES["/recover-interrupted-recording/"]["content"] += r"""
+<h2>A safe first-response checklist</h2>
+<ol><li><strong>Stop recording to the affected card.</strong> New writes may overwrite data or make a storage problem harder to investigate.</li><li><strong>Do not format the card just to clear a camera warning.</strong> First preserve the media and understand whether the problem is the file, card or camera.</li><li><strong>Copy the damaged file to another drive.</strong> Keep the original in place and work from a duplicate. If copying causes read errors, avoid repeated attempts that may stress failing media.</li><li><strong>Record the exact symptoms.</strong> Save the filename, file size, camera model, recording mode, error message and what happened immediately before recording stopped.</li><li><strong>Keep a healthy sample.</strong> A short completed recording from the same camera and settings may help a recovery method identify stream structure.</li></ol>
+<h2>Separate container damage from missing media</h2>
+<p>An unfinished MP4/MOV container can have an incomplete index even when some media samples were written. A truncated stream may also be missing its final frames. If the camera never wrote a portion of the scene, or if those bytes were overwritten, a container repair cannot recreate them. Revora's Canon truncation tests are labelled partially recovered because frames at the end remained missing, even though native decoding reported zero errors.</p>
+<h2>Read-only inspection with FFprobe</h2>
+<p>On a copy of the file, FFprobe may provide information about the container and streams:</p>
+<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
+<p>It is a diagnostic command, not a repair. An error or incomplete output can be consistent with a damaged index; it does not identify every possible cause. Consult the <a href="https://ffmpeg.org/ffprobe.html">FFprobe documentation</a>.</p>
+<h2>When to stop experimenting</h2>
+<p>If the storage card is failing, the file cannot be copied reliably, or the recording is important and irreplaceable, avoid repeated writes and consider professional media or data-recovery help before trying repair utilities. This guide does not establish SD-card or deleted-file recovery support.</p>
+<p>For the difference between an independent reference clip and a copy of the original recording, read the <a href="/reference-video/">reference-video guide</a>. Revora's current camera tests are controlled fault injections, not tests on naturally damaged field recordings.</p>
+"""
+PAGES["/reference-video/"]["content"] += r"""
+<h2>Compare the recordings instead of relying on filenames</h2>
+<p>If FFprobe can read both files, inspect each one separately and compare the reported streams. For example:</p>
+<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"
+ffprobe -v error -show_format -show_streams -of json "healthy-reference.mov"</code></pre>
+<p>Compare the container, video codec and profile, resolution, frame rate, pixel format or bit depth, HDR/colour information, audio codec and sample rate, and any additional data or metadata tracks. FFprobe's <a href="https://ffmpeg.org/ffprobe.html">official documentation</a> explains the format and stream reporting options. If the damaged file cannot be probed, use the known camera recording settings as additional context; do not assume the two files match because both use the same extension.</p>
+<h2>Independent reference versus self-reference</h2>
+<p>An <strong>independent reference</strong> is a different healthy recording made with the same camera and matching settings. A <strong>self-reference</strong> in a controlled test means the intact original copy of the very recording that was later damaged is used as the donor reference. Those are different evidence conditions. Revora's Canon missing-index test used a distinct EOS 6D clip; the documented GoPro and iPhone missing-index tests used self-reference.</p>
+<h2>What a reference cannot do</h2>
+<p>A reference can help identify how tracks were encoded or packaged. It cannot supply the missing images, audio or moments from the damaged recording. If a section of media was never written or has been overwritten, a reference file cannot restore that original content.</p>
+<p>See the exact reference types and results in the <a href="/recovery-evidence/">public recovery evidence library</a>.</p>
+"""
+
+PAGES["/how-it-works/"]["title"] = "How Video Recovery Works: Diagnose, Repair, Verify | Revora"
+PAGES["/how-it-works/"]["description"] = "See how a careful MP4/MOV recovery workflow diagnoses file structure, identifies reference requirements and verifies repair outputs."
 PAGES["/how-it-works/"]["h1"] = "How video recovery should work"
 PAGES["/how-it-works/"]["lead"] = "A careful recovery process explains the problem, identifies what is required, attempts a suitable repair and reports what verification can actually confirm."
 PAGES["/how-it-works/"]["content"] = (ROOT / "how-it-works.html").read_text(encoding="utf-8")
-PAGES["/compatibility/"]["title"] = "MP4 & MOV Video Repair Compatibility and Test Results | Revora"
-PAGES["/compatibility/"]["description"] = "See which exact Canon, GoPro and iPhone recording scenarios have been tested, what required a reference clip and which formats and devices remain untested."
+PAGES["/compatibility/"]["title"] = "MP4 and MOV Repair Compatibility: Tested Cases | Revora"
+PAGES["/compatibility/"]["description"] = "Review exact Canon, GoPro and iPhone recording tests, reference requirements, browser verification results and formats that remain untested."
 PAGES["/compatibility/"]["content"] = (ROOT / "compatibility.html").read_text(encoding="utf-8")
-PAGES["/about/"]["title"] = "About Revora: Free, Evidence-Led Video Recovery"
-PAGES["/about/"]["description"] = "Learn why Revora is building a free video-recovery utility around clear diagnostics, transparent test evidence and honest verification."
+PAGES["/about/"]["title"] = "About Revora: An Evidence-Led Video Recovery Project"
+PAGES["/about/"]["description"] = "Meet Revora, an independent video-recovery project publishing practical MP4/MOV guidance, documented tests, methods and limitations."
 PAGES["/about/"]["content"] = (ROOT / "about.html").read_text(encoding="utf-8")
 
 PAGES["/recovery-evidence/"] = {
-    "title": "Video Recovery Test Results & Evidence | Revora",
-    "description": "Read Revora's MP4/MOV recovery tests for Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14, plus synthetic large-file benchmarks and known limitations.",
+    "title": "Video Repair Test Results: Canon, GoPro & iPhone | Revora",
+    "description": "Inspect controlled MP4/MOV recovery tests for Canon, GoPro and iPhone recordings, including reference requirements, decode checks, failed cases and limitations.",
     "label": "Public recovery evidence",
     "h1": "Recovery results, with the details left in.",
     "lead": "Explore the exact recordings, controlled damage scenarios, recovery methods and verification results behind Revora's current tests. Successful, failed and inconclusive cases are all documented.",
@@ -198,7 +243,7 @@ def header(path: str) -> str:
 
 
 def footer() -> str:
-    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>Free video repair, grounded in clear explanations, reproducible testing and honest recovery results.</p><p class="footer-disclaimer">Recovery depends on the condition of the original recording. Test results apply only to the exact files and settings documented.</p></div><div class="footer-col"><h2>Recovery guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Formats and compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/recovery-evidence/">Recovery evidence</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/privacy/">Privacy information</a><a href="/terms/">Terms</a><a href="/licenses/">Third-party licenses</a></div></div><div class="footer-bottom"><span>© 2026 Revora.</span><span>Free video recovery, explained with evidence.</span></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>Free video repair, grounded in clear explanations, reproducible testing and honest recovery results.</p><p class="footer-disclaimer">Recovery depends on the condition of the original recording. Test results apply only to the exact files and settings documented.</p></div><div class="footer-col"><h2>Recovery guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Formats and compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/recovery-evidence/">Recovery evidence</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/privacy/">Privacy information</a><a href="/terms/">Terms</a><a href="/licenses/">Third-party licenses</a><a href="https://github.com/shaunaukb29/video_money">Public project repository ↗</a></div></div><div class="footer-bottom"><span>© 2026 Revora.</span><span>Independent video-recovery project · Free by design</span></div></div></footer>'''
 
 
 def page_html(path: str, page: dict) -> str:
@@ -214,10 +259,22 @@ def page_html(path: str, page: dict) -> str:
     og_image = BASE_URL + "/assets/og-image.png"
     jsonld = ""
     if path == "/":
-        jsonld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Revora","url":"{BASE_URL}/","description":"Free video repair and recovery guidance for MP4 and MOV recordings."}}</script>'''
+        jsonld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Revora","url":"{BASE_URL}/","description":"MP4 and MOV video-recovery guidance, documented tests and project information."}}</script>'''
+    else:
+        crumbs = [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": page.get("label", page.get("h1", "Revora")), "item": canonical},
+        ]
+        schema = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "WebPage", "name": page["title"], "description": page["description"], "url": canonical, "dateModified": datetime.date.today().isoformat()},
+                {"@type": "BreadcrumbList", "itemListElement": crumbs},
+            ],
+        }
+        jsonld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False, separators=(",", ":")) + '</script>'
     google_verification = (
-        '<meta name="google-site-verification" '
-        'content="i-4yPYO57ObTX9pnbY3SBp6mOIJd_WH2_1hmpg1Kt5Y">'
+        '<meta name="google-site-verification" content="i-4yPYO57ObTX9pnbY3SBp6mOIJd_WH2_1hmpg1Kt5Y">'
         if path == "/" else ""
     )
     return f'''<!doctype html>
@@ -264,7 +321,7 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", DIST / "assets")
     if (ROOT / "data").exists():
         shutil.copytree(ROOT / "data", DIST / "data")
-    today = "2026-12-22"  # Content/evidence snapshot date; update when substantive content changes.
+    today = datetime.date.today().isoformat()
     for path, page in PAGES.items():
         destination = DIST / ("index.html" if path == "/" else path.strip("/") / Path("index.html"))
         destination.parent.mkdir(parents=True, exist_ok=True)

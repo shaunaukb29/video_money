@@ -1,19 +1,19 @@
 # Revora website
 
-Static, crawlable product website and public recovery evidence library for Revora. This site is separate from the legacy Streamlit app at the repository root. The browser-based repair engine is developed separately and is not integrated into this site yet; no simulated upload form is shown.
+Static, crawlable product website and public recovery evidence library for Revora. This site is separate from the legacy Streamlit application at the repository root. The browser-based repair engine is developed separately and is not integrated into this site yet; no simulated upload form is shown.
 
 ## Indexable routes
 
 - `/` — homepage
-- `/moov-atom-not-found/`
-- `/recover-interrupted-recording/`
-- `/reference-video/`
-- `/how-it-works/`
-- `/compatibility/`
-- `/about/`
-- `/recovery-evidence/`
+- `/moov-atom-not-found/` — MP4/MOV container-index guide
+- `/recover-interrupted-recording/` — safe first-response and interrupted-recording guide
+- `/reference-video/` — reference matching and diagnostic guidance
+- `/how-it-works/` — intended workflow and verification status definitions
+- `/compatibility/` — tested scenarios and explicit untested formats/devices
+- `/about/` — project ownership, testing principles and correction route
+- `/recovery-evidence/` — detailed test records, failures, limitations, hashes and structured dataset
 
-Temporary legal/notice routes `/privacy/`, `/terms/` and `/licenses/` remain noindex pending final reviews.
+Temporary legal/notice routes `/privacy/`, `/terms/` and `/licenses/` remain `noindex` pending final product, privacy and licensing reviews. The 404 page is also `noindex` and is not in the sitemap.
 
 ## Build locally
 
@@ -21,6 +21,8 @@ Temporary legal/notice routes `/privacy/`, `/terms/` and `/licenses/` remain noi
 python3 build_site.py
 python3 -m http.server 4173 --directory dist
 ```
+
+The build uses Python's standard library only. It regenerates `dist/`, the eight-URL sitemap and `robots.txt`. The Google Search Console HTML verification tag is maintained in `build_site.py` and emitted on the homepage.
 
 ## Vercel
 
@@ -35,6 +37,16 @@ The canonical host is `https://revora-tech.vercel.app`. Update `BASE_URL` and re
 
 ## Evidence and limitations
 
-`recovery-evidence.html` is the human-readable evidence page. `data/recovery-evidence.json` is a curated, machine-readable summary of the user-supplied development evidence. Camera damage tests are controlled fault injections on healthy originals; no naturally field-corrupted recordings have been tested. Browser verification sampled frames and is never described as complete full-file validation. Synthetic large-file benchmarks are not camera-compatibility tests.
+`recovery-evidence.html` is the human-readable evidence page. `data/recovery-evidence.json` is a curated, machine-readable summary of the development evidence. Camera damage tests are controlled fault injections on healthy originals; no naturally field-corrupted recordings have been tested. Browser verification sampled frames and is never described as complete full-file validation. Synthetic large-file benchmarks are not camera-compatibility tests.
 
 No paid file-size tiers are planned. This is not an unlimited-capacity claim: browser storage, available memory, device resources, export support and file format affect practical limits.
+
+## Content and trust standards
+
+- Do not add a device/model compatibility claim without a specific test record.
+- Distinguish camera-origin samples from synthetic FFmpeg footage.
+- Label controlled damage, independent references, self-references and no-reference attempts.
+- Keep failed, partial and inconclusive results visible.
+- Do not claim the repair workspace is live until the shipped build is integrated and verified.
+- Do not claim privacy or local-only handling for the public repair app until the live hosted application has passed a network audit.
+- Do not invent authors, credentials, testimonials, customer counts or success rates.
