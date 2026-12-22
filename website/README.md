@@ -50,3 +50,18 @@ No paid file-size tiers are planned. This is not an unlimited-capacity claim: br
 - Do not claim the repair workspace is live until the shipped build is integrated and verified.
 - Do not claim privacy or local-only handling for the public repair app until the live hosted application has passed a network audit.
 - Do not invent authors, credentials, testimonials, customer counts or success rates.
+
+
+## Homepage workspace
+
+The homepage includes a local MP4/MOV top-level box pre-check. It reads small byte ranges from the selected file using the browser File API. It does not upload the file, repair it, decode media, inspect nested track tables or certify recoverability. The full recovery engine is intended to connect to the same workspace during the final software integration.
+
+## Content, authorship and evidence policy
+
+- Public technical pages identify the Revora project as their maintainer; no individual credentials or third-party review are implied.
+- Recovery claims link to the evidence library and are restricted to the exact test conditions documented.
+- Controlled fault injection is labelled separately from naturally damaged recordings.
+- Primary technical references are linked where used.
+- Failed, partially validated and inconclusive cases remain visible.
+- `SITE_REVIEWED_DATE` in `build_site.py` is a fixed content-review date; update it only when content is substantively reviewed again.
+- The three legal notice pages remain noindex until final policies and software disclosures are ready.
