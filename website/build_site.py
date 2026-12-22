@@ -215,11 +215,17 @@ def page_html(path: str, page: dict) -> str:
     jsonld = ""
     if path == "/":
         jsonld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Revora","url":"{BASE_URL}/","description":"Free video repair and recovery guidance for MP4 and MOV recordings."}}</script>'''
+    google_verification = (
+        '<meta name="google-site-verification" '
+        'content="i-4yPYO57ObTX9pnbY3SBp6mOIJd_WH2_1hmpg1Kt5Y">'
+        if path == "/" else ""
+    )
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {google_verification}
   <meta name="robots" content="{robots}">
   <meta name="googlebot" content="{robots}">
   <title>{title}</title>
