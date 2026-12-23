@@ -568,3 +568,23 @@ body { background:var(--paper); color:#28232b; }
   .technical-explainer-card { padding:20px; }
   .reference-checklist-card,.verification-method-card,.verification-outcomes { padding:19px; }
 }
+
+/* Keep native video playback inside the article column. */
+.article-body .video-tutorial {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: clip;
+}
+.article-body .video-tutorial figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.article-body .video-tutorial video {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
