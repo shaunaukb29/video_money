@@ -19,7 +19,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-22"
-PAGE_REVIEWED_DATES = {"/compatibility/": "2026-12-23", "/reference-video/": "2026-12-23"}
+PAGE_REVIEWED_DATES = {"/compatibility/": "2026-12-23", "/reference-video/": "2026-12-23", "/recovery-evidence/": "2026-12-23"}
 
 PAGES = {
     "/": {
