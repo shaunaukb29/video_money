@@ -50,12 +50,68 @@ PAGES = {
         "label": "Recording stopped unexpectedly",
         "h1": "When a video recording is interrupted",
         "lead": "A camera that loses power or stops writing unexpectedly may leave an MP4 or MOV file unfinished. The right next step depends on what was successfully written before the interruption.",
-        "content": """<h2>Why an interrupted recording may not open</h2><p>Many camera formats write media data as recording happens but finalise important container information when the recording ends. If the device loses power, the battery is removed, the card is pulled out or the camera crashes, that finalisation step may not complete.</p><p>The resulting file may have an incomplete index, missing metadata or a truncated media stream. Different causes require different recovery approaches.</p>
-<h2>What to do first</h2><ol><li><strong>Stop using the recording media.</strong> Avoid making new recordings or copying large files onto the same card.</li><li><strong>Preserve the original.</strong> Copy the damaged file to another storage device and keep an untouched original where possible.</li><li><strong>Record the circumstances.</strong> Note the camera model, recording mode, battery or power event and whether the camera displayed an error.</li><li><strong>Keep healthy samples.</strong> A short, normally completed recording from the same device and settings may be useful for some recovery methods.</li></ol>
-<h2 id="truncation">What can and cannot be reconstructed?</h2><p>If the video and audio data was written successfully but the file's index was not finalised, a structural repair may be possible. If parts of the encoded media were never recorded, overwritten or physically damaged, software cannot reliably recreate the missing original content.</p><p>A generated file should also be checked beyond whether it simply opens. Duration, track presence, audio/video synchronisation and full playback are all relevant to judging the result.</p>
-<div class="article-callout"><p><strong>Do not format the card just because the camera prompts you to.</strong> Formatting or continued use can make later recovery harder, especially when the underlying issue is storage-related.</p></div>
-<h2>Will a reference recording help?</h2><p>Sometimes. Certain structural recovery methods need a healthy clip from the same camera and compatible recording settings. A reference is not a replacement for the damaged clip; it cannot supply the missing scenes. Read <a href="/reference-video/">how to choose a reference video</a>.</p>
-<h2>Revora status</h2><p>The homepage currently offers a local MP4/MOV structure pre-check. It reads top-level box headers but does not repair or decode the file. The full recovery engine is the final software integration step. Development tests are documented in the <a href="/recovery-evidence/">public recovery evidence library</a>; they do not establish support for every naturally damaged recording.</p>""",
+        "content": """<section class="article-callout"><p><strong>If this just happened:</strong> stop recording to the affected card, do not format it, and keep the damaged file separate from any repair attempt. If the card or file is showing read errors, stop trying to copy it repeatedly. The priority is preserving what remains, not making the camera ready for its next recording.</p></section>
+<h2>First: protect the recording</h2>
+<ol>
+<li><strong>Stop using the affected card.</strong> Do not record more footage, delete files or format the card. New writes can overwrite data that may still be recoverable. If the camera is still on and behaving unpredictably, follow the device manufacturer's safe shutdown procedure rather than pulling storage while it is writing.</li>
+<li><strong>Do not run repair or “fix” tools on the card.</strong> Avoid in-camera repair prompts, filesystem repair utilities and repeated recovery attempts until you have preserved the available data. These operations may write to the original media.</li>
+<li><strong>Keep the original file untouched.</strong> If the file can be read reliably, copy it to a different drive and make a second working copy for inspection. Keep the card and original file unchanged. If copying produces I/O errors, the card disconnects, or the file size changes between attempts, stop and consider a specialist rather than repeatedly stressing the media.</li>
+<li><strong>Keep related files.</strong> Preserve the whole recording folder, including sidecar, metadata, low-resolution proxy or companion files. Do not rename, trim, convert or re-export the damaged recording.</li>
+<li><strong>Keep a healthy sample if you already have one.</strong> A normally completed clip from the same camera and recording mode can help some structural recovery methods. Do not make a new recording on the affected card just to create one.</li>
+</ol>
+<h2>What happened, and what does it suggest?</h2>
+<p>An interrupted recording can leave more than one kind of damage. Many MP4 and MOV workflows write encoded media as recording proceeds, then write or update important container information when the recording is finalised. If power is lost, the camera crashes or storage is interrupted, the file may be left without a complete index. In other cases, the media stream itself may be truncated or the storage may have read errors.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>What you notice</th><th>What it could mean</th><th>Prudent next step</th></tr></thead><tbody>
+<tr><td>File exists and has a substantial size, but will not open</td><td>Container metadata may be incomplete, or the stream may be damaged. File size alone cannot tell which.</td><td>Preserve a copy; inspect the copy without modifying the original.</td></tr>
+<tr><td>File is unusually small or zero bytes</td><td>The camera may not have written much media, or the directory entry may not reflect readable content.</td><td>Do not assume repair can recreate footage that was never recorded. Preserve the card.</td></tr>
+<tr><td>Video plays but stops before the expected ending</td><td>The file may be truncated; later frames or audio may never have been written.</td><td>Check the actual duration and playback near the ending. Do not treat a playable file as complete.</td></tr>
+<tr><td>Copying causes errors or the card disconnects</td><td>The issue may involve the card, reader or filesystem, not just the video container.</td><td>Stop repeated copy attempts. For important footage, seek data-recovery help before repair experiments.</td></tr>
+<tr><td>Camera asks to repair or format the card</td><td>The camera may be unable to read the filesystem or recording structure.</td><td>Do not format simply to clear the warning. Preserve the card and investigate first.</td></tr>
+</tbody></table></div>
+<p>These are clues, not a diagnosis. The same symptom can have different causes, and a video repair utility cannot fix a physically failing card or recover bytes that are no longer present.</p>
+<h2>Why the file may be unreadable</h2>
+<p>MP4 and MOV are container formats. Alongside encoded picture and sound, the container stores information that describes tracks, timing and where media samples are located. If the recording stops before this information is written correctly, a player may not know how to navigate the media even when some encoded data remains.</p>
+<p>That is different from a recording that is simply cut off. If the camera stopped writing halfway through a scene, a structural repair may make the written portion easier to play, but it cannot recreate the frames or sound that were never saved. Storage errors can create a third problem: some of the bytes may be unreadable regardless of the container structure.</p>
+<p>For the specific <code>moov atom not found</code> message, see the <a href="/moov-atom-not-found/">plain-English explanation of the moov atom error</a>.</p>
+<h2>Can an interrupted recording be repaired?</h2>
+<p>Possibly, but the answer depends on what was actually written and what kind of damage occurred. If the media samples are intact and the main problem is unfinished container metadata, a compatible structural reconstruction may help. If the stream is truncated, the playable result may end early. If media data was never recorded, overwritten or cannot be read from the card, software cannot reliably restore the missing original scene.</p>
+<p>Some reconstruction methods also need a healthy reference recording from the same camera and compatible settings. A reference can help identify stream structure; it is not a source of replacement footage. The <a href="/reference-video/">reference-video guide</a> explains how to choose one and what settings matter.</p>
+<h2>How to inspect a copy without changing it</h2>
+<p>If you have a separate copy of the damaged file and FFmpeg is installed, FFprobe can attempt to report its container and stream information:</p>
+<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
+<p>This command reads the named file and prints diagnostic information; it does not repair it. If the container index is missing or damaged, FFprobe may return an error or incomplete information. That does not prove the media payload is gone. Read the <a href="https://ffmpeg.org/ffprobe.html">official FFprobe documentation</a> for details.</p>
+<p>You can also record basic facts without running any tool: exact file size, filename, extension, camera model, resolution and frame rate if known, and the error shown by the player. Keep a note of what happened immediately before the recording stopped. Do not upload private footage to an unfamiliar website just to obtain a diagnosis.</p>
+<h2>How to judge a recovered file</h2>
+<p>A repair tool reporting “success” or producing a file is only the beginning. Check the output separately from the original:</p>
+<ul>
+<li><strong>Duration:</strong> does it cover the expected recording period, or does it stop early?</li>
+<li><strong>Beginning, middle and end:</strong> play or inspect different parts, not only the first few seconds.</li>
+<li><strong>Audio and video:</strong> are the expected tracks present, and do they remain in sync?</li>
+<li><strong>Playback stability:</strong> do seeking and playback work beyond one media player?</li>
+<li><strong>File integrity:</strong> keep the recovered output separate and retain the original until you have checked and backed up the result.</li>
+</ul>
+<p>A decoder completing without errors is useful evidence, but it does not prove that missing frames have been recreated or that every part of the recording is present. Revora's published Canon truncation tests are labelled partially recovered because frames at the end remained missing even though native FFmpeg decoding reported zero errors. See the <a href="/recovery-evidence/#canon-truncation">specific Canon truncation test records</a> and the <a href="/compatibility/">tested compatibility conditions</a>.</p>
+<h2>When should you stop and get specialist help?</h2>
+<p>Stop experimenting if the card is physically damaged, repeatedly disconnects, becomes unusually hot, cannot be read consistently, or contains footage that is irreplaceable. Also stop if the damaged file cannot be copied without read errors. A specialist may be able to assess the storage media before additional attempts reduce the available options. This guide does not claim that Revora can recover deleted files, repair SD-card hardware or reconstruct physically unreadable sectors.</p>
+<h2>What Revora can currently do</h2>
+<p>The public homepage currently provides a local MP4/MOV structure pre-check. It reads top-level container box headers in the browser; it does not repair, decode or certify the selected recording. The full browser recovery engine is not yet integrated into the public workflow. Development tests are published separately in the <a href="/recovery-evidence/">recovery evidence library</a> and describe controlled fault-injection tests on disposable copies of healthy source recordings. They are not proof that every naturally interrupted camera recording can be recovered.</p>
+<h2>Quick checklist before you do anything else</h2>
+<ul>
+<li>Stop recording to the affected card and do not format it.</li>
+<li>Keep the original card and damaged file unchanged.</li>
+<li>If the file copies reliably, make a working copy on another drive.</li>
+<li>If copying produces errors, stop repeated attempts.</li>
+<li>Keep the original folder and any companion files.</li>
+<li>Write down the camera, settings, file size, error message and interruption circumstances.</li>
+<li>Keep an already-existing healthy sample from the same recording setup, if available.</li>
+<li>Only judge a repair after checking duration, tracks, sync and playback throughout.</li>
+</ul>
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format: Movie atoms</a> — primary technical background on movie metadata and track structure.</li>
+<li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — reference for read-only format and stream inspection.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format description and preservation context.</li>
+</ul>"""
     },
     "/reference-video/": {
         "title": "Video Repair Reference File: How to Choose a Compatible Clip | Revora",
@@ -199,19 +255,7 @@ PAGES["/moov-atom-not-found/"]["content"] += r"""
 <ul><li>Preserve an untouched copy of the original file.</li><li>Record the exact file size and calculate a SHA-256 hash if you need to confirm that the source remains unchanged.</li><li>Note the camera model and the recording mode, including resolution, frame rate, codec, bit depth/HDR and audio settings where known.</li><li>Keep any healthy sample from the same recording setup separate from the damaged file.</li><li>Do not treat a successful command exit or a file that opens once as proof that the whole recording is complete.</li></ul>
 <p>For reference matching, see <a href="/reference-video/">how to choose a compatible reference recording</a>. For the specific test conditions Revora has documented, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
 """
-PAGES["/recover-interrupted-recording/"]["content"] += r"""
-<h2>A safe first-response checklist</h2>
-<ol><li><strong>Stop recording to the affected card.</strong> New writes may overwrite data or make a storage problem harder to investigate.</li><li><strong>Do not format the card just to clear a camera warning.</strong> First preserve the media and understand whether the problem is the file, card or camera.</li><li><strong>Copy the damaged file to another drive.</strong> Keep the original in place and work from a duplicate. If copying causes read errors, avoid repeated attempts that may stress failing media.</li><li><strong>Record the exact symptoms.</strong> Save the filename, file size, camera model, recording mode, error message and what happened immediately before recording stopped.</li><li><strong>Keep a healthy sample.</strong> A short completed recording from the same camera and settings may help a recovery method identify stream structure.</li></ol>
-<h2>Separate container damage from missing media</h2>
-<p>An unfinished MP4/MOV container can have an incomplete index even when some media samples were written. A truncated stream may also be missing its final frames. If the camera never wrote a portion of the scene, or if those bytes were overwritten, a container repair cannot recreate them. Revora's Canon truncation tests are labelled partially recovered because frames at the end remained missing, even though native decoding reported zero errors.</p>
-<h2>Read-only inspection with FFprobe</h2>
-<p>On a copy of the file, FFprobe may provide information about the container and streams:</p>
-<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
-<p>It is a diagnostic command, not a repair. An error or incomplete output can be consistent with a damaged index; it does not identify every possible cause. Consult the <a href="https://ffmpeg.org/ffprobe.html">FFprobe documentation</a>.</p>
-<h2>When to stop experimenting</h2>
-<p>If the storage card is failing, the file cannot be copied reliably, or the recording is important and irreplaceable, avoid repeated writes and consider professional media or data-recovery help before trying repair utilities. This guide does not establish SD-card or deleted-file recovery support.</p>
-<p>For the difference between an independent reference clip and a copy of the original recording, read the <a href="/reference-video/">reference-video guide</a>. Revora's current camera tests are controlled fault injections, not tests on naturally damaged field recordings.</p>
-"""
+
 PAGES["/reference-video/"]["content"] += r"""
 <h2>Compare the recordings instead of relying on filenames</h2>
 <p>If FFprobe can read both files, inspect each one separately and compare the reported streams. For example:</p>
@@ -225,9 +269,7 @@ ffprobe -v error -show_format -show_streams -of json "healthy-reference.mov"</co
 <p>See the exact reference types and results in the <a href="/recovery-evidence/">public recovery evidence library</a>.</p>
 """
 
-PAGES["/recover-interrupted-recording/"]["content"] += r"""
-<h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime movie atoms</a> — background on movie metadata and track structure.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — read-only container and stream inspection.</li><li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format description and preservation context.</li></ul>
-"""
+
 PAGES["/reference-video/"]["content"] += r"""
 <h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format documentation</a> — describes movie atoms and track/sample metadata.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — inspect file formats, streams and media parameters.</li></ul>
 """
