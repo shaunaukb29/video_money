@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.837
+Sometimes, repairing a damaged video requires more than the damaged file itself. A compatible healthy recording can help identify the structure of the original video.
+
+00:00:10.833 --> 00:00:21.755
+A reference video is a separate, healthy recording that can help identify how a camera encoded and structured its footage. Ideally, use another recording made with the same camera and recording mode.
+
+00:00:22.753 --> 00:00:37.572
+Matching the camera model alone isn't always enough. Resolution, frame rate, codec profile, bit depth, HDR settings and audio configuration can all matter. The closer the recording conditions match, the more useful the reference may be.
+
+00:00:38.572 --> 00:00:49.065
+Choose an untouched recording straight from the camera whenever possible. Avoid edited or converted reference clips. And don't record new footage onto a card containing important damaged recordings.
+
+00:00:50.039 --> 00:01:01.692
+A reference recording can help reconstruct missing structural information. It cannot recreate missing video frames or guarantee that every damaged recording can be recovered. The result still needs to be verified.
+
+00:01:02.672 --> 00:01:09.228
+Understand your recording before attempting recovery. Explore Revora's video-recovery guides and documented testing.
