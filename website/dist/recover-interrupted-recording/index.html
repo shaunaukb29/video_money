@@ -49,7 +49,7 @@
 <div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>What you notice</th><th>What it could mean</th><th>Prudent next step</th></tr></thead><tbody>
 <tr><td>File exists and has a substantial size, but will not open</td><td>Container metadata may be incomplete, or the stream may be damaged. File size alone cannot tell which.</td><td>Preserve a copy; inspect the copy without modifying the original.</td></tr>
 <tr><td>File is unusually small or zero bytes</td><td>The camera may not have written much media, or the directory entry may not reflect readable content.</td><td>Do not assume repair can recreate footage that was never recorded. Preserve the card.</td></tr>
-<tr><td>Video plays but stops before the expected ending</td><td>The file may be truncated; later frames or audio may never have been written.</td><td>Check the actual duration and playback near the ending. Do not treat a playable file as complete.</td></tr>
+<tr id="truncation"><td>Video plays but stops before the expected ending</td><td>The file may be truncated; later frames or audio may never have been written.</td><td>Check the actual duration and playback near the ending. Do not treat a playable file as complete.</td></tr>
 <tr><td>Copying causes errors or the card disconnects</td><td>The issue may involve the card, reader or filesystem, not just the video container.</td><td>Stop repeated copy attempts. For important footage, seek data-recovery help before repair experiments.</td></tr>
 <tr><td>Camera asks to repair or format the card</td><td>The camera may be unable to read the filesystem or recording structure.</td><td>Do not format simply to clear the warning. Preserve the card and investigate first.</td></tr>
 </tbody></table></div>
