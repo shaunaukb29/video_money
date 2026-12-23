@@ -34,15 +34,77 @@ PAGES = {
     },
     "/moov-atom-not-found/": {
         "title": "Moov Atom Not Found: MP4/MOV Diagnosis & Recovery Guide | Revora",
-        "description": "Understand the “moov atom not found” error in MP4 and MOV videos, why it can happen, and when a reference recording may be needed.",
+        "description": "Understand missing MP4/MOV moov metadata, camera-specific causes, tested Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14 cases, reference clips and recovery limits.",
         "label": "MP4 and MOV container errors",
         "h1": "What does “moov atom not found” mean?",
         "lead": "The message usually points to a problem with the container index in an MP4 or MOV file. It does not, by itself, prove that every frame of video has been lost.",
-        "content": """<h2>What is the moov atom?</h2><p>MP4 and MOV files are structured containers made up of data units often called atoms or boxes. The <strong>moov</strong> atom stores information a media player uses to understand the tracks in the file, including timing and sample locations. The actual encoded video and audio samples are commonly stored elsewhere in the container.</p><p>When the moov atom is missing, incomplete or damaged, a player may be unable to locate and interpret the media samples, even when some of that underlying data remains in the file.</p>
-<h2>Why might it be missing?</h2><p>Some recordings are not fully finalised until recording stops. If power is lost, a battery is removed, a device crashes or storage is interrupted, the final container index may not be written correctly. File copying or storage damage can also leave the container structure incomplete.</p>
-<h2>Does that mean the video is recoverable?</h2><p>Not necessarily. Recovery depends on whether the encoded media data is still present and whether enough information is available to rebuild a usable container. A damaged index and missing media payload are different problems. A repair attempt cannot recreate footage that was never written or has been overwritten.</p><div class="article-callout"><p><strong>Important:</strong> keep the original file unchanged. Work from a copy and avoid recording new footage onto the same storage card until you understand what happened.</p></div>
-<h2>When might a reference video be needed?</h2><p>Some recovery approaches need a healthy recording made by the same camera using compatible settings. The reference can help identify stream parameters; it does not contain the missing picture or sound from the damaged recording. See the <a href="/reference-video/">reference video guide</a> for practical matching advice.</p>
-<h2>What should you do next?</h2><ol><li>Make a separate copy of the damaged file and preserve the original.</li><li>Note the camera or device, recording mode and circumstances surrounding the interruption.</li><li>Check whether the file is truly empty or whether it contains data despite the playback error.</li><li>Use a repair method that explains its requirements and validates the resulting file.</li></ol><p>The homepage includes a local top-level structure pre-check; it does not perform recovery. The separate browser recovery engine is the final software integration step. Its development tests and limitations are documented in the <a href="/recovery-evidence/">recovery evidence library</a>.</p>""",
+        "content": """<section class="article-callout"><p><strong>Seeing “moov atom not found”?</strong> Do not format the card, record more footage to it or overwrite the damaged file. If the file can be copied reliably, preserve the original and work from a separate copy. If the card produces read errors or disconnects, stop repeated attempts.</p></section>
+<h2>What the <code>moov</code> atom actually does</h2>
+<p>MP4 and MOV are container formats. They hold encoded media (such as H.264 or HEVC video and AAC or PCM audio) alongside information that describes how those media samples are organised. In the QuickTime/ISO Base Media File Format family, this information is stored in boxes, traditionally also called atoms.</p>
+<p>The <code>moov</code> box is the movie metadata index. It contains movie and track descriptions, timing information, sample tables and references that let a player locate and interpret the encoded samples. The media payload is commonly stored in one or more <code>mdat</code> boxes. In a simple file, you may see a layout resembling <code>ftyp</code>, <code>mdat</code>, <code>moov</code> — but box order varies, and this is not a rule for every MP4 or MOV.</p>
+<p>This distinction matters: losing the index does not automatically mean every encoded frame has disappeared. But having a large <code>mdat</code> box does not prove that its contents are complete, readable or recoverable either.</p>
+<h2>What does “moov atom not found” tell you?</h2>
+<p>It tells you that the application or parser could not find a usable movie metadata box where it expected one. It does <strong>not</strong> identify the cause by itself. The box may be absent, truncated, corrupted, outside the portion of the file that was copied, or the file may not be the kind of MP4/MOV structure the tool expects.</p>
+<ul>
+<li><strong>Missing:</strong> the file may contain media data but no completed movie index.</li>
+<li><strong>Truncated:</strong> the file may end before the complete metadata or media payload was written.</li>
+<li><strong>Corrupted:</strong> box sizes or metadata contents may be damaged, making the structure impossible to parse reliably.</li>
+<li><strong>Incomplete copy:</strong> the source recording may be healthy while the copied file is shorter or damaged.</li>
+<li><strong>Different container layout:</strong> fragmented MP4 and other specialised recording workflows use additional structures; a simple missing-<code>moov</code> explanation may not fit every file.</li>
+</ul>
+<p>A file extension is not enough to identify the internal layout. Renaming <code>.mov</code> to <code>.mp4</code>, or the reverse, does not rebuild missing metadata.</p>
+<h2>Why can this happen to a camera recording?</h2>
+<p>Many cameras write media while recording and finalise or update container metadata as the clip is closed. A battery failure, power loss, crash, forced shutdown, card removal or interrupted write can leave a recording unfinished. The exact behaviour depends on the camera, firmware, recording mode and file format; not every interrupted recording loses its <code>moov</code> box.</p>
+<p>Other causes are less dramatic: a failing memory card, a faulty card reader, an interrupted transfer, filesystem damage or a file copied from a device before it had finished writing. If the card itself is unstable, container repair is not the first problem to solve.</p>
+<h2>Camera models Revora has actually tested</h2>
+<p>The following are controlled development tests on authentic camera-origin recordings. The damaged files were created from disposable copies by deliberately removing or truncating data. These results are evidence for the exact samples and settings below, not a guarantee for every recording from the same model.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Camera model and tested recording</th><th>Damage introduced</th><th>Reference used</th><th>What the test established</th></tr></thead><tbody>
+<tr><td><strong>Canon EOS 6D</strong><br>MOV · H.264 High · 1920×1080 · 25 fps · PCM 48 kHz</td><td>Atom-aware removal of the <code>moov</code> box</td><td>Different healthy EOS 6D clip (<code>mvi_9113.mov</code>)</td><td>Three tracks rebuilt. Native FFmpeg full decode reported zero errors. Browser WebCodecs decoded 10 sampled frames; overall status remains partially validated.</td></tr>
+<tr><td><strong>GoPro HERO5 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps</td><td>Trailing <code>moov</code> box removed</td><td>Intact copy of the same original recording</td><td>Five tracks rebuilt; GPMF telemetry was preserved byte-for-byte; native video/audio decode passed. Browser sampling remained partial.</td></tr>
+<tr><td><strong>GoPro HERO6 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps</td><td>Trailing <code>moov</code> box removed</td><td>Intact copy of the same original recording</td><td>Five tracks rebuilt; GPMF telemetry was preserved byte-for-byte; native video/audio decode passed. Browser sampling remained partial.</td></tr>
+<tr><td><strong>Apple iPhone 14</strong><br>MOV · HEVC Main 10 HDR HLG · 1920×1080 · 30 fps · AAC</td><td>Trailing <code>moov</code> box removed</td><td>Intact copy of the same original recording</td><td>Three tracks rebuilt and native FFmpeg full decode reported zero errors. Browser verification was inconclusive because the test browser lacked an HEVC Main 10 decoder.</td></tr>
+</tbody></table></div>
+<p><strong>Important distinction:</strong> the Canon test used an independent clip from the same camera model. The GoPro and iPhone tests used a healthy copy of the same recording as the reference. A same-file reference test does not prove that an independently recorded donor clip will work equally well.</p>
+<p>There are also no-reference tests, but they are not all successes. The GoPro HERO5 no-reference profile selector chose 1920×1080 at 60 fps for an 848×480 at 29.97 fps source. The HERO6 selector chose 3840×2160 at 24 fps. The verifier blocked both mismatched outputs rather than offering them as repaired files.</p>
+<p>See the <a href="/recovery-evidence/#canon-independent">Canon EOS 6D missing-index record</a>, <a href="/recovery-evidence/#gopro">GoPro HERO5/HERO6 records</a>, <a href="/recovery-evidence/#iphone">iPhone 14 record</a> and the <a href="/compatibility/">full compatibility and limitations page</a> for the underlying evidence.</p>
+<h2>What about DJI, Sony, Blackmagic, dashcams and other phones?</h2>
+<p>They are not covered by the model tests above. Revora has not validated DJI drone recordings, Sony camera recordings, Blackmagic camera files, modern dashcam footage or other iPhone/Android models in this specific missing-<code>moov</code> recovery workflow. That does not mean those files are impossible to recover; it means we do not have evidence to make a model-specific claim.</p>
+<p>Even within one product line, recording modes can differ. Resolution, frame rate, codec, bit depth, HDR mode, audio format, metadata tracks, firmware and container layout can all affect whether a reconstruction method has enough information. “Works with GoPro” or “supports iPhone MOV” would be too broad a claim based on the tests currently published.</p>
+<h2>When is a reference video needed?</h2>
+<p>Some recovery methods need a healthy reference recording to infer stream parameters and rebuild the container structure. A useful reference is usually made by the same camera and, as closely as possible, the same recording mode:</p>
+<ul>
+<li>same camera model and preferably the same firmware/configuration;</li>
+<li>same resolution, frame rate and frame-rate mode (including variable-frame-rate settings, if applicable);</li>
+<li>same codec and profile, such as H.264 or HEVC, and the same bit depth/HDR mode;</li>
+<li>same audio configuration and relevant in-camera recording options;</li>
+<li>a normally completed clip that plays correctly and has not itself been edited or converted.</li>
+</ul>
+<p>A reference helps describe the structure of the recording. It does not contain the missing scene, replace damaged frames or recreate audio that was never written. A reference from a different model or mode may be incompatible even when both files use the same <code>.MP4</code> or <code>.MOV</code> extension.</p>
+<p>Read <a href="/reference-video/">how to choose a compatible reference video</a> before using a donor clip. Keep the donor file unchanged too.</p>
+<h2>How to investigate the file safely</h2>
+<ol>
+<li><strong>Protect the source.</strong> Stop using the affected card. Do not format it, record new footage or run filesystem repair on it before preserving the available data.</li>
+<li><strong>Make a copy only if it reads reliably.</strong> Copy the damaged file to a different drive and inspect a working copy. If the card disconnects or produces I/O errors, stop repeated attempts and consider specialist data-recovery help.</li>
+<li><strong>Record the exact camera settings.</strong> Note model, firmware if known, resolution, frame rate, codec, HDR/bit depth, audio settings, file size and what happened before the error appeared.</li>
+<li><strong>Check whether the file is actually truncated.</strong> Compare its size and duration with other clips from the same session, if available. A large file is not proof that all media samples are present.</li>
+<li><strong>Use diagnostics on a copy.</strong> FFprobe can inspect readable container and stream metadata, but it cannot reconstruct a missing index.</li>
+</ol>
+<p>Example diagnostic command:</p>
+<pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
+<p>This is an inspection command, not a repair command. An error or missing stream information is a clue, not proof that the encoded media is gone. See the <a href="https://ffmpeg.org/ffprobe.html">official FFprobe documentation</a>.</p>
+<h2>What recovery can and cannot restore</h2>
+<p>If the encoded media samples remain readable and enough structural information can be reconstructed, a repair may produce a file that players can open. The result still needs checking. If the recording stopped before the final frames were written, a repaired container may play only up to the point where data ends. If the card has unreadable sectors, rebuilding the index cannot make those bytes readable.</p>
+<p>After any recovery, check the duration, playback at the beginning/middle/end, all expected audio and video tracks, audio sync, seeking and playback stability. Do not judge success solely by whether a new file was created or whether one decoder exits without errors.</p>
+<p>Revora's separate Canon truncation tests illustrate this: native FFmpeg decoding reported zero errors, but the recovered outputs still lacked 12 frames in the mild case and 39 in the moderate case. Those outcomes are labelled <em>partially recovered</em>, not complete. See the <a href="/recovery-evidence/#canon-truncation">Canon truncation evidence</a>.</p>
+<h2>What Revora can currently do</h2>
+<p>The public homepage currently offers a local MP4/MOV top-level structure pre-check. It does not repair or decode the selected video. The full browser recovery engine is not yet integrated into the public workflow. The model-specific results on this page come from development tests on controlled damaged copies, not from a public repair service and not from naturally corrupted customer recordings.</p>
+<p>We publish exact test conditions and failures so readers can distinguish a demonstrated result from an untested possibility. For the complete dataset, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format: Movie atoms</a> — primary documentation for movie atoms and metadata structure.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format description and preservation context.</li>
+<li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — reference for inspecting container and stream metadata.</li>
+</ul>""",
     },
     "/recover-interrupted-recording/": {
         "title": "Recover an Interrupted MP4/MOV Video Recording | Revora",
