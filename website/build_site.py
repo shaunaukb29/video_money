@@ -19,6 +19,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-22"
+PAGE_REVIEWED_DATES = {"/compatibility/": "2026-12-23"}
 
 PAGES = {
     "/": {
@@ -229,9 +230,9 @@ PAGES = {
     "/compatibility/": {
         "title": "Video Repair Format and Device Compatibility | Revora",
         "description": "Understand Revora's initial MP4/MOV focus and why video repair compatibility depends on container, codec, recording settings and damage type.",
-        "label": "Compatibility is more than a file extension",
-        "h1": "Formats, devices and compatibility",
-        "lead": "A video file's extension or camera brand is not enough to predict whether it can be repaired. The container, codecs, recording settings and exact damage pattern all matter.",
+        "label": "Tested devices, formats and limits",
+        "h1": "Which cameras and video formats has Revora tested?",
+        "lead": "See the exact Canon, GoPro and iPhone recording configurations tested so far, how each damaged copy was reconstructed, which reference was used and where verification remains incomplete.",
         "content": """<h2>Initial format focus</h2><p>The current project baseline targets MP4 and MOV container repair. This should not be interpreted as a promise that every MP4 or MOV file — or every device that creates them — can be recovered.</p>
 <table class="status-table"><thead><tr><th>Area</th><th>Current evidence status</th></tr></thead><tbody><tr><td>MP4 / MOV containers</td><td>Initial target formats; individual repair cases require validation.</td></tr><tr><td>Other containers</td><td>Not confirmed for the first release.</td></tr><tr><td>Specific camera models</td><td>No model-level guarantee is published in the current public evidence.</td></tr><tr><td>Damage patterns</td><td>Must be tested separately; successful truncation repair does not prove missing-index recovery.</td></tr></tbody></table>
 <h2>Why the camera model is not the whole story</h2><p>The same camera can create different media streams depending on resolution, frame rate, codec, bit depth, HDR mode, audio settings and firmware. Two files can both end in <code>.MP4</code> while having different internal structures.</p>
@@ -391,11 +392,12 @@ def page_html(path: str, page: dict) -> str:
     title = escape(page["title"])
     desc = escape(page["description"])
     noindex = path in NOINDEX_PATHS
+    reviewed_date = PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)
     robots = "noindex, nofollow, noarchive" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     if page.get("type") == "home":
         main = f'''<main id="main">{page['content']}</main>'''
     else:
-        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{SITE_REVIEWED_DATE}">22 December 2026</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
+        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
     og_image = BASE_URL + "/assets/og-image.png"
     jsonld = ""
     if path == "/":
