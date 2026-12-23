@@ -490,7 +490,6 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", DIST / "assets")
     if (ROOT / "data").exists():
         shutil.copytree(ROOT / "data", DIST / "data")
-    today = SITE_REVIEWED_DATE
     for path, page in PAGES.items():
         destination = DIST / ("index.html" if path == "/" else path.strip("/") / Path("index.html"))
         destination.parent.mkdir(parents=True, exist_ok=True)
