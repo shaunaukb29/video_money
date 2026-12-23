@@ -108,6 +108,25 @@ ffprobe -v error -show_format -show_streams -of json "healthy-reference.mov"</co
 <p>If the damaged file has a missing index, FFprobe may fail or return incomplete information. That does not automatically mean the encoded media is gone. Use the camera's known recording settings and a healthy reference to fill in context, but do not treat an assumed match as verified.</p>
 <p>These commands only inspect the files; they do not repair them or modify their contents.</p>
 
+<h2>Make a side-by-side reference check</h2>
+<p>For a quick comparison, run the following against the damaged working copy and the healthy donor separately. Replace the filenames with your own paths. The first command reports the first video stream's main encoding properties:</p>
+<pre><code>ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,pix_fmt,r_frame_rate,avg_frame_rate,color_space,color_transfer,color_primaries -of default=noprint_wrappers=1 "damaged-copy.mov"
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,pix_fmt,r_frame_rate,avg_frame_rate,color_space,color_transfer,color_primaries -of default=noprint_wrappers=1 "healthy-reference.mov"</code></pre>
+<p>Then compare the first audio stream, if present:</p>
+<pre><code>ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,channel_layout -of default=noprint_wrappers=1 "damaged-copy.mov"
+ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,channel_layout -of default=noprint_wrappers=1 "healthy-reference.mov"</code></pre>
+<p>For the donor, look for agreement in codec/profile, dimensions, pixel format, frame-rate behaviour, colour/HDR fields and audio configuration. For example, <code>yuv420p</code> and <code>yuv420p10le</code> indicate different pixel formats; a 10-bit HDR recording should not be treated as equivalent to an 8-bit SDR clip just because both are HEVC. Compare both <code>r_frame_rate</code> and <code>avg_frame_rate</code>; variable-frame-rate material can make a single nominal frame-rate value misleading.</p>
+<p><strong>Important limitations:</strong> if the damaged file's index is missing, FFprobe may not report its stream properties at all. In that case, use the camera's recorded settings, file provenance and other intact clips as clues—not as proof. These commands select only the first video or audio stream; use the earlier full <code>-show_streams</code> command to inspect all tracks, including telemetry or metadata. An absent audio stream is not automatically an error if the original recording was silent.</p>
+<p>Use this small worksheet before choosing a donor:</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Field</th><th>Damaged recording</th><th>Healthy donor</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Camera / firmware</td><td>Record from camera menu or file provenance</td><td>Record from donor's source</td><td>Same model is a starting point; same physical camera and firmware are preferable.</td></tr>
+<tr><td>Video stream</td><td>Codec, profile, dimensions, pixel format</td><td>Compare the same fields</td><td>Prefer exact agreement; do not assume different profiles are interchangeable.</td></tr>
+<tr><td>Timing</td><td>Frame-rate mode and reported rates</td><td>Compare both reported rates and camera mode</td><td>Investigate differences, especially variable-frame-rate or slow-motion modes.</td></tr>
+<tr><td>Colour / HDR</td><td>Bit depth and colour fields, if readable</td><td>Compare bit depth, transfer and colour metadata</td><td>Do not pair HDR/10-bit footage with SDR/8-bit merely because the codec matches.</td></tr>
+<tr><td>Audio and extra tracks</td><td>Codec, sample rate, channels, telemetry/timecode</td><td>Compare available tracks</td><td>Keep the original camera folder; a donor may need to match more than picture and sound.</td></tr>
+</tbody></table></div>
+<p>If a field cannot be read from the damaged file, mark it <em>unknown</em> rather than guessing. If important settings differ or cannot be established, do not describe the donor as compatible. A recovery tool should diagnose the match and reject a mismatch safely.</p>
+
 <h2>How long should the reference be?</h2>
 <p>There is no universal minimum duration that guarantees a useful reference. The important point is that the clip is a normally completed, unedited example of the same recording mode and contains the relevant streams. Do not trim a longer camera-original file just to make it smaller unless the recovery workflow explicitly asks for that and you understand what metadata may be lost.</p>
 <p>A very short clip may not represent a camera mode that changes settings during recording, and some devices split footage into chapters or create companion files. Keep the original full clip and its associated files available.</p>
