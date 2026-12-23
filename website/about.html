@@ -1,36 +1,66 @@
-<section class="about-summary-card"><span class="eyebrow">Who · How · Why</span><p><strong>Revora is an independently maintained video-recovery project.</strong> It exists to make damaged MP4/MOV recordings easier to understand and to show, with specific test records, what a recovery method did and did not establish.</p></section>
-<h2>Who maintains Revora</h2>
-<p>Revora is maintained as an independent software project under the Revora name. It is not presented as a large software company, a laboratory or a team of certified recovery engineers. The public project repository provides a place to inspect website changes and raise technical questions or corrections. We do not publish invented staff biographies, professional certifications, customer counts or recovery-success percentages.</p>
-<p>Technical pages are maintained by the Revora project. Where a claim depends on a recovery test, the page links it to a specific test record or the public evidence dataset. The project byline identifies the publisher; it is not a claim of independent third-party review.</p>
-<h2>What the project is for</h2>
-<p>Revora focuses on helping people understand damaged MP4 and MOV recordings: what a container error may mean, what information a recovery method may need, what can be checked safely and how to interpret a recovered output. The goal is to make a useful first step available without registration or paid repair tiers.</p>
-<p>Not every damaged recording can be recovered. Rebuilding container metadata cannot recreate images or audio that were never recorded, overwritten or lost from the media payload. Revora does not claim deleted-file recovery, SD-card recovery or universal camera compatibility.</p>
-<h2>How tests are produced</h2>
+<section class="about-summary-card"><span class="eyebrow">Who · Scope · Evidence</span><p><strong>Revora is an independently maintained video-recovery project.</strong> It publishes practical MP4/MOV guidance, a local container pre-check and a record of controlled recovery tests—including unsuccessful and inconclusive cases. The purpose of this page is to explain who is responsible for those claims, how they are checked and where their limits lie.</p></section>
+
+<h2>Who is behind Revora?</h2>
+<p>Revora is maintained as an independent software project under the Revora name. It is not a data-recovery laboratory, a certified forensic service or a team of accredited recovery engineers. The project does not claim independent laboratory certification, third-party endorsement or a professional recovery-services track record.</p>
+<p>Technical content is published under the project byline. That identifies the publisher responsible for the material; it does not imply that an external specialist has reviewed or approved it. The public <a href="https://github.com/shaunaukb29/video_money">source repository</a> makes website changes inspectable, and the <a href="https://github.com/shaunaukb29/video_money/issues">issue tracker</a> gives readers a route to question or correct a specific technical statement.</p>
+<p>We do not add invented staff biographies, qualifications, customer testimonials, success rates or user counts to make the project appear more established than it is.</p>
+
+<h2>What Revora is trying to solve</h2>
+<p>A damaged video file can fail for several different reasons. Its container index may be missing, the recording may have stopped before it was finalised, encoded samples may be damaged, or the storage device may be returning unreadable data. Those problems need different responses. A tool that simply produces a file that opens has not necessarily recovered the original recording.</p>
+<p>Revora focuses on helping people understand MP4 and MOV container problems, preserve their original footage, identify when a compatible reference recording may be needed and assess whether a recovery output is actually usable. The service is intended to be free to use, without registration or paid repair tiers.</p>
+<p>There are hard limits. Rebuilding container metadata cannot recreate images or sound that were never recorded, overwritten or lost from unreadable storage. Revora does not claim deleted-file recovery, SD-card data recovery or universal camera compatibility.</p>
+
+<h2>How a result becomes a published test</h2>
+<p>A device name on a compatibility page should mean that a particular recording and failure scenario were tested—not that every recording mode from that model is supported. The published development tests follow this evidence sequence:</p>
 <ol>
-<li><strong>Identify the source.</strong> Record whether the healthy sample is an authentic camera-origin recording or a synthetic file generated for testing.</li>
-<li><strong>Preserve the source.</strong> For controlled damage tests, introduce the fault only into a disposable copy and retain the original for comparison.</li>
-<li><strong>Describe the fault.</strong> State whether the case used truncation, atom-aware <code>moov</code> removal or another defined condition. Do not describe controlled faults as naturally damaged field footage.</li>
-<li><strong>Record the recovery conditions.</strong> Identify the method and whether the reference was independent, self-referential or not used.</li>
-<li><strong>Separate verification methods.</strong> Report native FFmpeg decoding separately from browser WebCodecs sampling. A sampled browser check is not a full-file guarantee.</li>
-<li><strong>Publish the boundary.</strong> Include failed and inconclusive tests and limit each conclusion to the exact file and configuration tested.</li>
+<li><strong>Identify the source material.</strong> Record whether the healthy input is an authentic device-origin sample or a synthetic file. A synthetic benchmark is not treated as evidence for a camera model.</li>
+<li><strong>Preserve an intact baseline.</strong> For controlled fault-injection tests, retain the healthy original and apply the simulated damage to a separate disposable copy.</li>
+<li><strong>Describe the exact fault.</strong> Record whether the test used truncation, removal of the <code>moov</code> atom or another defined modification. A deliberately damaged test copy is not described as a naturally corrupted customer recording.</li>
+<li><strong>Record the recovery conditions.</strong> Identify the method, software build and whether it used no reference, a different healthy recording or an intact copy of the same source (self-reference).</li>
+<li><strong>Keep verification results separate.</strong> Report native FFmpeg decoding and browser WebCodecs sampling independently. A successful result from one verifier is not silently promoted into a full-file guarantee.</li>
+<li><strong>Publish failures and uncertainty.</strong> Include blocked, failed and inconclusive attempts. State what the test did not establish, and restrict the conclusion to the recorded file, settings and environment.</li>
 </ol>
-<p>The <a href="/recovery-evidence/">recovery evidence library</a> contains the published test records, source provenance, file measurements, selected hashes, verification outcomes and limitations. The <a href="/compatibility/">compatibility page</a> summarises those results without turning a single test into a model-wide promise.</p>
+<p>This is why the Canon EOS 6D missing-index result identifies a different healthy EOS 6D clip as its reference, while the GoPro and iPhone missing-index records identify self-reference. Those are materially different test conditions. Likewise, the Canon truncation outputs remain labelled partially recovered because frames were missing, even though native FFmpeg reported no decode errors.</p>
+<p>The <a href="/recovery-evidence/">recovery evidence library</a> publishes the test cases and recorded outcomes. The <a href="/compatibility/">compatibility page</a> summarises the tested combinations and names important gaps; neither page should be read as a blanket promise for every file from a listed device.</p>
+
 <h2 id="editorial-standards">Editorial and testing standards</h2>
-<p>Guides are checked against primary technical documentation where available, including Apple's QuickTime File Format documentation, the Library of Congress format description and FFmpeg's FFprobe documentation. Test claims are checked against the project's recorded test reports and structured evidence data. A general file-format reference is used to explain a format; it is not presented as proof that Revora can recover a particular file.</p>
+<p>We use primary technical documentation where it is available and relevant. Apple’s QuickTime File Format documentation helps explain movie atoms and track metadata; the Library of Congress format description provides preservation-oriented format context; FFmpeg documentation describes the behaviour of the diagnostic tools used in the test workflow. These references explain formats and tools. They do not verify Revora's implementation or endorse its results.</p>
 <ul>
-<li><strong>Primary sources first:</strong> prefer format specifications, official developer documentation and the tool's own technical documentation.</li>
-<li><strong>Evidence-linked claims:</strong> device and recovery claims link to the exact test record and disclose controlled damage and reference conditions.</li>
-<li><strong>Visible uncertainty:</strong> partial, inconclusive and safely blocked results remain labelled as such.</li>
-<li><strong>No fabricated authority:</strong> no made-up author profiles, credentials, testimonials, endorsements or performance statistics.</li>
-<li><strong>Material corrections:</strong> factual errors in technical claims should be reported with the page URL and the specific statement.</li>
+<li><strong>Separate fact from inference.</strong> A documented box or stream property is a fact about the inspected file. A suspected cause of corruption is labelled as a possibility unless the test establishes it.</li>
+<li><strong>Scope every compatibility claim.</strong> Name the tested model, recording mode, format, fault, reference condition and verification result where those details are available.</li>
+<li><strong>Do not hide negative results.</strong> A failed profile match or an unavailable browser decoder is part of the evidence, not something to omit from a success summary.</li>
+<li><strong>Use precise verification language.</strong> “FFmpeg decoded without reported errors”, “browser sample decoded” and “fully verified” are not interchangeable statements.</li>
+<li><strong>Do not invent authority.</strong> No fabricated credentials, independent reviews, endorsements, testimonials or performance statistics.</li>
+<li><strong>Correct material errors.</strong> When a claim changes or is found to be wrong, update the relevant guide or evidence record rather than leaving contradictory copy elsewhere on the site.</li>
 </ul>
-<h2>Current product scope</h2>
-<p>The homepage includes a local MP4/MOV structure pre-check. It reads top-level container box headers in the browser and does not upload, repair, decode or certify the selected file. The full recovery engine is the final software integration step. The development evidence published here describes the separate engine test build and must not be read as a claim that every listed case is supported by the currently deployed pre-check.</p>
-<h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format documentation</a> — primary reference for movie atoms and metadata structure.</li><li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format identification and preservation description.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — reference for container and stream inspection.</li></ul><p>These sources provide technical context. They do not endorse Revora or verify any recovery result.</p>
+
+<h2>What the public product currently does</h2>
+<p>The public homepage currently provides a local MP4/MOV container-structure pre-check. It inspects top-level box headers in the browser. It does not repair the file, decode its media, inspect every nested track table or certify that the recording is playable. The pre-check is not the same application build as the separate browser recovery engine used in the development tests.</p>
+<p>The recovery-engine test results published on this site describe a development build. They do not establish that the engine is integrated into the public website, available to visitors or verified in live production. We will update this description when that integration has actually been completed and tested; until then, the distinction stays explicit.</p>
+<p>The public pre-check processes the selected file locally in the browser rather than uploading it to a Revora repair server. That statement applies to the current pre-check workflow only. It should not be interpreted as a blanket privacy guarantee for future features, browser extensions, third-party services or files that a user separately chooses to share.</p>
+
 <h2>Development environment behind the published evidence</h2>
-<p>The public evidence snapshot dated 22 December 2026 was produced with a browser-local development build on macOS 26.6.2, Apple M2 and 8 GiB RAM, headless Chromium 160.0.8195.19, FFmpeg/FFprobe 9.0.2, Rust 1.100.1 and wasm-pack 0.15.2. The FootageFix source was pinned to commit <code>3cdb49db2a41fdab7c03daf86c941d242476c39f</code>. These values describe the test environment; they do not establish compatibility with every browser or prove that the same engine version is live on the public website.</p>
-<h2>Corrections, questions and project history</h2>
-<p>For a factual correction or technical question, use the <a href="https://github.com/shaunaukb29/video_money/issues">public project issue tracker</a>. Include the page URL and the exact statement so it can be checked against the source material. Do not post private recordings, passwords or sensitive information in a public issue. The <a href="https://github.com/shaunaukb29/video_money">project repository</a> records website changes; the evidence page identifies the separate engine branch and pinned engine commit used for its test snapshot.</p>
-<p><strong>Content and evidence reviewed:</strong> 22 December 2026. The date identifies this review snapshot; it is not a claim that the browser repair engine passed live-production verification on that date.</p>
+<p>The evidence snapshot dated 22 December 2026 was produced with a browser-local development build on macOS 26.6.2, Apple M2 with 8 GiB RAM, headless Chromium 160.0.8195.19, FFmpeg/FFprobe 9.0.2, Rust 1.100.1 and wasm-pack 0.15.2. The FootageFix source was pinned to commit <code>3cdb49db2a41fdab7c03daf86c941d242476c39f</code>.</p>
+<p>These details make the recorded environment more specific; they do not make the tests independently reproducible from this page alone. The public evidence dataset is a curated summary and does not expose every damaged input and output artefact. The environment also does not establish compatibility with other browsers, devices or production deployments.</p>
+
+<h2>How to question or correct a claim</h2>
+<p>For a correction or technical question, open an issue in the <a href="https://github.com/shaunaukb29/video_money/issues">public project issue tracker</a>. Include the page URL, the exact sentence in question and—where relevant—the source document, test identifier or reproducible steps. This makes it possible to investigate a concrete claim rather than a general disagreement.</p>
+<p><strong>Do not attach private recordings, personal information, passwords or other sensitive material to a public issue.</strong> The issue tracker is public. If a report requires sharing a private file, describe the problem without uploading the footage.</p>
+<p>The <a href="https://github.com/shaunaukb29/video_money">repository history</a> records website source changes. The evidence page identifies the separate engine branch and pinned engine commit associated with the published development test snapshot.</p>
+<p><strong>Content and evidence reviewed:</strong> 23 December 2026. The review date records this page's editorial review; it is not a claim that the recovery engine passed live-production verification on that date.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format: Movie atoms</a> — primary technical context for movie atoms and metadata structure.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format description and preservation context.</li>
+<li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — container and stream inspection options.</li>
+</ul>
+<p>These sources provide technical context. They do not endorse Revora, certify its software or verify an individual recovery result.</p>
+
 <h2>Further reading</h2>
-<ul><li><a href="/recovery-evidence/">Public recovery evidence and limitations</a></li><li><a href="/how-it-works/">How the recovery workflow is designed</a></li><li><a href="/compatibility/">Tested formats, devices and scenarios</a></li></ul>
+<ul>
+<li><a href="/recovery-evidence/">Public recovery evidence and limitations</a></li>
+<li><a href="/how-it-works/">How the recovery workflow is designed</a></li>
+<li><a href="/compatibility/">Tested formats, devices and scenarios</a></li>
+<li><a href="/reference-video/">Choosing a compatible reference recording</a></li>
+</ul>
