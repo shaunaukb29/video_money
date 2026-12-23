@@ -1,32 +1,102 @@
-<h2>Compatibility depends on the recording, not just the extension</h2>
-<p>Two files can both end in <code>.MP4</code> or <code>.MOV</code> and still use different codecs, profiles, frame rates, bit depths, audio layouts, metadata tracks or container structures. A repair result for one exact recording does not establish universal support for the camera model or file extension.</p>
-<h2>What has been tested</h2>
-<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Recording source</th><th>Specific controlled test</th><th>Reference</th><th>Evidence summary</th></tr></thead><tbody>
-<tr><td>Canon EOS 6D · MOV · H.264 High · 1080p25</td><td>EOF truncation at 92% and 70%</td><td>None</td><td>Remux outputs produced; native FFmpeg decode reported zero errors. Truncated endings still omitted 12 and 39 frames respectively.</td></tr>
-<tr><td>Canon EOS 6D · MOV · H.264 High · 1080p25</td><td>Atom-aware <code>moov</code> removal</td><td>Distinct EOS 6D clip</td><td>Three tracks rebuilt; native FFmpeg decode reported zero errors; browser sample validation partial.</td></tr>
-<tr><td>GoPro HERO5 Black · MP4 · H.264 · 848×480 · 29.97 fps</td><td>Trailing <code>moov</code> removal</td><td>Same original clip</td><td>Five tracks; GPMF telemetry byte-identical; native video/audio decode passed; browser sample validation partial.</td></tr>
-<tr><td>GoPro HERO6 Black · MP4 · H.264 · 848×480 · 29.97 fps</td><td>Trailing <code>moov</code> removal</td><td>Same original clip</td><td>Five tracks; GPMF telemetry byte-identical; native video/audio decode passed; browser sample validation partial.</td></tr>
-<tr><td>iPhone 14 · MOV · HEVC Main 10 HDR HLG · 1080p30</td><td>Trailing <code>moov</code> removal</td><td>Same original recording</td><td>Three tracks rebuilt; native FFmpeg decode passed; browser HEVC check inconclusive.</td></tr>
-</tbody></table></div>
-<p><strong>Important:</strong> the camera-origin samples are authentic recordings, but the damaged examples were made by controlled fault injection on disposable copies of healthy originals. No naturally field-corrupted recordings have been tested. These results apply only to the exact files and settings documented.</p>
-<h2>Reference requirements matter</h2>
-<p>The Canon missing-index test used a distinct second EOS 6D clip. The GoPro HERO5, GoPro HERO6 and iPhone 14 missing-index tests used an intact copy of the same original recording as the reference. These self-reference results should not be confused with independent-reference validation. The Canon no-reference truncation cases are separate tests.</p>
-<h2>What has not been validated</h2>
-<ul>
-<li>DJI drone recordings or DJI-specific structures such as <code>mijd</code>.</li>
-<li>Modern MP4/MOV dashcam recordings and MPEG-TS dashcam footage.</li>
-<li>Multi-chapter GoPro recordings and companion LRV/THM files.</li>
-<li>WebM, MKV, AVI, fragmented MP4, MPEG-TS, Sony RSV and Insta360 INSV in the browser WASM build.</li>
-<li><code>canon_repi</code> recovery; no authentic <code>repi</code> fixture has been tested.</li>
-<li>Deleted-file recovery, SD-card recovery and damaged-frame re-encoding.</li>
-<li>Firefox and Safari; reported browser workflow evidence currently uses headless Chromium on macOS.</li>
-</ul>
-<h2>Known no-reference limitations</h2>
-<p>In the tested GoPro HERO5 and HERO6 cases, the built-in profile selector chose incompatible resolutions and the verifier safely blocked the invalid outputs. In the iPhone 14 no-reference test, profile selection was ambiguous and chose an iPhone 12 Pro profile in a 99.9% tie; strict FFmpeg decoding reported <code>cu_qp_delta</code> and <code>CABAC_MAX_BIN</code> errors. These cases are not presented as clean recoveries.</p>
-<h2>How to read a compatibility claim</h2>
-<p>Look for the exact device, source file, codec, resolution, frame rate, damage scenario, reference type and verification status. A result marked partially validated is not a full-file guarantee. A synthetic FFmpeg benchmark is useful for testing the pipeline but is not proof of camera compatibility.</p>
-<div class="article-callout"><p><strong>Revora publishes compatibility by tested scenario, not by marketing category.</strong> A brand name alone is not evidence that every model or recording mode works.</p></div>
-<h2>Find the underlying test record</h2>
-<p>See the <a href="/recovery-evidence/">full recovery evidence and limitations</a> for source provenance, file sizes, hashes, reference types, verification detail and unsuccessful cases.</p>
+<section class="article-callout"><p><strong>Read this before relying on a compatibility claim:</strong> the results below come from controlled development tests on disposable copies of healthy source recordings. Revora has not yet tested naturally corrupted camera files. A result for one recording mode is not proof that every file from that model can be repaired.</p></section>
 
-<h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format documentation</a> — describes movie atoms and their metadata role.</li><li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format identification and preservation description.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — how container and stream metadata can be inspected.</li></ul><p>These sources explain container formats and diagnostic tools. They are not endorsements of Revora or proof that any particular damaged recording can be recovered.</p>
+<h2>What “compatible” actually means</h2>
+<p>A camera name, file extension or codec label is not enough to predict recovery. Two <code>.MOV</code> files can use different codecs, bit depths, frame rates, audio layouts, metadata tracks and container structures. Even the same camera can produce materially different files in different recording modes.</p>
+<p>For that reason, this page reports compatibility by <strong>device + recording configuration + damage scenario + recovery method + verification result</strong>. It does not use broad labels such as “supports GoPro” or “works with iPhone”.</p>
+
+<h2>At a glance: documented camera tests</h2>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Device and source recording</th><th>Scenario tested</th><th>Reference condition</th><th>Outcome</th></tr></thead><tbody>
+<tr><td><strong>Canon EOS 6D</strong><br>MOV · H.264 High · 1920×1080 · 25 fps · PCM 48 kHz</td><td>Missing <code>moov</code></td><td>Different healthy clip from same model</td><td>Three tracks rebuilt; native full decode reported zero errors; browser sampling partial. <strong>Partially recovered.</strong></td></tr>
+<tr><td><strong>Canon EOS 6D</strong><br>Same source recording</td><td>EOF truncation, 92% retained</td><td>No reference</td><td>Output decoded without reported FFmpeg errors, but 12 ending frames remained missing. <strong>Partially recovered.</strong></td></tr>
+<tr><td><strong>Canon EOS 6D</strong><br>Same source recording</td><td>EOF truncation, 70% retained</td><td>No reference</td><td>Output decoded without reported FFmpeg errors, but 39 ending frames remained missing. <strong>Partially recovered.</strong></td></tr>
+<tr><td><strong>GoPro HERO5 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps · AAC + data tracks</td><td>Trailing <code>moov</code> removed</td><td>Intact copy of the same recording</td><td>Five tracks rebuilt; GPMF telemetry byte-identical; native video/audio decode passed; browser sampling partial. <strong>Partially recovered.</strong></td></tr>
+<tr><td><strong>GoPro HERO6 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps · AAC + data tracks</td><td>Trailing <code>moov</code> removed</td><td>Intact copy of the same recording</td><td>Five tracks rebuilt; GPMF telemetry byte-identical; native video/audio decode passed; browser sampling partial. <strong>Partially recovered.</strong></td></tr>
+<tr><td><strong>Apple iPhone 14</strong><br>MOV · HEVC Main 10 HDR HLG · 1920×1080 · 30 fps · AAC</td><td>Trailing <code>moov</code> removed</td><td>Intact copy of the same recording</td><td>Three tracks rebuilt; native FFmpeg decode passed; browser check inconclusive because the test browser lacked an HEVC Main 10 decoder. <strong>Partially recovered; browser validation inconclusive.</strong></td></tr>
+</tbody></table></div>
+<p>The table is a summary, not a guarantee. “Partially recovered” describes the recovery outcome in the development record. “Partially validated” describes the limited browser verification. They are related but not interchangeable labels.</p>
+
+<h2>Detailed test records</h2>
+<section class="evidence-record" id="canon-eos-6d">
+<div class="record-heading"><div><span class="record-kicker">CANON EOS 6D · THREE CONTROLLED TESTS</span><h3>1080p25 H.264 MOV with PCM audio</h3></div><span class="status-pill status-pill--partial">Partially recovered</span></div>
+<p>The source was an authentic Canon EOS 6D recording, <code>mvi_9112.mov</code>, from the FFmpeg sample collection. Its tested configuration was MOV, H.264 High, 1920×1080 at 25 fps, with PCM audio at 48 kHz.</p>
+<ul>
+<li><strong>Missing-index test:</strong> the <code>moov</code> atom was removed using an atom-aware operation. Recovery used a different healthy EOS 6D recording, <code>mvi_9113.mov</code>, as an independent same-model reference. Three tracks were rebuilt. Native FFmpeg full decode exited successfully with zero reported errors. Browser WebCodecs decoded 10 sampled frames, so browser validation remained partial.</li>
+<li><strong>Mild truncation:</strong> a disposable copy was truncated with 92% retained. No reference was used. The output had 12 fewer ending frames than the source.</li>
+<li><strong>Moderate truncation:</strong> a separate disposable copy was truncated with 70% retained. No reference was used. The output had 39 fewer ending frames than the source.</li>
+</ul>
+<p>The two truncation outputs had zero reported FFmpeg decode errors, but the missing ending frames were not recreated. They are correctly classified as partial recovery, not complete restoration.</p>
+<p>Source sample: <a href="https://samples.ffmpeg.org/mov/canon_6d/mvi_9112.mov" rel="nofollow">Canon EOS 6D MOV recording</a>. Test records: <a href="/recovery-evidence/#canon-independent">missing-index test</a> and <a href="/recovery-evidence/#canon-truncation">truncation tests</a>.</p>
+</section>
+
+<section class="evidence-record" id="gopro-hero5">
+<div class="record-heading"><div><span class="record-kicker">GOPRO HERO5 BLACK</span><h3>848×480 H.264 MP4 with telemetry tracks</h3></div><span class="status-pill status-pill--partial">Partially recovered</span></div>
+<p>The test used GoPro's <code>hero5.mp4</code> sample: H.264 video at 848×480 and 29.97 fps, with AAC audio and three additional data tracks. The trailing <code>moov</code> atom was removed from a disposable copy. Recovery used an intact copy of the <strong>same original recording</strong> as its reference.</p>
+<p>Five tracks were rebuilt. The GPMF telemetry payload (164,664 bytes) was byte-identical to the original. Native video and audio decoding reported zero errors. Browser WebCodecs decoded 12 sampled frames, but the result remained partially validated rather than fully checked end to end.</p>
+<p><strong>No-reference result:</strong> a separate attempt selected a 1920×1080, 60 fps profile for this 848×480, 29.97 fps source. The verifier rejected the mismatch and blocked the output. This is a safe failure, not a successful no-reference repair.</p>
+<p>Source sample: <a href="https://raw.githubusercontent.com/gopro/gpmf-parser/main/samples/hero5.mp4" rel="nofollow">GoPro HERO5 sample recording</a>. Evidence: <a href="/recovery-evidence/#gopro">HERO5 recovery and failed no-reference test</a>.</p>
+</section>
+
+<section class="evidence-record" id="gopro-hero6">
+<div class="record-heading"><div><span class="record-kicker">GOPRO HERO6 BLACK</span><h3>848×480 H.264 MP4 with telemetry tracks</h3></div><span class="status-pill status-pill--partial">Partially recovered</span></div>
+<p>The test used GoPro's <code>hero6.mp4</code> sample, also H.264 at 848×480 and 29.97 fps, with AAC audio and three additional data tracks. The trailing <code>moov</code> atom was removed from a disposable copy. As with the HERO5 test, the reference was an intact copy of the <strong>same original recording</strong>, not a separate clip from the camera.</p>
+<p>Five tracks were rebuilt. The GPMF telemetry payload (108,868 bytes) was byte-identical to the original. Native video and audio decoding reported zero errors. Browser WebCodecs decoded 12 sampled frames; the overall browser status remained partial.</p>
+<p><strong>No-reference result:</strong> the profile selector chose 3840×2160 at 24 fps for the 848×480, 29.97 fps source. The verifier blocked the incompatible output.</p>
+<p>Source sample: <a href="https://raw.githubusercontent.com/gopro/gpmf-parser/main/samples/hero6.mp4" rel="nofollow">GoPro HERO6 sample recording</a>. Evidence: <a href="/recovery-evidence/#gopro">HERO6 recovery and failed no-reference test</a>.</p>
+</section>
+
+<section class="evidence-record" id="iphone-14">
+<div class="record-heading"><div><span class="record-kicker">APPLE IPHONE 14</span><h3>1080p30 HEVC Main 10 HDR HLG MOV</h3></div><span class="status-pill status-pill--caution">Browser check inconclusive</span></div>
+<p>The tested file, <code>IMG_1860_2.MOV</code>, used HEVC Main 10 HDR HLG at 1920×1080 and 30 fps, with AAC audio. The trailing <code>moov</code> atom was removed from a disposable copy. Recovery used an intact copy of the <strong>same recording</strong> as the reference.</p>
+<p>Three tracks were rebuilt and native FFmpeg full decode reported zero errors. However, the headless Chromium test environment did not have an HEVC Main 10 WebCodecs decoder, so browser frame verification was inconclusive; it did not establish browser playback compatibility.</p>
+<p><strong>No-reference result:</strong> profile selection chose an iPhone 12 Pro profile in a 99.9% tie. Strict decoding reported <code>cu_qp_delta</code> and <code>CABAC_MAX_BIN</code> errors. This is not a clean recovery and must not be counted as iPhone 14 no-reference support.</p>
+<p>See the <a href="/recovery-evidence/#iphone">iPhone 14 test record and no-reference failure</a>.</p>
+</section>
+
+<h2>Why the reference type changes the strength of the evidence</h2>
+<p>The Canon missing-index test is the only documented camera case here that used a <strong>different healthy recording</strong> from the same camera model as its reference. The GoPro HERO5, GoPro HERO6 and iPhone 14 missing-index tests used an intact copy of the exact same original recording before damage was introduced. That demonstrates reconstruction under a self-reference test condition; it does not demonstrate that a separately recorded donor clip will work equally well.</p>
+<p>The Canon truncation tests used no reference because they used a remux workflow. Those results should not be mixed with the missing-<code>moov</code> reconstruction cases. Read <a href="/reference-video/">how to choose and compare a reference video</a> for the practical differences.</p>
+
+<h2>Formats and recording workflows not yet validated</h2>
+<p>The project targets MP4 and MOV container recovery, but that target is not universal format support. The specific evidence above covers only the listed recording configurations and controlled damage cases.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Device or format area</th><th>Current evidence status</th><th>What that means</th></tr></thead><tbody>
+<tr><td>DJI drones and DJI-specific structures (including <code>mijd</code>)</td><td><strong>Not tested</strong></td><td>No DJI-origin recording has been validated in this recovery workflow.</td></tr>
+<tr><td>Sony cameras and Sony RSV</td><td><strong>Not tested / not wired</strong></td><td>No Sony camera recording test is published; Sony RSV is not wired in this browser build.</td></tr>
+<tr><td>Blackmagic cameras</td><td><strong>Not tested</strong></td><td>No Blackmagic-origin sample has been validated.</td></tr>
+<tr><td>Dashcams</td><td><strong>Not tested</strong></td><td>No modern MP4/MOV or MPEG-TS dashcam recording has been validated.</td></tr>
+<tr><td>Other iPhone and Android models</td><td><strong>Not tested</strong></td><td>The iPhone 14 result does not establish support for other phone models or modes.</td></tr>
+<tr><td>GoPro multi-chapter recordings and LRV/THM companion files</td><td><strong>Not tested</strong></td><td>The two sample-file tests do not cover multi-chapter recordings or companion-file workflows.</td></tr>
+<tr><td>WebM, MKV and AVI</td><td><strong>Not wired in this browser build</strong></td><td>No compatibility claim is made for these containers.</td></tr>
+<tr><td>Fragmented MP4 and MPEG-TS</td><td><strong>Not wired in this browser build</strong></td><td>These structures are outside the current validated workflow.</td></tr>
+<tr><td>Insta360 INSV</td><td><strong>Not wired in this browser build</strong></td><td>No INSV recovery test is published.</td></tr>
+<tr><td>Deleted-file recovery, SD-card recovery, physically failing media and damaged-frame re-encoding</td><td><strong>Not validated</strong></td><td>These are different problems from reconstructing a damaged MP4/MOV container index.</td></tr>
+</tbody></table></div>
+<p>“Not tested” does not mean “impossible to recover”. It means Revora does not currently have evidence to claim that it works. “Not wired” means the format or workflow is outside the current browser build, rather than merely awaiting a device-specific test.</p>
+
+<h2>Browser and verification limits</h2>
+<p>The published recovery tests were run in a development environment on macOS 26.6.2 using an Apple M2 with 8 GiB RAM, headless Chromium 160.0.8195.19, FFmpeg/FFprobe 9.0.2, Rust 1.100.1 and wasm-pack 0.15.2. Firefox and Safari have not been benchmarked.</p>
+<p>WebCodecs checks sampled 4–12 keyframe-aligned frames. Sampling is useful for catching some problems, but it is not full-file visual or audio verification. Native FFmpeg decode and browser WebCodecs sampling are reported separately because they test different paths. A zero-error native decode does not prove that every frame, track, timestamp or playback path is correct.</p>
+<p>The largest demonstrated end-to-end browser pipeline input was approximately 320.4 MB of <strong>synthetic FFmpeg-generated footage</strong>. That is a pipeline benchmark, not a camera compatibility result. 500 MiB and 1 GiB end-to-end inputs were not tested.</p>
+
+<h2>What the public Revora tool currently does</h2>
+<div class="article-callout"><p><strong>Important product-status distinction:</strong> the public homepage currently provides a local MP4/MOV top-level container-structure pre-check. It does not perform the recovery tests described on this page, repair the selected file or decode its media. The full browser recovery engine has not yet been integrated into the public workflow. These are development-engine test results, not proof of a live public repair service.</p></div>
+<p>Before treating any future compatibility result as production support, the integrated public workflow needs to be tested on the relevant browser, hardware, source files and failure conditions. The project will publish that evidence separately rather than silently extending these development results into broader claims.</p>
+
+<h2>How to assess a result for your own recording</h2>
+<ul>
+<li>Identify the exact camera model and recording mode, not just the file extension.</li>
+<li>Record resolution, frame rate, codec/profile, bit depth or HDR mode, audio settings and any data tracks where known.</li>
+<li>Identify the failure pattern: missing index, truncation, playback stopping early, read errors or something else.</li>
+<li>Check whether the documented test used no reference, an independent same-model reference or self-reference.</li>
+<li>Read the verification status and limitations; do not equate “file created” with “footage fully restored”.</li>
+<li>Keep the original recording unchanged and verify any recovered output from beginning to end, including audio, seeking and expected duration.</li>
+</ul>
+<p>If the file is important, start with the preservation steps in <a href="/recover-interrupted-recording/">the interrupted-recording guide</a>. For the full test inputs, hashes, failed attempts and methodology, use the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format: Movie atoms</a> — container metadata and movie structure.</li>
+<li><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml">Library of Congress: QuickTime File Format</a> — format description and preservation context.</li>
+<li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — inspection of container and stream properties.</li>
+<li><a href="https://github.com/gopro/gpmf-parser">GoPro GPMF parser project</a> — source repository for the HERO5/HERO6 sample recordings used in the published tests.</li>
+</ul>
+<p>These references explain media formats and sample provenance. They are not endorsements of Revora and do not independently validate the recovery results.</p>
