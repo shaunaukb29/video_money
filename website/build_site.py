@@ -424,7 +424,7 @@ def page_html(path: str, page: dict) -> str:
         ]
         project_ref = {"@id": BASE_URL + "/#project"}
         graph = [
-            {"@type": "WebPage", "name": page["title"], "description": page["description"], "url": canonical, "dateModified": SITE_REVIEWED_DATE, "publisher": project_ref},
+            {"@type": "WebPage", "name": page["title"], "description": page["description"], "url": canonical, "dateModified": reviewed_date, "publisher": project_ref},
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
         ]
         if path in {"/moov-atom-not-found/", "/recover-interrupted-recording/", "/reference-video/", "/how-it-works/", "/compatibility/", "/recovery-evidence/"}:
@@ -433,7 +433,7 @@ def page_html(path: str, page: dict) -> str:
                 "headline": page["h1"],
                 "description": page["description"],
                 "mainEntityOfPage": canonical,
-                "dateModified": SITE_REVIEWED_DATE,
+                "dateModified": reviewed_date,
                 "author": {"@type": "Organization", "name": "Revora project", "url": BASE_URL + "/about/"},
                 "publisher": project_ref,
                 "image": og_image,
