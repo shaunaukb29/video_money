@@ -64,18 +64,18 @@ PAGES = {
         "h1": "What is a reference video?",
         "lead": "A reference video is a healthy recording that can help some recovery methods identify how a camera encoded and packaged its media streams.",
         "content": """<h2>Why would a repair method need one?</h2><p>When an MP4 or MOV index is missing or badly damaged, a recovery method may need additional information about the video and audio streams to rebuild a playable container. A healthy reference clip can provide clues about the camera's stream configuration.</p><p>The reference is not used as replacement footage. It does not restore the scenes, frames or audio that are absent from the damaged recording.</p>
-<section class="video-tutorial" aria-labelledby="watch-reference-video" style="margin:2rem 0">
+<section class="video-tutorial" aria-labelledby="watch-reference-video" style="margin:2rem 0;max-width:100%">
   <h2 id="watch-reference-video">Watch: How to choose a reference video</h2>
   <p>A 70-second overview explaining what a reference recording is, which camera settings matter, common mistakes to avoid, and what a reference can and cannot recover.</p>
-  <figure style="margin:1rem 0 0">
-    <video controls playsinline preload="metadata" poster="/assets/videos/revora-reference-video-thumbnail.jpg" aria-label="How to Choose a Reference Video for MP4 and MOV Repair" style="width:100%;max-width:760px;height:auto;border-radius:12px;display:block;background:#0d1b2a">
+  <figure style="margin:1rem 0 0;max-width:100%">
+    <video controls playsinline preload="metadata" poster="/assets/videos/revora-reference-video-thumbnail.jpg" aria-label="How to Choose a Reference Video for MP4 and MOV Repair" style="width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;display:block;background:#0d1b2a">
       <source src="/assets/videos/revora-reference-video.mp4" type="video/mp4" />
       <track kind="captions" src="/assets/videos/revora-reference-video-captions.vtt" srclang="en" label="English" default />
       Your browser does not support HTML5 video playback. Use the transcript below instead.
     </video>
     <figcaption style="margin-top:0.5rem;font-size:0.9rem;opacity:0.85">How to Choose a Reference Video for MP4 &amp; MOV Repair (1:10, English captions included).</figcaption>
   </figure>
-  <details style="margin-top:1rem;padding:0.9rem 1rem;border:1px solid rgba(255,255,255,0.16);border-radius:10px;max-width:760px">
+  <details style="margin-top:1rem;padding:0.9rem 1rem;border:1px solid rgba(13,27,42,0.16);border-radius:10px;max-width:100%">
     <summary style="cursor:pointer;font-weight:600">Read full video transcript</summary>
     <div style="margin-top:0.75rem;line-height:1.6">
       <p><strong>Scene 1 — Introduction:</strong> Sometimes, repairing a damaged video requires more than the damaged file itself. A compatible healthy recording can help identify the structure of the original video.</p>
