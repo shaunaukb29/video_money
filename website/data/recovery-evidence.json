@@ -313,5 +313,5 @@
     "webcodecs": "Sampled 4–12 keyframe-aligned frames; never evidence of complete full-file validation.",
     "hosting": "Production COOP/COEP headers require live-host verification for SharedArrayBuffer cancellation."
   },
-  "data_note": "SHA-256 hashes are included where supplied in the underlying test record. This curated dataset is a public summary, not a replacement for the original test reports."
+  "data_note": "SHA-256 hashes are included where supplied in the underlying test record. This curated dataset is a public summary, not a replacement for the original test reports. The per-record duration_seconds values are elapsed repair/verification operation times, not the media duration of the video. Missing SHA-256 values marked Not recorded were not supplied in the underlying curated record; they must not be inferred."
 }
