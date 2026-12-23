@@ -122,7 +122,7 @@ h1 { max-width: 760px; margin: 18px 0 20px; font-size: clamp(42px, 5.4vw, 68px);
 .article-body strong { color: #342c33; }
 .article-callout { margin: 27px 0; padding: 19px 21px; border-left: 3px solid var(--rose); background: var(--rose-pale); border-radius: 0 12px 12px 0; }
 .article-callout p:last-child { margin-bottom: 0; }
-.article-aside { align-self: start; position: sticky; top: 28px; padding: 21px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.article-aside { align-self: start; padding: 21px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 .article-aside h2 { font-size: 16px; letter-spacing: -.02em; margin-bottom: 12px; }
 .article-aside a { display: block; padding: 8px 0; border-top: 1px solid #f0eaed; color: #62545d; font-size: 13px; text-decoration: none; }
 .article-aside a:hover { color: var(--rose); }
