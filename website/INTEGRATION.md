@@ -1,6 +1,6 @@
 # Website integration notes
 
-This folder is a static website overlay. It does not contain or replace the separately developed Rust/WASM browser repair engine. It deliberately avoids a non-functional upload control.
+This folder contains the crawlable website and product content for Revora. The working browser repair engine is a separate application component; keep its deployment and integration paths aligned with the public website. Do not describe the product as a pre-check-only tool.
 
 ## Apply to the website branch
 
@@ -26,4 +26,4 @@ Canonical host: `https://revora-tech.vercel.app`. Eight public routes are listed
 
 ## Product boundary
 
-The evidence page describes the development engine and exact test environment. It is not proof that the same tested build is deployed to the public website. Before integration, verify the release artifact, browser compatibility, network/privacy behaviour, file handling and live COOP/COEP headers.
+The evidence page describes controlled engine tests and their exact environment. Keep claims scoped to those cases. For each release, verify the deployed browser workflow, supported browsers, network/privacy behaviour, file handling, cleanup and COOP/COEP headers.
