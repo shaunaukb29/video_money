@@ -457,7 +457,7 @@ def page_html(path: str, page: dict) -> str:
             if video_end >= 0:
                 video_end += len("</section>")
                 video_section = content[video_start:video_end]
-                content = video_section + "\\n\\n" + content[:video_start] + content[video_end:]
+                content = video_section + "\n\n" + content[:video_start] + content[video_end:]
     if page.get("type") == "home":
         main = f'''<main id="main">{content}</main>'''
     else:
@@ -606,9 +606,9 @@ def main() -> None:
                 '</video:video>'
             )
         url_entries.append(entry + '</url>')
-    urls = "\\n".join(url_entries)
+    urls = "\n".join(url_entries)
     (DIST / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\\n{urls}\\n</urlset>\\n',
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
     print(f"Generated {len(PAGES)} static pages in {DIST}; {len(PUBLIC_PATHS)} indexable URLs; base URL {BASE_URL}")
