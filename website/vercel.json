@@ -36,5 +36,6 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "python3 build_site.py"
 }

@@ -8,6 +8,7 @@ Static, crawlable product website and public recovery evidence library for Revor
 - `/moov-atom-not-found/` — MP4/MOV container-index guide
 - `/recover-interrupted-recording/` — safe first-response and interrupted-recording guide
 - `/reference-video/` — reference matching and diagnostic guidance
+- `/reference-video/watch/` — dedicated video watch page and transcript
 - `/how-it-works/` — intended workflow and verification status definitions
 - `/compatibility/` — tested scenarios and explicit untested formats/devices
 - `/about/` — project ownership, testing principles and correction route
@@ -22,13 +23,13 @@ python3 build_site.py
 python3 -m http.server 4173 --directory dist
 ```
 
-The build uses Python's standard library only. It regenerates `dist/`, the eight-URL sitemap and `robots.txt`. The Google Search Console HTML verification tag is maintained in `build_site.py` and emitted on the homepage.
+The build uses Python's standard library only. It regenerates all pages and assets in `dist/`, the nine-URL sitemap and `robots.txt`. Vercel runs this build command for every deployment, so it does not rely on previously generated files being current. The Google Search Console HTML verification tag is maintained in `build_site.py` and emitted on the homepage.
 
 ## Vercel
 
 - Root Directory: `website`
 - Framework Preset: Other
-- Build Command: blank
+- Build Command: `python3 build_site.py` (enforced by `website/vercel.json`)
 - Output Directory: `dist`
 - Install Command: blank
 - Include files outside root: OFF
