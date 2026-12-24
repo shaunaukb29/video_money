@@ -516,6 +516,8 @@ def page_html(path: str, page: dict) -> str:
         '<meta property="og:video:type" content="video/mp4">\n'
         '<meta property="og:video:width" content="1920">\n'
         '<meta property="og:video:height" content="1080">'
+        '<meta property="og:video:image" content="' + BASE_URL + '/assets/videos/revora-reference-video-thumbnail.jpg'>\n'
+        '<meta property="og:video:duration" content="70">'
         if path == "/reference-video/watch/" else ""
     )
     jsonld = ""
@@ -570,7 +572,7 @@ def page_html(path: str, page: dict) -> str:
                 "name": "How to Choose a Reference Video for MP4 & MOV Repair",
                 "description": "A 70-second guide to choosing a compatible healthy reference recording for MP4 and MOV repair. Learn which camera settings to match, which clips to avoid and what a reference can and cannot recover.",
                 "thumbnailUrl": [BASE_URL + "/assets/videos/revora-reference-video-thumbnail.jpg"],
-                "uploadDate": "2026-12-23",
+                "uploadDate": "2026-12-24",
                 "duration": "PT1M10.25S",
                 "contentUrl": BASE_URL + "/assets/videos/revora-reference-video.mp4",
                 "encodingFormat": "video/mp4",
@@ -653,7 +655,7 @@ def main() -> None:
                 '<video:description>A 70-second guide to choosing a compatible healthy reference recording for MP4 and MOV repair, matching camera settings and understanding recovery limitations.</video:description>'
                 f'<video:content_loc>{BASE_URL}/assets/videos/revora-reference-video.mp4</video:content_loc>'
                 '<video:duration>70</video:duration>'
-                '<video:publication_date>2026-12-23</video:publication_date>'
+                '<video:publication_date>2026-12-24</video:publication_date>'
                 '<video:family_friendly>yes</video:family_friendly>'
                 '<video:requires_subscription>no</video:requires_subscription>'
                 '<video:live>no</video:live>'
