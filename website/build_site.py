@@ -465,12 +465,13 @@ def page_html(path: str, page: dict) -> str:
     og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/" else "/assets/og-image.png")
     og_image_width = "1280" if path == "/reference-video/" else "1200"
     og_image_height = "720" if path == "/reference-video/" else "630"
+    og_image_alt = "How to Choose a Reference Video for MP4 and MOV Repair" if path == "/reference-video/" else "Revora — free video repair and recovery evidence"
     og_type = "video.other" if path == "/reference-video/" else "website"
     og_video_meta = (
-        '<meta property="og:video" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\\n'
-        '<meta property="og:video:secure_url" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\\n'
-        '<meta property="og:video:type" content="video/mp4">\\n'
-        '<meta property="og:video:width" content="1920">\\n'
+        '<meta property="og:video" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\n'
+        '<meta property="og:video:secure_url" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\n'
+        '<meta property="og:video:type" content="video/mp4">\n'
+        '<meta property="og:video:width" content="1920">\n'
         '<meta property="og:video:height" content="1080">'
         if path == "/reference-video/" else ""
     )
@@ -567,7 +568,7 @@ def page_html(path: str, page: dict) -> str:
   <meta property="og:image" content="{escape(og_image)}">
   <meta property="og:image:width" content="{og_image_width}">
   <meta property="og:image:height" content="{og_image_height}">
-  <meta property="og:image:alt" content="Revora — free video repair and recovery evidence">
+  <meta property="og:image:alt" content="{og_image_alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
