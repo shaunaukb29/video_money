@@ -23,7 +23,7 @@ PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrup
 
 PAGES = {
     "/": {
-        "title": "Free Online MP4 & MOV Video Repair | Revora",
+        "title": "Free MP4 & MOV Video Repair Tool Online | Revora",
         "description": "Free browser-based MP4 and MOV video repair. Diagnose damaged recordings, attempt supported recovery methods, verify outputs and review documented Canon, GoPro and iPhone test evidence.",
         "label": "Free online video repair · MP4 and MOV",
         "h1": "Free online video repair for damaged MP4 and MOV.",
@@ -201,7 +201,7 @@ PAGES = {
     },
     "/reference-video/": {
         "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
-        "description": "Learn how to match camera settings, compare MP4/MOV streams with FFprobe and understand the independent-reference and self-reference tests documented by Revora.",
+        "description": "Learn how to match camera settings, compare MP4/MOV streams with FFprobe and understand Revora’s documented reference tests.",
         "label": "Choosing a compatible reference",
         "h1": "How to choose a reference video for MP4 and MOV repair",
         "lead": "A healthy reference can help some recovery methods rebuild a damaged container. The useful question is not simply whether two files are both MP4 or MOV, but how closely their camera, recording mode and media streams match.",
@@ -233,7 +233,7 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
         "description": "See how Revora diagnoses damaged MP4 and MOV recordings, selects a supported recovery method, uses a reference when required and verifies the exported result.",
         "label": "Recovery workflow",
         "h1": "How Revora's MP4 and MOV repair workflow works",
-        "lead": "The planned experience is designed to make each stage understandable: inspect the file, explain the recovery path, attempt repair and report what validation can actually confirm.",
+        "lead": "See how the workflow distinguishes container diagnosis, reference requirements, bounded recovery attempts and output verification.",
         "content": """<div class="article-callout"><p><strong>Current product:</strong> Revora is a working browser-based MP4/MOV video repair tool. Select a damaged recording, review its diagnosis and any reference requirement, run a supported recovery attempt, then verify and export the result. The steps below explain the workflow and its validation standards.</p></div>
 <h2>1. Inspect the recording</h2><p>The first step is to check whether the uploaded file is a supported video container and inspect the structure that remains. A diagnosis should distinguish a healthy file, a potentially repairable structure, a case that may need a reference clip and a case where no safe recovery method is available.</p>
 <h2>2. Explain the recovery requirements</h2><p>Before a repair attempt, the tool should explain the likely issue, the proposed method and whether a compatible healthy reference recording is needed. The goal is to help people understand what will happen rather than presenting every damaged file as recoverable.</p>
@@ -244,8 +244,8 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 <h2>What can Revora recover?</h2><p>Revora focuses on MP4 and MOV files and on the specific recovery methods documented in the compatibility and evidence pages. Some truncation cases may be recoverable without a reference; missing movie metadata may require a close reference recording. Unsupported codecs, unreadable storage, overwritten data and media that was never recorded remain outside what software reconstruction can restore.</p>""",
     },
     "/compatibility/": {
-        "title": "Video Repair Format and Device Compatibility | Revora",
-        "description": "Understand Revora's initial MP4/MOV focus and why video repair compatibility depends on container, codec, recording settings and damage type.",
+        "title": "MP4 & MOV Video Repair Compatibility: Tested Cameras & Formats | Revora",
+        "description": "See exact Canon, GoPro and iPhone recording tests, reference types, recovery outcomes, verification limits and camera formats not yet validated.",
         "label": "Tested devices, formats and limits",
         "h1": "Which cameras and video formats has Revora tested?",
         "lead": "See the exact Canon, GoPro and iPhone recording configurations tested so far, how each damaged copy was reconstructed, which reference was used and where verification remains incomplete.",
@@ -258,8 +258,8 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 <h2>Compatibility updates</h2><p>The public compatibility matrix will expand only when exact test evidence is available. Current device-specific test records are listed in the <a href="/recovery-evidence/">recovery evidence library</a>.</p>""",
     },
     "/about/": {
-        "title": "About Revora: Video Recovery Project & Testing Standards",
-        "description": "Learn about Revora's goal: make video recovery more understandable with clear diagnostics, careful repair attempts and honest validation.",
+        "title": "About Revora: Free Online MP4 & MOV Video Repair",
+        "description": "Learn about Revora's free browser-based MP4/MOV video repair tool, its recovery methods, controlled tests and transparent limitations.",
         "label": "Why Revora is being built",
         "h1": "Video recovery should be clear, not mysterious.",
         "lead": "Revora is built around a simple idea: people with damaged footage deserve an honest explanation of what may be wrong, what can be attempted and what the result actually proves.",
@@ -311,7 +311,7 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 
 PAGES["/"] = {
     "title": "Free Online MP4 & MOV Video Repair | Revora",
-    "description": "Inspect MP4/MOV container structure in your browser, read practical recovery guides and review documented Canon, GoPro and iPhone video-repair tests.",
+    "description": "Free online MP4 and MOV video repair for corrupted or damaged recordings. Diagnose missing moov metadata, interrupted recordings and other file problems with Revora.",
     "label": "Free online video repair · MP4 and MOV",
     "h1": "Free online video repair for damaged MP4 and MOV.",
     "lead": "Revora is a free browser-based MP4 and MOV video repair tool. Select a damaged recording, review its diagnosis and recovery requirements, run an appropriate repair attempt, then verify and export the result. Recovery depends on the media data that remains.",
