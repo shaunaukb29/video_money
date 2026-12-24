@@ -24,14 +24,14 @@ PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrup
 PAGES = {
     "/": {
         "title": "Free Online MP4 & MOV Video Repair | Revora",
-        "description": "Inspect an MP4 or MOV container in your browser, explore practical video-recovery guides and review documented Canon, GoPro and iPhone recovery tests.",
+        "description": "Free browser-based MP4 and MOV video repair. Diagnose damaged recordings, attempt supported recovery methods, verify outputs and review documented Canon, GoPro and iPhone test evidence.",
         "label": "Free online video repair · MP4 and MOV",
         "h1": "Free online video repair for damaged MP4 and MOV.",
-        "lead": "Revora brings file-structure checks, practical recovery guidance and documented test evidence together in one browser-first video-recovery project. Start with a local container pre-check, then explore the exact recovery conditions we have tested.",
+        "lead": "Revora is a free browser-based MP4 and MOV video repair tool. Select a damaged recording, review its diagnosis and recovery requirements, run an appropriate repair attempt, then verify and export the result. Recovery depends on the media data that remains.",
         "type": "home",
         "content": """<section class="section"><div class="wrap"><div class="section-heading"><span class="eyebrow">A practical approach</span><h2>Understand the problem before attempting recovery.</h2><p>Video damage can have different causes. A missing container index is not the same as missing video data, and a repair attempt should never be presented as a guarantee.</p></div><div class="card-grid"><article class="info-card"><span class="card-index">01</span><h3>Understand the damage</h3><p>Learn what common MP4 and MOV errors mean and what they do — and do not — tell you about the recording.</p></article><article class="info-card"><span class="card-index">02</span><h3>Know what may be needed</h3><p>Some structural recovery methods may require a healthy reference clip recorded with compatible camera settings.</p></article><article class="info-card"><span class="card-index">03</span><h3>Judge the result carefully</h3><p>A file that opens is not necessarily fully recovered. Verification matters, and limitations should be explained.</p></article></div></div></section>
 <section class="section section--flush-top"><div class="wrap"><div class="section-heading"><span class="eyebrow">Video repair guides</span><h2>Start with the issue you're seeing.</h2><p>These practical guides explain common structural problems without promising that every recording can be restored.</p></div><div class="guide-list"><a class="guide-link" href="/moov-atom-not-found/"><div><strong>“Moov atom not found”</strong><span>What the message means and why it appears.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/recover-interrupted-recording/"><div><strong>Recover an interrupted recording</strong><span>What can happen when recording stops unexpectedly.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/reference-video/"><div><strong>What is a reference video?</strong><span>When a healthy clip from the same camera may help.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/compatibility/"><div><strong>Formats and compatibility</strong><span>Why device names alone cannot guarantee recovery.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a></div></div></section>
-<section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The public repair workflow and its supported cases will be documented only after the final application has been tested.</p></div></div></section>""",
+<section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The browser-based repair workflow is available now. Revora documents supported methods, tested recording samples, verification results and known limitations so users can judge each outcome.</p></div></div></section>""",
     },
     "/moov-atom-not-found/": {
         "title": "Moov Atom Not Found: How to Fix MP4 & MOV Error | Revora",
@@ -47,7 +47,7 @@ PAGES = {
 <li><strong>The camera stopped while recording:</strong> the file may be truncated as well as missing final metadata. Follow the <a href="/recover-interrupted-recording/">interrupted-recording guide</a> before choosing a recovery method.</li>
 <li><strong>The memory card or file copy produces read errors:</strong> stop repeated attempts and protect the source. Rebuilding a container index cannot repair failing storage or recover bytes that cannot be read.</li>
 </ul>
-<p><a href="/#repair-workspace">Run Revora’s free local MP4/MOV structure pre-check</a>. It reads top-level box headers in your browser; it does not repair or decode the video, or determine whether its media can be recovered.</p>
+<p><a href="/#repair-workspace">Use Revora’s free online MP4/MOV video repair tool</a> to diagnose a damaged recording and attempt a supported recovery. The available method depends on the damage pattern; some cases may require a compatible healthy reference video. Review the verification result before exporting.</p>
 </section>
 <h2>What the <code>moov</code> atom actually does</h2>
 <p>MP4 and MOV are container formats. They hold encoded media (such as H.264 or HEVC video and AAC or PCM audio) alongside information that describes how those media samples are organised. In the QuickTime/ISO Base Media File Format family, this information is stored in boxes, traditionally also called atoms.</p>
@@ -121,7 +121,7 @@ PAGES = {
 <p>After any recovery, check the duration, playback at the beginning/middle/end, all expected audio and video tracks, audio sync, seeking and playback stability. Do not judge success solely by whether a new file was created or whether one decoder exits without errors.</p>
 <p>Revora's separate Canon truncation tests illustrate this: native FFmpeg decoding reported zero errors, but the recovered outputs still lacked 12 frames in the mild case and 39 in the moderate case. Those outcomes are labelled <em>partially recovered</em>, not complete. See the <a href="/recovery-evidence/#canon-truncation">Canon truncation evidence</a>.</p>
 <h2>What Revora can currently do</h2>
-<p>The public homepage currently offers a local MP4/MOV top-level structure pre-check. It does not repair or decode the selected video. The full browser recovery engine is not yet integrated into the public workflow. The model-specific results on this page come from development tests on controlled damaged copies, not from a public repair service and not from naturally corrupted customer recordings.</p>
+<p>Revora provides a browser-based MP4/MOV recovery workflow. It can diagnose supported file conditions, attempt an appropriate recovery method, verify the resulting file and let you export the output. Not every damaged recording can be recovered: results depend on the surviving media data, the damage pattern and, for some methods, a compatible reference recording. The model-specific results on this page come from controlled tests on damaged copies; they are not a guarantee for every naturally corrupted recording or every device model.</p>
 <p>We publish exact test conditions and failures so readers can distinguish a demonstrated result from an untested possibility. For the complete dataset, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
 <h2>Technical references</h2>
 <ul>
@@ -266,7 +266,7 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
         "content": """<h2>A focused utility</h2><p>When an important recording will not open, people often have little information beyond an error message. Revora provides a local MP4/MOV structure pre-check and practical recovery guidance, with the full recovery engine connecting to the same workspace as the final software integration step.</p>
 <h2>Useful outcomes over impressive promises</h2><p>Not every damaged recording can be recovered. A missing container index may sometimes be rebuilt when the media data remains intact; missing or overwritten footage cannot be recreated simply by changing the container. The product should explain that difference clearly.</p>
 <h2>Evidence before broad claims</h2><p>Device and damage-pattern support should be based on reproducible tests. We aim to describe the exact conditions tested, whether a healthy reference was required and how a repaired output was validated.</p>
-<h2>Where the project stands</h2><p>The homepage includes a local MP4/MOV structure pre-check. It is a preliminary diagnostic, not a repair. The browser recovery engine will connect to this workspace as the final software integration step; published development tests are documented separately from the live pre-check.</p>""",
+<h2>Where the project stands</h2><p>The browser-based repair workflow is available to visitors. It diagnoses supported MP4/MOV damage patterns, attempts an appropriate recovery method and checks the resulting output. Published evidence records show the exact test inputs, reference conditions and validation limits.</p>""",
     },
     "/privacy/": {
         "title": "Privacy Information Preview — Revora",
@@ -314,7 +314,7 @@ PAGES["/"] = {
     "description": "Inspect MP4/MOV container structure in your browser, read practical recovery guides and review documented Canon, GoPro and iPhone video-repair tests.",
     "label": "Free online video repair · MP4 and MOV",
     "h1": "Free online video repair for damaged MP4 and MOV.",
-    "lead": "Revora brings file-structure checks, practical recovery guidance and documented test evidence together in one browser-first video-recovery project. Start with a local container pre-check, then explore the exact recovery conditions we have tested.",
+    "lead": "Revora is a free browser-based MP4 and MOV video repair tool. Select a damaged recording, review its diagnosis and recovery requirements, run an appropriate repair attempt, then verify and export the result. Recovery depends on the media data that remains.",
     "type": "home",
     "content": (ROOT / "homepage.html").read_text(encoding="utf-8"),
 }
@@ -383,7 +383,7 @@ PAGES["/recover-interrupted-recording/"]["content"] = r"""<section class="articl
 <li><strong>The video plays but stops early:</strong> the ending may never have been written. A container repair can sometimes make the saved portion readable, but it cannot recreate missing frames or audio.</li>
 <li><strong>The card disconnects or copying reports read errors:</strong> stop repeated attempts. This may be a storage problem, not a video-container problem.</li>
 </ul>
-<p>For a readable copy, Revora’s <a href="/#repair-workspace">local structure pre-check</a> can inspect top-level MP4/MOV box headers. It does not repair, decode or determine whether the recording is recoverable. If the symptom is specifically <a href="/moov-atom-not-found/">“moov atom not found”</a>, see the dedicated guide.</p>
+<p>For a damaged MP4 or MOV, use Revora’s <a href="/#repair-workspace">browser-based repair tool</a> to diagnose the file and attempt an available recovery method. If the symptom is specifically <a href="/moov-atom-not-found/">“moov atom not found”</a>, see the dedicated guide to understand why a reference recording may be needed.</p>
 </section>""" + PAGES["/recover-interrupted-recording/"]["content"]
 PAGES["/reference-video/"]["content"] = r"""<section class="article-callout" aria-label="Reference video decision guide">
 <p><strong>Before choosing a reference, check three things:</strong></p>
@@ -401,7 +401,7 @@ PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-
 <li><strong>Your model is listed, but your settings differ:</strong> treat the result as related evidence, not confirmation. Different modes can produce different streams and metadata.</li>
 <li><strong>Your model is not listed:</strong> that means Revora has not established a model-specific result here. It does not prove the file is unrecoverable.</li>
 </ul>
-<p>Start with the <a href="/recovery-evidence/">underlying test records</a> for inputs, methods and verification details. The homepage <a href="/#repair-workspace">pre-check</a> only inspects top-level container headers; it does not test device compatibility or repair the file.</p>
+<p>Start with the <a href="/recovery-evidence/">underlying test records</a> for inputs, methods and verification details. Revora can attempt supported MP4/MOV recovery, but a device name alone does not establish compatibility; the damage type and recording settings matter too.</p>
 </section>""" + PAGES["/compatibility/"]["content"]
 
 
@@ -464,7 +464,7 @@ def page_html(path: str, page: dict) -> str:
                     "@id": BASE_URL + "/#project",
                     "name": "Revora",
                     "url": BASE_URL + "/",
-                    "description": "An independently maintained MP4/MOV video-recovery project publishing a local browser pre-check, practical guides and documented test evidence.",
+                    "description": "An independently maintained free browser-based MP4/MOV video repair tool with practical guides and documented recovery test evidence.",
                     "logo": {"@type": "ImageObject", "url": BASE_URL + "/assets/apple-touch-icon.png", "width": 180, "height": 180},
                     "sameAs": ["https://github.com/shaunaukb29/video_money"],
                 },
@@ -473,7 +473,7 @@ def page_html(path: str, page: dict) -> str:
                     "@id": BASE_URL + "/#website",
                     "name": "Revora",
                     "url": BASE_URL + "/",
-                    "description": "Free MP4/MOV video-recovery guidance, a local browser structure pre-check and documented tests.",
+                    "description": "Free online MP4/MOV video repair with browser-based recovery, practical guidance and documented test evidence.",
                     "publisher": {"@id": BASE_URL + "/#project"},
                 },
             ],
