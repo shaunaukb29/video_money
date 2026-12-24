@@ -150,7 +150,7 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 
 <h2>Does every repair need a reference?</h2>
 <p>No. The need depends on the damage pattern and the recovery method. Some truncation/remux cases may be attempted without a donor. Reconstructing a missing movie index can require a compatible reference because the damaged file may no longer contain enough information to describe its tracks. A tool should identify that requirement before attempting the operation and reject a mismatched reference rather than silently forcing a profile.</p>
-<p>Revora's public homepage currently provides a local MP4/MOV top-level container pre-check only. It does not upload, repair or decode the selected file, and it does not use a reference. The full browser recovery engine has not yet been integrated into the public workflow. The test results described above are development-engine tests on controlled damaged copies, not a public repair feature or tests on naturally corrupted customer recordings.</p>
+<p>Revora's browser-based repair workflow can attempt supported MP4/MOV recovery operations, including reference-assisted reconstruction when required. The test results described above come from controlled damaged copies and document specific methods and verification outcomes. They do not guarantee recovery of naturally corrupted customer recordings or untested recording modes.</p>
 
 <h2>Quick checklist before you provide a reference</h2>
 <ul>
