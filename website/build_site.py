@@ -462,7 +462,9 @@ def page_html(path: str, page: dict) -> str:
         main = f'''<main id="main">{content}</main>'''
     else:
         main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
-    og_image = BASE_URL + "/assets/og-image.png"
+    og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/" else "/assets/og-image.png")
+    og_image_width = "1280" if path == "/reference-video/" else "1200"
+    og_image_height = "720" if path == "/reference-video/" else "630"
     og_type = "video.other" if path == "/reference-video/" else "website"
     og_video_meta = (
         '<meta property="og:video" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\\n'
@@ -563,8 +565,8 @@ def page_html(path: str, page: dict) -> str:
   <meta property="og:url" content="{escape(canonical)}">
   {og_video_meta}
   <meta property="og:image" content="{escape(og_image)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="{og_image_width}">
+  <meta property="og:image:height" content="{og_image_height}">
   <meta property="og:image:alt" content="Revora — free video repair and recovery evidence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
