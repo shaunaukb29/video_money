@@ -36,7 +36,7 @@ PAGES = {
     },
     "/moov-atom-not-found/": {
         "title": "Moov Atom Not Found: How to Fix MP4 & MOV Error | Revora",
-        "description": "Learn how to fix the “moov atom not found” error in MP4 and MOV files. Understand missing movie metadata, FFmpeg limits, reference videos and safe recovery steps.",
+        "description": "Fix the MP4 or MOV moov atom not found error. Understand missing metadata, reference videos and possible recovery methods.",
         "label": "MP4 and MOV container errors",
         "h1": "How to fix “moov atom not found” in MP4 &amp; MOV files",
         "lead": "This FFmpeg error means the player or parser cannot find a usable movie-metadata index in an MP4 or MOV file. The encoded video and audio may still be present, but recovery depends on what data survived and whether the missing structure can be reconstructed.",
@@ -201,8 +201,8 @@ PAGES = {
 </ul>"""
     },
     "/reference-video/": {
-        "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
-        "description": "Learn how to choose a compatible reference video for MP4 and MOV repair. Compare camera settings, inspect streams with FFprobe and understand Revora’s documented reference tests.",
+        "title": "Choose a Video Repair Reference | Revora",
+        "description": "Learn how to choose a compatible reference video for MP4 and MOV repair. Match camera settings and understand recovery limits.",
         "label": "Choosing a compatible reference",
         "h1": "How to choose a reference video for MP4 and MOV repair",
         "lead": "A healthy reference can help some recovery methods rebuild a damaged container. The useful question is not simply whether two files are both MP4 or MOV, but how closely their camera, recording mode and media streams match.",
@@ -245,7 +245,7 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 <h2>What can Revora recover?</h2><p>Revora focuses on MP4 and MOV files and on the specific recovery methods documented in the compatibility and evidence pages. Some truncation cases may be recoverable without a reference; missing movie metadata may require a close reference recording. Unsupported codecs, unreadable storage, overwritten data and media that was never recorded remain outside what software reconstruction can restore.</p>""",
     },
     "/compatibility/": {
-        "title": "MP4 & MOV Video Repair Compatibility: Tested Cameras & Formats | Revora",
+        "title": "MP4 & MOV Repair Compatibility | Revora",
         "description": "See exact Canon, GoPro and iPhone recording tests, reference types, recovery outcomes, verification limits and camera formats not yet validated.",
         "label": "Tested devices, formats and limits",
         "h1": "Which cameras and video formats has Revora tested?",
@@ -337,8 +337,8 @@ PAGES["/moov-atom-not-found/"]["content"] += r"""
 """
 
 PAGES["/reference-video/watch/"] = {
-    "title": "Watch: How to Choose a Reference Video for MP4 & MOV Repair | Revora",
-    "description": "Watch Revora’s 70-second video guide to choosing a healthy reference recording for MP4/MOV repair. Learn which settings to match, what to avoid and what a reference cannot restore.",
+    "title": "Video Repair Reference: Quick Guide | Revora",
+    "description": "Watch Revora’s short guide to choosing a healthy reference video for MP4 and MOV repair.",
     "label": "Reference video tutorial",
     "type": "video-watch",
     "h1": "How to choose a reference video for MP4 and MOV repair",
@@ -411,7 +411,7 @@ PAGES["/about/"]["description"] = "Learn about Revora's free browser-based MP4/M
 PAGES["/about/"]["content"] = (ROOT / "about.html").read_text(encoding="utf-8")
 
 PAGES["/recovery-evidence/"] = {
-    "title": "Video Repair Evidence & Test Results: Canon, GoPro, iPhone | Revora",
+    "title": "Video Repair Test Results | Revora",
     "description": "Inspect controlled MP4/MOV recovery tests for Canon, GoPro and iPhone recordings, including reference requirements, decode checks, failed cases and limitations.",
     "label": "Public recovery evidence",
     "h1": "Recovery results, with the details left in.",
@@ -452,7 +452,7 @@ PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-
 
 # The homepage fragment is the source of truth for its complete, search-intent-led content.
 PAGES["/"]["title"] = "Free MP4 & MOV Video Repair Tool Online | Revora"
-PAGES["/"]["description"] = "Free online MP4 and MOV video repair for corrupted or damaged recordings. Diagnose missing moov metadata, interrupted recordings and other file problems with Revora."
+PAGES["/"]["description"] = "Free online MP4 and MOV video repair. Diagnose and recover corrupted recordings from cameras, drones, dashcams and more."
 PAGES["/"]["h1"] = "Free online MP4 and MOV video repair."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
 PAGE_REVIEWED_DATES["/"] = "2026-12-24"
