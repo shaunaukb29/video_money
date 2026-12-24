@@ -19,7 +19,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-22"
-PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-23", "/compatibility/": "2026-12-23", "/reference-video/": "2026-12-23", "/recovery-evidence/": "2026-12-23", "/how-it-works/": "2026-12-23", "/about/": "2026-12-23"}
+PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-24", "/compatibility/": "2026-12-24", "/reference-video/": "2026-12-24", "/recovery-evidence/": "2026-12-23", "/how-it-works/": "2026-12-23", "/about/": "2026-12-23"}
 
 PAGES = {
     "/": {
@@ -359,6 +359,36 @@ PAGES["/recovery-evidence/"] = {
     "lead": "Explore the exact recordings, controlled damage scenarios, recovery methods and verification results behind Revora's current tests. Successful, failed and inconclusive cases are all documented.",
     "content": (ROOT / "recovery-evidence.html").read_text(encoding="utf-8"),
 }
+
+
+# Situation-led entry points: short triage, not repeated keyword copy.
+PAGES["/recover-interrupted-recording/"]["content"] = r"""<section class="article-callout" aria-label="Choose a safe next step">
+<p><strong>What are you seeing now?</strong></p>
+<ul>
+<li><strong>The file exists but will not open:</strong> preserve it and inspect a separate copy. A missing or unfinished container index is one possibility; the file may also be truncated.</li>
+<li><strong>The video plays but stops early:</strong> the ending may never have been written. A container repair can sometimes make the saved portion readable, but it cannot recreate missing frames or audio.</li>
+<li><strong>The card disconnects or copying reports read errors:</strong> stop repeated attempts. This may be a storage problem, not a video-container problem.</li>
+</ul>
+<p>For a readable copy, Revora’s <a href="/#repair-workspace">local structure pre-check</a> can inspect top-level MP4/MOV box headers. It does not repair, decode or determine whether the recording is recoverable. If the symptom is specifically <a href="/moov-atom-not-found/">“moov atom not found”</a>, see the dedicated guide.</p>
+</section>""" + PAGES["/recover-interrupted-recording/"]["content"]
+PAGES["/reference-video/"]["content"] = r"""<section class="article-callout" aria-label="Reference video decision guide">
+<p><strong>Before choosing a reference, check three things:</strong></p>
+<ul>
+<li><strong>Same camera is a starting point, not a match guarantee.</strong> Match the recording mode too: resolution, frame rate, codec/profile, bit depth or HDR, audio settings and any extra data tracks.</li>
+<li><strong>Use a clip that was recorded normally.</strong> Avoid edited, trimmed, transcoded or exported copies where possible; those operations can change the stream structure.</li>
+<li><strong>Do not create the reference on the affected card.</strong> Use an existing healthy recording or another safe storage device. Keep the damaged original untouched.</li>
+</ul>
+<p>A reference can help a supported method reconstruct stream and track structure. It cannot replace missing scenes or prove that the damaged media is intact. See <a href="/recovery-evidence/#canon-independent">the Canon independent-reference test</a> and <a href="/recovery-evidence/#gopro">the GoPro tests</a> for why reference conditions matter.</p>
+</section>""" + PAGES["/reference-video/"]["content"]
+PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-label="How to interpret compatibility">
+<p><strong>Looking for your camera model?</strong> Use the matrix below as a record of specific tests, not a universal supported-device list.</p>
+<ul>
+<li><strong>Your exact model and recording mode are listed:</strong> check that the damage type and reference condition also match your file.</li>
+<li><strong>Your model is listed, but your settings differ:</strong> treat the result as related evidence, not confirmation. Different modes can produce different streams and metadata.</li>
+<li><strong>Your model is not listed:</strong> that means Revora has not established a model-specific result here. It does not prove the file is unrecoverable.</li>
+</ul>
+<p>Start with the <a href="/recovery-evidence/">underlying test records</a> for inputs, methods and verification details. The homepage <a href="/#repair-workspace">pre-check</a> only inspects top-level container headers; it does not test device compatibility or repair the file.</p>
+</section>""" + PAGES["/compatibility/"]["content"]
 
 
 def icon_svg() -> str:
