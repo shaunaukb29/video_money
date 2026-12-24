@@ -43,7 +43,7 @@
 <li><strong>The camera stopped while recording:</strong> the file may be truncated as well as missing final metadata. Follow the <a href="/recover-interrupted-recording/">interrupted-recording guide</a> before choosing a recovery method.</li>
 <li><strong>The memory card or file copy produces read errors:</strong> stop repeated attempts and protect the source. Rebuilding a container index cannot repair failing storage or recover bytes that cannot be read.</li>
 </ul>
-<p><a href="/#repair-workspace">Run Revora’s free local MP4/MOV structure pre-check</a>. It reads top-level box headers in your browser; it does not repair or decode the video, or determine whether its media can be recovered.</p>
+<p><a href="/#repair-workspace">Use Revora’s free online MP4/MOV video repair tool</a>. to diagnose a damaged recording and attempt a supported recovery. The available method depends on the damage pattern; some cases may require a compatible healthy reference video. Review the verification result before exporting.</p>
 </section>
 <h2>What the <code>moov</code> atom actually does</h2>
 <p>MP4 and MOV are container formats. They hold encoded media (such as H.264 or HEVC video and AAC or PCM audio) alongside information that describes how those media samples are organised. In the QuickTime/ISO Base Media File Format family, this information is stored in boxes, traditionally also called atoms.</p>
@@ -117,7 +117,7 @@
 <p>After any recovery, check the duration, playback at the beginning/middle/end, all expected audio and video tracks, audio sync, seeking and playback stability. Do not judge success solely by whether a new file was created or whether one decoder exits without errors.</p>
 <p>Revora's separate Canon truncation tests illustrate this: native FFmpeg decoding reported zero errors, but the recovered outputs still lacked 12 frames in the mild case and 39 in the moderate case. Those outcomes are labelled <em>partially recovered</em>, not complete. See the <a href="/recovery-evidence/#canon-truncation">Canon truncation evidence</a>.</p>
 <h2>What Revora can currently do</h2>
-<p>The public homepage currently offers a local MP4/MOV top-level structure pre-check. It does not repair or decode the selected video. The full browser recovery engine is not yet integrated into the public workflow. The model-specific results on this page come from development tests on controlled damaged copies, not from a public repair service and not from naturally corrupted customer recordings.</p>
+<p>Revora provides a browser-based MP4/MOV recovery workflow. It can diagnose supported file conditions, attempt an appropriate recovery method, verify the resulting file and let you export the output. Not every damaged recording can be recovered: results depend on the surviving media data, the damage pattern and, for some methods, a compatible reference recording. The model-specific results on this page come from controlled tests on damaged copies; they are not a guarantee for every naturally corrupted recording or every device model.</p>
 <p>We publish exact test conditions and failures so readers can distinguish a demonstrated result from an untested possibility. For the complete dataset, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
 <h2>Technical references</h2>
 <ul>
