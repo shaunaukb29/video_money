@@ -358,8 +358,8 @@ PAGES["/how-it-works/"]["description"] = "See how Revora diagnoses damaged MP4 a
 PAGES["/how-it-works/"]["h1"] = "How Revora's MP4 and MOV repair workflow works"
 PAGES["/how-it-works/"]["lead"] = "See how the workflow distinguishes container diagnosis, reference requirements, bounded recovery attempts and output verification."
 PAGES["/how-it-works/"]["content"] = (ROOT / "how-it-works.html").read_text(encoding="utf-8")
-PAGES["/compatibility/"]["title"] = "MP4 and MOV Repair Compatibility: Tested Cases | Revora"
-PAGES["/compatibility/"]["description"] = "Review exact Canon, GoPro and iPhone recording tests, reference requirements, browser verification results and formats that remain untested."
+PAGES["/compatibility/"]["title"] = "MP4 & MOV Video Repair Compatibility: Tested Cameras & Formats | Revora"
+PAGES["/compatibility/"]["description"] = "See exact Canon, GoPro and iPhone recording tests, reference types, recovery outcomes, verification limits and camera formats not yet validated."
 PAGES["/compatibility/"]["content"] = (ROOT / "compatibility.html").read_text(encoding="utf-8")
 PAGES["/about/"]["title"] = "About Revora: Free Online MP4 & MOV Video Repair"
 PAGES["/about/"]["description"] = "Learn about Revora's free browser-based MP4/MOV video repair tool, its recovery methods, controlled tests and transparent limitations."
