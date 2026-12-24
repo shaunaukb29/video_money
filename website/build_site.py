@@ -19,7 +19,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-24"
-PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-24", "/compatibility/": "2026-12-24", "/reference-video/": "2026-12-24", "/recovery-evidence/": "2026-12-24", "/how-it-works/": "2026-12-24", "/about/": "2026-12-24"}
+PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-24", "/compatibility/": "2026-12-24", "/reference-video/": "2026-12-24", "/reference-video/watch/": "2026-12-24", "/recovery-evidence/": "2026-12-24", "/how-it-works/": "2026-12-24", "/about/": "2026-12-24"}
 
 PAGES = {
     "/": {
@@ -201,7 +201,7 @@ PAGES = {
     },
     "/reference-video/": {
         "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
-        "description": "Watch a 70-second guide to choosing a compatible reference video for MP4 and MOV repair. Learn which camera settings to match, what to avoid and what a reference can and cannot recover.",
+        "description": "Learn how to choose a compatible reference video for MP4 and MOV repair. Compare camera settings, inspect streams with FFprobe and understand Revora’s documented reference tests.",
         "label": "Choosing a compatible reference",
         "h1": "How to choose a reference video for MP4 and MOV repair",
         "lead": "A healthy reference can help some recovery methods rebuild a damaged container. The useful question is not simply whether two files are both MP4 or MOV, but how closely their camera, recording mode and media streams match.",
@@ -335,6 +335,49 @@ PAGES["/moov-atom-not-found/"]["content"] += r"""
 <p>For reference matching, see <a href="/reference-video/">how to choose a compatible reference recording</a>. For the specific test conditions Revora has documented, see the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
 """
 
+PAGES["/reference-video/watch/"] = {
+    "title": "Watch: How to Choose a Reference Video for MP4 & MOV Repair | Revora",
+    "description": "Watch Revora’s 70-second video guide to choosing a healthy reference recording for MP4/MOV repair. Learn which settings to match, what to avoid and what a reference cannot restore.",
+    "label": "Reference video tutorial",
+    "h1": "How to choose a reference video for MP4 and MOV repair",
+    "lead": "A short visual guide to matching a healthy reference recording, preserving the damaged original and understanding what reference-assisted recovery can—and cannot—do.",
+    "content": r"""<section class="video-tutorial" aria-labelledby="watch-reference-video" style="margin:0 auto 2rem;max-width:960px">
+  <h2 id="watch-reference-video">Watch the 70-second guide</h2>
+  <figure style="margin:1rem 0 0;max-width:100%">
+    <video controls playsinline preload="metadata" width="1920" height="1080" poster="https://revora-tech.vercel.app/assets/videos/revora-reference-video-thumbnail.jpg" aria-label="How to Choose a Reference Video for MP4 and MOV Repair" style="width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;display:block;background:#0d1b2a">
+      <source src="https://revora-tech.vercel.app/assets/videos/revora-reference-video.mp4" type="video/mp4" />
+      <track kind="captions" src="https://revora-tech.vercel.app/assets/videos/revora-reference-video-captions.vtt" srclang="en" label="English" default />
+      Your browser does not support HTML5 video playback. Use the transcript below instead.
+    </video>
+    <figcaption style="margin-top:0.5rem;font-size:0.9rem;opacity:0.85">70 seconds · 1080p · English captions available.</figcaption>
+  </figure>
+  <p>This tutorial explains how a healthy reference recording can help identify the structure of a damaged MP4 or MOV. It covers camera and recording-mode matching, safe handling of the original media, common reference mistakes and the limits of reconstruction.</p>
+</section>
+<section class="article-callout" aria-label="Video chapters">
+  <h2>What the video covers</h2>
+  <ol>
+    <li><strong>00:00</strong> — What a reference video is.</li>
+    <li><strong>00:10</strong> — Finding a healthy recording.</li>
+    <li><strong>00:22</strong> — Matching camera and recording settings.</li>
+    <li><strong>00:38</strong> — Mistakes to avoid.</li>
+    <li><strong>00:50</strong> — What a reference can and cannot recover.</li>
+    <li><strong>01:02</strong> — Safe next steps.</li>
+  </ol>
+</section>
+<details style="margin-top:1rem;padding:0.9rem 1rem;border:1px solid rgba(13,27,42,0.16);border-radius:10px">
+  <summary style="cursor:pointer;font-weight:600">Read the full video transcript</summary>
+  <div style="margin-top:0.75rem;line-height:1.6">
+    <p><strong>00:00 — Introduction:</strong> Sometimes, repairing a damaged video requires more than the damaged file itself. A compatible healthy recording can help identify the structure of the original video.</p>
+    <p><strong>00:10 — Find a healthy recording:</strong> A reference video is a separate, healthy recording that can help identify how a camera encoded and structured its footage. Ideally, use another recording made with the same camera and recording mode.</p>
+    <p><strong>00:22 — Match the important settings:</strong> Matching the camera model alone isn't always enough. Resolution, frame rate, codec profile, bit depth, HDR settings and audio configuration can all matter. The closer the recording conditions match, the more useful the reference may be.</p>
+    <p><strong>00:38 — Avoid common mistakes:</strong> Choose an untouched recording straight from the camera whenever possible. Avoid edited or converted reference clips. And don't record new footage onto a card containing important damaged recordings.</p>
+    <p><strong>00:50 — Set realistic expectations:</strong> A reference recording can help reconstruct missing structural information. It cannot recreate missing video frames or guarantee that every damaged recording can be recovered. The result still needs to be verified.</p>
+    <p><strong>01:02 — Closing:</strong> Understand your recording before attempting recovery. Explore Revora's video-recovery guides and documented testing.</p>
+  </div>
+</details>
+<p><a href="/reference-video/">Read the full guide to choosing a compatible reference video</a> for detailed matching advice, FFprobe commands and Revora’s documented test evidence.</p>""",
+}
+
 PAGES["/reference-video/"]["content"] += r"""
 <h2>Compare the recordings instead of relying on filenames</h2>
 <p>If FFprobe can read both files, inspect each one separately and compare the reported streams. For example:</p>
@@ -419,7 +462,7 @@ def icon_svg() -> str:
 
 PUBLIC_PATHS = [
     "/", "/moov-atom-not-found/", "/recover-interrupted-recording/",
-    "/reference-video/", "/how-it-works/", "/compatibility/",
+    "/reference-video/", "/reference-video/watch/", "/how-it-works/", "/compatibility/",
     "/about/", "/recovery-evidence/",
 ]
 NOINDEX_PATHS = {"/privacy/", "/terms/", "/licenses/"}
@@ -462,18 +505,18 @@ def page_html(path: str, page: dict) -> str:
         main = f'''<main id="main">{content}</main>'''
     else:
         main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{content}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
-    og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/" else "/assets/og-image.png")
-    og_image_width = "1280" if path == "/reference-video/" else "1200"
-    og_image_height = "720" if path == "/reference-video/" else "630"
-    og_image_alt = "How to Choose a Reference Video for MP4 and MOV Repair" if path == "/reference-video/" else "Revora — free video repair and recovery evidence"
-    og_type = "video.other" if path == "/reference-video/" else "website"
+    og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/watch/" else "/assets/og-image.png")
+    og_image_width = "1280" if path == "/reference-video/watch/" else "1200"
+    og_image_height = "720" if path == "/reference-video/watch/" else "630"
+    og_image_alt = "How to Choose a Reference Video for MP4 and MOV Repair" if path == "/reference-video/watch/" else "Revora — free video repair and recovery evidence"
+    og_type = "video.other" if path == "/reference-video/watch/" else "website"
     og_video_meta = (
         '<meta property="og:video" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\n'
         '<meta property="og:video:secure_url" content="' + BASE_URL + '/assets/videos/revora-reference-video.mp4">\n'
         '<meta property="og:video:type" content="video/mp4">\n'
         '<meta property="og:video:width" content="1920">\n'
         '<meta property="og:video:height" content="1080">'
-        if path == "/reference-video/" else ""
+        if path == "/reference-video/watch/" else ""
     )
     jsonld = ""
     if path == "/":
@@ -521,7 +564,7 @@ def page_html(path: str, page: dict) -> str:
                 "publisher": project_ref,
                 "image": og_image,
             })
-        if path == "/reference-video/":
+        if path == "/reference-video/watch/":
             graph.append({
                 "@type": "VideoObject",
                 "name": "How to Choose a Reference Video for MP4 & MOV Repair",
@@ -602,7 +645,7 @@ def main() -> None:
     url_entries = []
     for path in PUBLIC_PATHS:
         entry = f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)}</lastmod>'
-        if path == "/reference-video/":
+        if path == "/reference-video/watch/":
             entry += (
                 '<video:video>'
                 f'<video:thumbnail_loc>{BASE_URL}/assets/videos/revora-reference-video-thumbnail.jpg</video:thumbnail_loc>'
