@@ -1,6 +1,6 @@
 # Revora website
 
-Static, crawlable product website and public recovery evidence library for Revora. This site is separate from the legacy Streamlit application at the repository root. The browser-based repair engine is developed separately and is not integrated into this site yet; no simulated upload form is shown.
+Static, crawlable product website and public recovery evidence library for Revora. The public product is a working browser-based MP4/MOV repair tool. This repository's website source and generated static pages describe the product, its workflow and the exact limits of published recovery evidence.
 
 ## Indexable routes
 
@@ -47,14 +47,14 @@ No paid file-size tiers are planned. This is not an unlimited-capacity claim: br
 - Distinguish camera-origin samples from synthetic FFmpeg footage.
 - Label controlled damage, independent references, self-references and no-reference attempts.
 - Keep failed, partial and inconclusive results visible.
-- Do not claim the repair workspace is live until the shipped build is integrated and verified.
-- Do not claim privacy or local-only handling for the public repair app until the live hosted application has passed a network audit.
+- Describe the browser-based repair workflow as an existing product capability; do not revert to outdated pre-check-only wording.
+- Describe browser-side media processing accurately; do not claim that the entire website makes no network requests.
 - Do not invent authors, credentials, testimonials, customer counts or success rates.
 
 
 ## Homepage workspace
 
-The homepage includes a local MP4/MOV top-level box pre-check. It reads small byte ranges from the selected file using the browser File API. It does not upload the file, repair it, decode media, inspect nested track tables or certify recoverability. The full recovery engine is intended to connect to the same workspace during the final software integration.
+The homepage promotes Revora's browser-based MP4/MOV repair workflow: diagnose the selected recording, attempt a supported recovery method, verify the output and export the result. The recovery engine uses WebAssembly and browser-managed job storage (OPFS), with separate input, working and output data. Keep privacy statements aligned with the actual deployed network and file-handling behaviour.
 
 ## Content, authorship and evidence policy
 
