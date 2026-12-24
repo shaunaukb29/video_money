@@ -339,6 +339,7 @@ PAGES["/reference-video/watch/"] = {
     "title": "Watch: How to Choose a Reference Video for MP4 & MOV Repair | Revora",
     "description": "Watch Revora’s 70-second video guide to choosing a healthy reference recording for MP4/MOV repair. Learn which settings to match, what to avoid and what a reference cannot restore.",
     "label": "Reference video tutorial",
+    "type": "video-watch",
     "h1": "How to choose a reference video for MP4 and MOV repair",
     "lead": "A short visual guide to matching a healthy reference recording, preserving the damaged original and understanding what reference-assisted recovery can—and cannot—do.",
     "content": r"""<section class="video-tutorial" aria-labelledby="watch-reference-video" style="margin:0 auto 2rem;max-width:960px">
@@ -503,6 +504,8 @@ def page_html(path: str, page: dict) -> str:
                 content = video_section + "\n\n" + content[:video_start] + content[video_end:]
     if page.get("type") == "home":
         main = f'''<main id="main">{content}</main>'''
+    elif page.get("type") == "video-watch":
+        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/reference-video/">Reference video guide</a> <span aria-hidden="true">/</span> Watch</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p></div></section><div class="wrap"><article class="article-body" style="max-width:960px;margin:2rem auto">{content}</article></div></main>'''
     else:
         main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{content}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
     og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/watch/" else "/assets/og-image.png")
