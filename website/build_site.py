@@ -688,7 +688,7 @@ def main() -> None:
     if sitemap_locs != expected_locs:
         raise RuntimeError(f"Sitemap URL set/order mismatch: expected {len(expected_locs)}, found {len(sitemap_locs)}")
 
-    video_entries = sitemap_root.findall("sm:url/sm:video/video:video", sitemap_ns)
+    video_entries = sitemap_root.findall("sm:url/video:video", sitemap_ns)
     if len(video_entries) != 1:
         raise RuntimeError(f"Expected one video sitemap entry, found {len(video_entries)}")
 
