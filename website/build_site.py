@@ -34,11 +34,11 @@ PAGES = {
 <section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The public repair workflow and its supported cases will be documented only after the final application has been tested.</p></div></div></section>""",
     },
     "/moov-atom-not-found/": {
-        "title": "Moov Atom Not Found: MP4/MOV Diagnosis & Recovery Guide | Revora",
-        "description": "Understand missing MP4/MOV moov metadata, camera-specific causes, tested Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14 cases, reference clips and recovery limits.",
+        "title": "Moov Atom Not Found: How to Fix MP4 & MOV Error | Revora",
+        "description": "Learn how to fix the “moov atom not found” error in MP4 and MOV files. Understand missing movie metadata, FFmpeg limits, reference videos and safe recovery steps.",
         "label": "MP4 and MOV container errors",
-        "h1": "What does “moov atom not found” mean?",
-        "lead": "The message usually points to a problem with the container index in an MP4 or MOV file. It does not, by itself, prove that every frame of video has been lost.",
+        "h1": "How to fix “moov atom not found” in MP4 &amp; MOV files",
+        "lead": "This FFmpeg error means the player or parser cannot find a usable movie-metadata index in an MP4 or MOV file. The encoded video and audio may still be present, but recovery depends on what data survived and whether the missing structure can be reconstructed.",
         "content": """<section class="article-callout"><p><strong>Seeing “moov atom not found”?</strong> Do not format the card, record more footage to it or overwrite the damaged file. If the file can be copied reliably, preserve the original and work from a separate copy. If the card produces read errors or disconnects, stop repeated attempts.</p></section>
 <section class="article-callout" aria-label="Quick triage">
 <p><strong>Choose the situation that best matches your file:</strong></p>
@@ -102,6 +102,20 @@ PAGES = {
 <p>Example diagnostic command:</p>
 <pre><code>ffprobe -v error -show_format -show_streams -of json "damaged-copy.mov"</code></pre>
 <p>This is an inspection command, not a repair command. An error or missing stream information is a clue, not proof that the encoded media is gone. See the <a href="https://ffmpeg.org/ffprobe.html">official FFprobe documentation</a>.</p>
+<h2>How to fix “moov atom not found” in an MP4 or MOV file</h2>
+<p>There is no single command that can recreate a missing movie index from nothing. The right approach is to protect the original, establish whether the file is incomplete or structurally damaged, and use a recovery method that can rebuild the required track and sample information when enough evidence remains.</p>
+<ol>
+<li><strong>Preserve the source first.</strong> Stop recording to the affected card. If the file reads reliably, make a separate working copy and leave the original unchanged. If the card reports read errors or disconnects, stop repeated copy attempts.</li>
+<li><strong>Confirm the file and container.</strong> Check that the copy is complete and really is an MP4/MOV recording. Renaming the extension does not change its internal structure.</li>
+<li><strong>Inspect what remains.</strong> Use FFprobe on the working copy if possible. An error can indicate that the index is unavailable; it does not establish whether the encoded media samples are intact.</li>
+<li><strong>Determine whether a reference is needed.</strong> Some missing-index recovery methods need a healthy clip from the same camera and closely matched recording mode to infer codec, timing, track and sample-table details. A random MP4 or MOV is not a suitable substitute.</li>
+<li><strong>Verify the recovered output.</strong> Check duration, playback at the beginning, middle and end, audio/video synchronisation, seeking and expected tracks. Keep the result separate from the original.</li>
+</ol>
+<p>If the camera stopped unexpectedly, the file may also be truncated. A repair can sometimes make the portion already written playable, but it cannot recreate frames or audio that were never saved. See the <a href="/recover-interrupted-recording/">interrupted-recording recovery guide</a> for preservation steps and truncation symptoms.</p>
+<h2>Can FFmpeg fix “moov atom not found”?</h2>
+<p>FFmpeg is useful for inspecting, remuxing and converting media that it can successfully read. But a normal remux command still needs enough valid input structure to identify the streams and their samples. If the <code>moov</code> metadata is genuinely missing, a command such as <code>ffmpeg -i damaged.mp4 -c copy output.mp4</code> will commonly fail at input parsing; it does not independently reconstruct the missing movie index.</p>
+<p>Likewise, <code>-movflags +faststart</code> moves an existing <code>moov</code> box towards the beginning of an output file. It is not a missing-<code>moov</code> recovery option. Do not treat either command as a universal fix. A reconstruction workflow may need a compatible reference recording or a specialised scan of surviving media data, and its output still needs validation.</p>
+<p>For read-only inspection, see the <a href="https://ffmpeg.org/ffprobe.html">official FFprobe documentation</a>. For choosing a donor clip, use the <a href="/reference-video/">reference-video matching guide</a>.</p>
 <h2>What recovery can and cannot restore</h2>
 <p>If the encoded media samples remain readable and enough structural information can be reconstructed, a repair may produce a file that players can open. The result still needs checking. If the recording stopped before the final frames were written, a repaired container may play only up to the point where data ends. If the card has unreadable sectors, rebuilding the index cannot make those bytes readable.</p>
 <p>After any recovery, check the duration, playback at the beginning/middle/end, all expected audio and video tracks, audio sync, seeking and playback stability. Do not judge success solely by whether a new file was created or whether one decoder exits without errors.</p>
