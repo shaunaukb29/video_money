@@ -392,9 +392,9 @@ PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-
 
 
 # The homepage fragment is the source of truth for its complete, search-intent-led content.
-PAGES["/"]["title"] = "Free Online Video Repair for Corrupted MP4 & MOV Files | Revora"
-PAGES["/"]["description"] = "Understand damaged or corrupted MP4 and MOV videos from cameras, GoPros, drones, dashcams and phones. Run a free browser-based structure pre-check and explore practical recovery guides and documented tests."
-PAGES["/"]["h1"] = "Free online video repair for corrupted MP4 and MOV files."
+PAGES["/"]["title"] = "Free MP4 & MOV Video Repair Tool Online | Revora"
+PAGES["/"]["description"] = "Free online MP4 and MOV video repair for corrupted or damaged recordings. Diagnose missing moov metadata, interrupted recordings and other file problems with Revora."
+PAGES["/"]["h1"] = "Free online MP4 and MOV video repair."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
 PAGE_REVIEWED_DATES["/"] = "2026-12-24"
 
