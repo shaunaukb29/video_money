@@ -14,7 +14,7 @@ This release brings the strongest explanatory material from the full recovery me
 ## Preserved
 
 - Primary homepage title and H1 targeting free online MP4/MOV video repair.
-- Existing homepage local MP4/MOV top-level structure pre-check and its scope disclosure.
+- Existing browser-based MP4/MOV repair workspace and its honest recovery/verification disclosures.
 - Google Search Console verification tag.
 - Eight public indexable URLs and existing URL structure.
 - Canonical host `https://revora-tech.vercel.app`.
@@ -34,4 +34,4 @@ This release brings the strongest explanatory material from the full recovery me
 - JavaScript syntax check passed.
 - Headless Chromium DOM/render checks passed at 1440px and 390px widths: one H1, all new sections present, no horizontal overflow, seven FAQ disclosures and no browser console/page errors.
 
-This is a website-content refinement only. It does not integrate or claim that the separate Rust/WASM recovery engine is live on the public site. The homepage pre-check remains limited to reading top-level MP4/MOV box headers.
+This is a website-content refinement for the existing browser-based recovery tool. The homepage should describe diagnosis, supported repair attempts, output verification and export, while retaining the exact limitations of tested methods.
