@@ -519,7 +519,7 @@ def page_html(path: str, page: dict) -> str:
         '<meta property="og:video:type" content="video/mp4">\n'
         '<meta property="og:video:width" content="1920">\n'
         '<meta property="og:video:height" content="1080">'
-        '<meta property="og:video:image" content="' + BASE_URL + '/assets/videos/revora-reference-video-thumbnail.jpg'>\n'
+        '<meta property="og:video:image" content="' + BASE_URL + '/assets/videos/revora-reference-video-thumbnail.jpg>' + "\\n"
         '<meta property="og:video:duration" content="70">'
         if path == "/reference-video/watch/" else ""
     )
