@@ -2,15 +2,15 @@
 
 Date: 22 December 2026  
 Canonical host: https://revora-tech.vercel.app  
-Scope: final website/content/SEO pass before the browser recovery engine is integrated.
+Scope: website/content/SEO pass for the browser-based MP4/MOV recovery tool.
 
 ## Homepage and workspace
 
 - Product-first homepage headline and navigation.
 - Dedicated `#repair-workspace` section above the fold.
-- A real local MP4/MOV top-level box pre-check using the browser File API.
-- Pre-check reads only small box-header ranges; it does not upload, repair, decode, or certify a video.
-- The full recovery engine is designed to connect to the same workspace in the final software integration.
+- Browser-based MP4/MOV recovery workspace for diagnosis, supported repair attempts, verification and export.
+- Recovery jobs keep input, working and output data separate in browser-managed storage.
+- Recovery outcomes are qualified by damage pattern, reference requirements and verification status.
 - No fake repair-complete state, success claim, or non-functional repair button is shown.
 
 ## E-E-A-T and trust signals
@@ -35,12 +35,12 @@ Scope: final website/content/SEO pass before the browser recovery engine is inte
 ## Verification performed
 
 - Static site generator executed successfully.
-- Playwright Chromium smoke test exercised the local pre-check with synthetic top-level box fixtures: ftyp+moov+mdat and ftyp+mdat.
-- Pre-check correctly reported key boxes present and missing-moov/mdat-present respectively.
+- Product content describes the existing browser repair workflow and links to the published controlled recovery evidence.
+- Compatibility, browser and file-size claims remain limited to the documented test cases.
 - Mobile viewport had no horizontal overflow in the tested 390px viewport.
 - No browser page errors in the test.
 - HTML metadata, canonicals, robots directives, sitemap entries, JSON-LD syntax, evidence JSON parse, and internal anchors checked locally.
-- Live production hosting, browser repair-engine integration, and the engine's final privacy/cross-origin isolation audit remain engineering tasks, not website claims.
+- Live deployment and ongoing production checks should be verified against the actual hosted release; do not use this historical release note as a current product-status statement.
 
 ## Important distinction
 
