@@ -19,7 +19,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-22"
-PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-23", "/recover-interrupted-recording/": "2026-12-23", "/compatibility/": "2026-12-23", "/reference-video/": "2026-12-23", "/recovery-evidence/": "2026-12-23", "/how-it-works/": "2026-12-23", "/about/": "2026-12-23"}
+PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-23", "/compatibility/": "2026-12-23", "/reference-video/": "2026-12-23", "/recovery-evidence/": "2026-12-23", "/how-it-works/": "2026-12-23", "/about/": "2026-12-23"}
 
 PAGES = {
     "/": {
@@ -40,6 +40,15 @@ PAGES = {
         "h1": "What does “moov atom not found” mean?",
         "lead": "The message usually points to a problem with the container index in an MP4 or MOV file. It does not, by itself, prove that every frame of video has been lost.",
         "content": """<section class="article-callout"><p><strong>Seeing “moov atom not found”?</strong> Do not format the card, record more footage to it or overwrite the damaged file. If the file can be copied reliably, preserve the original and work from a separate copy. If the card produces read errors or disconnects, stop repeated attempts.</p></section>
+<section class="article-callout" aria-label="Quick triage">
+<p><strong>Choose the situation that best matches your file:</strong></p>
+<ul>
+<li><strong>The player or editor reports “moov atom not found”:</strong> the movie index may be missing or unreadable. File size alone cannot tell you whether the encoded video and audio samples are still present. Start by checking the container structure.</li>
+<li><strong>The camera stopped while recording:</strong> the file may be truncated as well as missing final metadata. Follow the <a href="/recover-interrupted-recording/">interrupted-recording guide</a> before choosing a recovery method.</li>
+<li><strong>The memory card or file copy produces read errors:</strong> stop repeated attempts and protect the source. Rebuilding a container index cannot repair failing storage or recover bytes that cannot be read.</li>
+</ul>
+<p><a href="/#repair-workspace">Run Revora’s free local MP4/MOV structure pre-check</a>. It reads top-level box headers in your browser; it does not repair or decode the video, or determine whether its media can be recovered.</p>
+</section>
 <h2>What the <code>moov</code> atom actually does</h2>
 <p>MP4 and MOV are container formats. They hold encoded media (such as H.264 or HEVC video and AAC or PCM audio) alongside information that describes how those media samples are organised. In the QuickTime/ISO Base Media File Format family, this information is stored in boxes, traditionally also called atoms.</p>
 <p>The <code>moov</code> box is the movie metadata index. It contains movie and track descriptions, timing information, sample tables and references that let a player locate and interpret the encoded samples. The media payload is commonly stored in one or more <code>mdat</code> boxes. In a simple file, you may see a layout resembling <code>ftyp</code>, <code>mdat</code>, <code>moov</code> — but box order varies, and this is not a rule for every MP4 or MOV.</p>
