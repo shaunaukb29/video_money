@@ -243,7 +243,7 @@ body { background:var(--paper); color:#28232b; }
 .section-heading--split h2,.section-heading--light h2 { max-width:650px; margin:13px 0 0; font-size:clamp(31px,4vw,46px); letter-spacing:-.055em; }
 .section-heading--split>p { max-width:430px; margin:0 0 3px; color:var(--muted); font-size:14px; }
 .issue-section { background:#fbf8f7; }
-.issue-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+.issue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
 .issue-card { display:flex; flex-direction:column; min-height:250px; padding:21px 19px; border:1px solid var(--line); border-radius:15px; background:#fff; color:var(--ink); text-decoration:none; transition:transform .17s ease,border-color .17s ease,box-shadow .17s ease; }
 .issue-card:hover { transform:translateY(-4px); border-color:#d9a4b7; box-shadow:0 15px 35px rgba(53,32,42,.06); color:var(--ink); }
 .issue-icon { display:grid; place-items:center; width:39px; height:39px; margin-bottom:20px; border-radius:11px; background:#f9eaf0; color:#a53a62; font-size:21px; }
