@@ -201,7 +201,7 @@ PAGES = {
     },
     "/reference-video/": {
         "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
-        "description": "Learn how to match camera settings, compare MP4/MOV streams with FFprobe and understand Revora’s documented reference tests.",
+        "description": "Watch a 70-second guide to choosing a compatible reference video for MP4 and MOV repair. Learn which camera settings to match, what to avoid and what a reference can and cannot recover.",
         "label": "Choosing a compatible reference",
         "h1": "How to choose a reference video for MP4 and MOV repair",
         "lead": "A healthy reference can help some recovery methods rebuild a damaged container. The useful question is not simply whether two files are both MP4 or MOV, but how closely their camera, recording mode and media streams match.",
@@ -449,8 +449,17 @@ def page_html(path: str, page: dict) -> str:
     reviewed_date = PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)
     reviewed_display_date = datetime.date.fromisoformat(reviewed_date).strftime("%d %B %Y")
     robots = "noindex, nofollow, noarchive" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    content = page["content"]
+    if path == "/reference-video/":
+        video_start = content.find('<section class="video-tutorial"')
+        if video_start >= 0:
+            video_end = content.find("</section>", video_start)
+            if video_end >= 0:
+                video_end += len("</section>")
+                video_section = content[video_start:video_end]
+                content = video_section + "\\n\\n" + content[:video_start] + content[video_end:]
     if page.get("type") == "home":
-        main = f'''<main id="main">{page['content']}</main>'''
+        main = f'''<main id="main">{content}</main>'''
     else:
         main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{page['content']}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
     og_image = BASE_URL + "/assets/og-image.png"
@@ -499,6 +508,25 @@ def page_html(path: str, page: dict) -> str:
                 "author": {"@type": "Organization", "name": "Revora project", "url": BASE_URL + "/about/"},
                 "publisher": project_ref,
                 "image": og_image,
+            })
+        if path == "/reference-video/":
+            graph.append({
+                "@type": "VideoObject",
+                "name": "How to Choose a Reference Video for MP4 & MOV Repair",
+                "description": "A 70-second guide to choosing a compatible healthy reference recording for MP4 and MOV repair. Learn which camera settings to match, which clips to avoid and what a reference can and cannot recover.",
+                "thumbnailUrl": [BASE_URL + "/assets/videos/revora-reference-video-thumbnail.jpg"],
+                "uploadDate": "2026-12-23",
+                "duration": "PT1M10S",
+                "contentUrl": BASE_URL + "/assets/videos/revora-reference-video.mp4",
+                "encodingFormat": "video/mp4",
+                "inLanguage": "en",
+                "isFamilyFriendly": True,
+                "mainEntityOfPage": canonical,
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Revora",
+                    "logo": {"@type": "ImageObject", "url": BASE_URL + "/assets/apple-touch-icon.png"},
+                },
             })
         schema = {"@context": "https://schema.org", "@graph": graph}
         jsonld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False, separators=(",", ":")) + '</script>'
