@@ -353,16 +353,16 @@ PAGES["/reference-video/"]["content"] += r"""
 <h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format documentation</a> — describes movie atoms and track/sample metadata.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — inspect file formats, streams and media parameters.</li></ul>
 """
 
-PAGES["/how-it-works/"]["title"] = "How MP4 & MOV Video Recovery Works | Revora"
-PAGES["/how-it-works/"]["description"] = "See how a careful MP4/MOV recovery workflow diagnoses file structure, identifies reference requirements and verifies repair outputs."
-PAGES["/how-it-works/"]["h1"] = "How the video-recovery workflow works"
+PAGES["/how-it-works/"]["title"] = "How Revora MP4 & MOV Video Repair Works | Revora"
+PAGES["/how-it-works/"]["description"] = "See how Revora diagnoses damaged MP4 and MOV recordings, selects a supported recovery method, uses a reference when required and verifies the exported result."
+PAGES["/how-it-works/"]["h1"] = "How Revora's MP4 and MOV repair workflow works"
 PAGES["/how-it-works/"]["lead"] = "See how the workflow distinguishes container diagnosis, reference requirements, bounded recovery attempts and output verification."
 PAGES["/how-it-works/"]["content"] = (ROOT / "how-it-works.html").read_text(encoding="utf-8")
 PAGES["/compatibility/"]["title"] = "MP4 and MOV Repair Compatibility: Tested Cases | Revora"
 PAGES["/compatibility/"]["description"] = "Review exact Canon, GoPro and iPhone recording tests, reference requirements, browser verification results and formats that remain untested."
 PAGES["/compatibility/"]["content"] = (ROOT / "compatibility.html").read_text(encoding="utf-8")
-PAGES["/about/"]["title"] = "About Revora: An Evidence-Led Video Recovery Project"
-PAGES["/about/"]["description"] = "Meet Revora, an independent video-recovery project publishing practical MP4/MOV guidance, documented tests, methods and limitations."
+PAGES["/about/"]["title"] = "About Revora: Free Online MP4 & MOV Video Repair"
+PAGES["/about/"]["description"] = "Learn about Revora's free browser-based MP4/MOV video repair tool, its recovery methods, controlled tests and transparent limitations."
 PAGES["/about/"]["content"] = (ROOT / "about.html").read_text(encoding="utf-8")
 
 PAGES["/recovery-evidence/"] = {
