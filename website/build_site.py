@@ -586,8 +586,31 @@ def main() -> None:
         destination.write_text(page_html(path, page), encoding="utf-8")
     (DIST / "404.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page not found | Revora</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>{header("")}<main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">404 · Page not found</span><h1>This page isn't here.</h1><p class="lead">The address may have changed or the page may not exist. Head back to Revora or explore the recovery guides.</p><p class="return-link"><a class="button button--dark" href="/">Return to Revora</a></p></div></section></main>{footer()}</body></html>''', encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
-    urls = "\n".join(f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)}</lastmod></url>' for path in PUBLIC_PATHS)
-    (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
+    url_entries = []
+    for path in PUBLIC_PATHS:
+        entry = f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)}</lastmod>'
+        if path == "/reference-video/":
+            entry += (
+                '<video:video>'
+                f'<video:thumbnail_loc>{BASE_URL}/assets/videos/revora-reference-video-thumbnail.jpg</video:thumbnail_loc>'
+                '<video:title>How to Choose a Reference Video for MP4 and MOV Repair</video:title>'
+                '<video:description>A 70-second guide to choosing a compatible healthy reference recording for MP4 and MOV repair, matching camera settings and understanding recovery limitations.</video:description>'
+                f'<video:content_loc>{BASE_URL}/assets/videos/revora-reference-video.mp4</video:content_loc>'
+                '<video:duration>70</video:duration>'
+                '<video:publication_date>2026-12-23</video:publication_date>'
+                '<video:family_friendly>yes</video:family_friendly>'
+                '<video:requires_subscription>no</video:requires_subscription>'
+                '<video:live>no</video:live>'
+                '<video:tag>MP4 MOV video repair</video:tag>'
+                '<video:tag>reference video</video:tag>'
+                '</video:video>'
+            )
+        url_entries.append(entry + '</url>')
+    urls = "\\n".join(url_entries)
+    (DIST / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\\n{urls}\\n</urlset>\\n',
+        encoding="utf-8",
+    )
     print(f"Generated {len(PAGES)} static pages in {DIST}; {len(PUBLIC_PATHS)} indexable URLs; base URL {BASE_URL}")
 
 
