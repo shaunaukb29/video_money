@@ -5,7 +5,7 @@ Canonical host: https://revora-tech.vercel.app
 
 ## Included in this release
 
-- Accurate homepage title/description for the current pre-tool launch state.
+- Product-first homepage title and description for the free browser-based MP4/MOV repair tool.
 - Google Search Console verification tag preserved in the homepage generator.
 - Expanded About page describing the independent project, evidence policy, test environment, limitations and public correction route.
 - Expanded Moov Atom guide with safe, read-only FFprobe diagnostics and authoritative technical references.
@@ -14,13 +14,13 @@ Canonical host: https://revora-tech.vercel.app
 - Expanded How It Works page with result terminology and the distinction between native decode and sampled browser verification.
 - Expanded compatibility matrix with precise tested scenarios and non-supported/unverified cases.
 - Expanded recovery evidence page with definitions, selected SHA-256 fingerprints, source references and downloadable structured JSON.
-- Improved privacy preview wording for the current informational website. It remains noindex and is not the future repair application's final privacy policy.
+- Privacy notice reviewed against the existing browser-based repair workflow; it remains noindex pending final policy/legal review.
 - BreadcrumbList/WebPage JSON-LD on interior pages; WebSite JSON-LD on the homepage.
 - Dynamic sitemap lastmod date at build time; eight canonical/indexable URLs remain in the sitemap.
 
 ## Explicitly not included
 
-- No repair application integration or simulated upload controls.
+- Existing browser-based repair workflow is a product capability; website copy describes diagnosis, supported recovery attempts, verification and export.
 - No claims of naturally damaged footage recovery.
 - No claims of unlimited practical file size.
 - No universal device, codec or format compatibility claims.
@@ -41,4 +41,4 @@ Canonical host: https://revora-tech.vercel.app
 - JSON-LD blocks parse as JSON.
 - No third-party analytics scripts were added.
 
-The current tool is still in development. These website changes do not establish the repair engine's production readiness.
+The browser repair tool is an existing product capability. The content release does not by itself establish universal compatibility or guarantee recovery outcomes.
