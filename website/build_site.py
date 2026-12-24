@@ -12,7 +12,7 @@ BASE_URL = "https://revora-tech.vercel.app"
 SITE_NAME = "Revora"
 
 NAV = [
-    ("/#repair-workspace", "Check a video"),
+    ("/#repair-workspace", "Repair a video"),
     ("/#guides", "Guides"),
     ("/how-it-works/", "How it works"),
     ("/compatibility/", "Compatibility"),
@@ -434,7 +434,7 @@ def header(path: str) -> str:
 <div class="announcement-bar"><span class="announcement-dot" aria-hidden="true"></span><span>Free MP4/MOV video recovery · Browser-first tools · Documented test results</span></div>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Revora home">{icon_svg()}<span class="brand-name">Revora</span></a>
 <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<nav class="site-nav" id="primary-navigation" data-site-nav aria-label="Main navigation">{''.join(nav_items)}<a class="nav-cta" href="/#repair-workspace">Check a video <span aria-hidden="true">↓</span></a></nav></div></header>'''
+<nav class="site-nav" id="primary-navigation" data-site-nav aria-label="Main navigation">{''.join(nav_items)}<a class="nav-cta" href="/#repair-workspace">Repair a video <span aria-hidden="true">↓</span></a></nav></div></header>'''
 
 
 def footer() -> str:
