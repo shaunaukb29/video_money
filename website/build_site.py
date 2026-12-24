@@ -5,6 +5,7 @@ from html import escape
 import shutil
 import datetime
 import json
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -642,7 +643,8 @@ def main() -> None:
     if (ROOT / "data").exists():
         shutil.copytree(ROOT / "data", DIST / "data")
     for path, page in PAGES.items():
-        destination = DIST / ("index.html" if path == "/" else path.strip("/") / Path("index.html"))
+        relative_path = Path("index.html") if path == "/" else Path(path.strip("/")) / "index.html"
+        destination = DIST / relative_path
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(page_html(path, page), encoding="utf-8")
     (DIST / "404.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page not found | Revora</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>{header("")}<main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">404 · Page not found</span><h1>This page isn't here.</h1><p class="lead">The address may have changed or the page may not exist. Head back to Revora or explore the recovery guides.</p><p class="return-link"><a class="button button--dark" href="/">Return to Revora</a></p></div></section></main>{footer()}</body></html>''', encoding="utf-8")
@@ -672,6 +674,41 @@ def main() -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
+
+    # Fail the deployment if generated output drifts from the source inputs.
+    source_css = (ROOT / "assets" / "site.css").read_bytes()
+    output_css = (DIST / "assets" / "site.css").read_bytes()
+    if source_css != output_css:
+        raise RuntimeError("Generated stylesheet differs from website/assets/site.css")
+
+    sitemap_root = ET.parse(DIST / "sitemap.xml").getroot()
+    sitemap_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "video": "http://www.google.com/schemas/sitemap-video/1.1"}
+    sitemap_locs = [node.text for node in sitemap_root.findall("sm:url/sm:loc", sitemap_ns)]
+    expected_locs = [BASE_URL + path for path in PUBLIC_PATHS]
+    if sitemap_locs != expected_locs:
+        raise RuntimeError(f"Sitemap URL set/order mismatch: expected {len(expected_locs)}, found {len(sitemap_locs)}")
+
+    video_entries = sitemap_root.findall("sm:url/sm:video/video:video", sitemap_ns)
+    if len(video_entries) != 1:
+        raise RuntimeError(f"Expected one video sitemap entry, found {len(video_entries)}")
+
+    for path in PUBLIC_PATHS:
+        relative_path = Path("index.html") if path == "/" else Path(path.strip("/")) / "index.html"
+        page_file = DIST / relative_path
+        if not page_file.is_file():
+            raise RuntimeError(f"Missing generated page: {page_file}")
+        page_source = page_file.read_text(encoding="utf-8")
+        canonical = BASE_URL + path
+        if f'<link rel="canonical" href="{canonical}">' not in page_source:
+            raise RuntimeError(f"Missing or incorrect canonical on {path}")
+        if 'name="robots" content="index, follow' not in page_source:
+            raise RuntimeError(f"Public page is not indexable: {path}")
+
+    watch_page = (DIST / "reference-video" / "watch" / "index.html").read_text(encoding="utf-8")
+    if "<video " not in watch_page or '"VideoObject"' not in watch_page:
+        raise RuntimeError("Dedicated video watch page is missing its player or VideoObject schema")
+
+    print(f"Validated {len(PUBLIC_PATHS)} indexable pages, 1 video sitemap entry, and source/dist CSS parity.")
     print(f"Generated {len(PAGES)} static pages in {DIST}; {len(PUBLIC_PATHS)} indexable URLs; base URL {BASE_URL}")
 
 
