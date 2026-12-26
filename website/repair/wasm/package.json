@@ -1,0 +1,21 @@
+{
+  "name": "footagefix-wasm",
+  "type": "module",
+  "description": "Browser WebAssembly bindings for footagefix-core",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lelanddutcher/video-file-repair"
+  },
+  "files": [
+    "footagefix_wasm_bg.wasm",
+    "footagefix_wasm.js",
+    "footagefix_wasm.d.ts"
+  ],
+  "main": "footagefix_wasm.js",
+  "types": "footagefix_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
