@@ -92,6 +92,16 @@
 </ul>
 <p>If the file is important, start with the preservation steps in <a href="/recover-interrupted-recording/">the interrupted-recording guide</a>. For the full test inputs, hashes, failed attempts and methodology, use the <a href="/recovery-evidence/">recovery evidence library</a>.</p>
 
+<h2>Common MP4 and MOV compatibility questions</h2>
+<h3>Does a tested camera model mean every recording from it is supported?</h3>
+<p>No. A test applies to the specific source recording, codec, resolution, frame rate, audio and data tracks, damage scenario, reference condition and verification method shown. Another recording from the same camera can use different settings or a different container layout.</p>
+<h3>Are DJI, Sony and dashcam recordings supported?</h3>
+<p>Those devices and recording workflows are not established as compatible by the current published tests. A standard MP4 or MOV file may be possible to inspect, but that is not the same as a validated recovery claim for a particular camera or damage pattern.</p>
+<h3>Can Revora repair AVI, MKV, WebM or other containers?</h3>
+<p>The current browser recovery workflow focuses on MP4 and MOV. AVI, MKV, WebM, fragmented MP4, MPEG-TS and the other formats listed as not wired into this build are outside the documented repair scope.</p>
+<h3>What should I check before trying a recovery?</h3>
+<p>Preserve an untouched original, identify the camera and recording mode, note the exact error and compare the damage pattern with the published records. If a reference is required, match the recording settings rather than relying on the file extension alone. Start with <a href="/recover-interrupted-recording/">the safe-first guide</a> and <a href="/reference-video/">the reference-video guide</a>.</p>
+
 <h2>Technical references</h2>
 <ul>
 <li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format: Movie atoms</a> — container metadata and movie structure.</li>
