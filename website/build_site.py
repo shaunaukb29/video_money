@@ -19,26 +19,26 @@ NAV = [
     ("/compatibility/", "Compatibility"),
 ]
 
-SITE_REVIEWED_DATE = "2026-12-24"
-PAGE_REVIEWED_DATES = {"/moov-atom-not-found/": "2026-12-24", "/recover-interrupted-recording/": "2026-12-24", "/compatibility/": "2026-12-24", "/reference-video/": "2026-12-24", "/reference-video/watch/": "2026-12-24", "/recovery-evidence/": "2026-12-24", "/how-it-works/": "2026-12-24", "/about/": "2026-12-24"}
+SITE_REVIEWED_DATE = "2026-12-27"
+PAGE_REVIEWED_DATES = {"/": "2026-12-27", "/moov-atom-not-found/": "2026-12-27", "/recover-interrupted-recording/": "2026-12-27", "/compatibility/": "2026-12-27", "/reference-video/": "2026-12-27", "/reference-video/watch/": "2026-12-27", "/recovery-evidence/": "2026-12-27", "/how-it-works/": "2026-12-27", "/about/": "2026-12-27"}
 
 PAGES = {
     "/": {
-        "title": "Free MP4 & MOV Video Repair Tool Online | Revora",
-        "description": "Free browser-based MP4 and MOV video repair. Diagnose damaged recordings, attempt supported recovery methods, verify outputs and review documented Canon, GoPro and iPhone test evidence.",
-        "label": "Free online video repair · MP4 and MOV",
-        "h1": "Free online video repair for damaged MP4 and MOV.",
-        "lead": "Revora is a free browser-based MP4 and MOV video repair tool. Select a damaged recording, review its diagnosis and recovery requirements, run an appropriate repair attempt, then verify and export the result. Recovery depends on the media data that remains.",
+        "title": "Free Online MP4 & MOV Video Repair Tool | Revora",
+        "description": "Repair corrupted MP4 and MOV videos free in your browser. Diagnose moov errors and interrupted recordings, then review recovery checks and export the result.",
+        "label": "Free online MP4 and MOV video repair",
+        "h1": "Free online MP4 & MOV video repair.",
+        "lead": "Diagnose a damaged MP4 or MOV in your browser, attempt a supported recovery method, verify the output and export it. Repair processing runs locally; the video is not uploaded to a remote server for repair. No account or payment is required, while practical limits depend on your browser, device, format support and the media data that remains.",
         "type": "home",
         "content": """<section class="section"><div class="wrap"><div class="section-heading"><span class="eyebrow">A practical approach</span><h2>Understand the problem before attempting recovery.</h2><p>Video damage can have different causes. A missing container index is not the same as missing video data, and a repair attempt should never be presented as a guarantee.</p></div><div class="card-grid"><article class="info-card"><span class="card-index">01</span><h3>Understand the damage</h3><p>Learn what common MP4 and MOV errors mean and what they do — and do not — tell you about the recording.</p></article><article class="info-card"><span class="card-index">02</span><h3>Know what may be needed</h3><p>Some structural recovery methods may require a healthy reference clip recorded with compatible camera settings.</p></article><article class="info-card"><span class="card-index">03</span><h3>Judge the result carefully</h3><p>A file that opens is not necessarily fully recovered. Verification matters, and limitations should be explained.</p></article></div></div></section>
 <section class="section section--flush-top"><div class="wrap"><div class="section-heading"><span class="eyebrow">Video repair guides</span><h2>Start with the issue you're seeing.</h2><p>These practical guides explain common structural problems without promising that every recording can be restored.</p></div><div class="guide-list"><a class="guide-link" href="/moov-atom-not-found/"><div><strong>“Moov atom not found”</strong><span>What the message means and why it appears.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/recover-interrupted-recording/"><div><strong>Recover an interrupted recording</strong><span>What can happen when recording stops unexpectedly.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/reference-video/"><div><strong>What is a reference video?</strong><span>When a healthy clip from the same camera may help.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a><a class="guide-link" href="/compatibility/"><div><strong>Formats and compatibility</strong><span>Why device names alone cannot guarantee recovery.</span></div><span class="guide-arrow" aria-hidden="true">↗</span></a></div></div></section>
 <section class="section section--flush-top"><div class="wrap"><div class="honesty-band"><h2>Built around honest outcomes.</h2><p>Revora's aim is to explain what was attempted, what was validated and what remains uncertain. The browser-based repair workflow is available now. Revora documents supported methods, tested recording samples, verification results and known limitations so users can judge each outcome.</p></div></div></section>""",
     },
     "/moov-atom-not-found/": {
-        "title": "Moov Atom Not Found: How to Fix MP4 & MOV Error | Revora",
-        "description": "Fix the MP4 or MOV moov atom not found error. Understand missing metadata, reference videos and possible recovery methods.",
+        "title": "Moov Atom Not Found? Fix MP4 & MOV Video Files | Revora",
+        "description": "Understand “moov atom not found” in MP4/MOV files, why recordings become unfinalized, when a matching reference may help and how to inspect the file safely.",
         "label": "MP4 and MOV container errors",
-        "h1": "How to fix “moov atom not found” in MP4 &amp; MOV files",
+        "h1": "How to Fix “Moov Atom Not Found” in MP4 & MOV Files",
         "lead": "This FFmpeg error means the player or parser cannot find a usable movie-metadata index in an MP4 or MOV file. The encoded video and audio may still be present, but recovery depends on what data survived and whether the missing structure can be reconstructed.",
         "content": """<section class="article-callout"><p><strong>Seeing “moov atom not found”?</strong> Do not format the card, record more footage to it or overwrite the damaged file. If the file can be copied reliably, preserve the original and work from a separate copy. If the card produces read errors or disconnects, stop repeated attempts.</p></section>
 <section class="article-callout" aria-label="Quick triage">
@@ -132,10 +132,10 @@ PAGES = {
 </ul>""",
     },
     "/recover-interrupted-recording/": {
-        "title": "Recover an Interrupted MP4/MOV Video Recording | Revora",
-        "description": "Learn why a video recording may become unreadable after a battery, power or storage interruption, and what to preserve before attempting recovery.",
+        "title": "Recover an Interrupted MP4 or MOV Recording | Revora",
+        "description": "Recover an interrupted MP4 or MOV after battery loss, shutdown or a failed write. Learn what to preserve, what repair may restore and what it cannot.",
         "label": "Recording stopped unexpectedly",
-        "h1": "When a video recording is interrupted",
+        "h1": "How to Recover an Interrupted MP4 or MOV Recording",
         "lead": "A camera that loses power or stops writing unexpectedly may leave an MP4 or MOV file unfinished. The right next step depends on what was successfully written before the interruption.",
         "content": """<section class="article-callout"><p><strong>If this just happened:</strong> stop recording to the affected card, do not format it, and keep the damaged file separate from any repair attempt. If the card or file is showing read errors, stop trying to copy it repeatedly. The priority is preserving what remains, not making the camera ready for its next recording.</p></section>
 <h2>First: protect the recording</h2>
@@ -201,10 +201,10 @@ PAGES = {
 </ul>"""
     },
     "/reference-video/": {
-        "title": "Choose a Video Repair Reference | Revora",
-        "description": "Learn how to choose a compatible reference video for MP4 and MOV repair. Match camera settings and understand recovery limits.",
+        "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
+        "description": "Choose a compatible MP4/MOV reference video for recovery. Match camera mode, codec, frame rate, bit depth and audio, and learn what a reference can rebuild.",
         "label": "Choosing a compatible reference",
-        "h1": "How to choose a reference video for MP4 and MOV repair",
+        "h1": "How to Choose a Reference Video for MP4 & MOV Repair",
         "lead": "A healthy reference can help some recovery methods rebuild a damaged container. The useful question is not simply whether two files are both MP4 or MOV, but how closely their camera, recording mode and media streams match.",
         "content": """<section class=\"article-callout\"><p><strong>Need a reference for a damaged MP4 or MOV?</strong> Use a healthy, unedited recording from the same camera and the same recording mode if you have one. Do not record a new clip onto the affected card just to create a reference. Preserve the damaged file and the storage it came from first.</p></section>\n\n<h2>What a reference video actually does</h2>\n<p>Some MP4/MOV recovery methods need information about how the original recording was encoded and organised. A healthy reference can provide clues about the camera's video and audio stream configuration, including codec parameters and track structure, when the damaged file's index is missing or unusable.</p>\n<p>A reference is <strong>not replacement footage</strong>. It cannot put missing scenes, frames or audio back into the damaged recording. If the camera stopped writing before the final part of a clip was saved, a reference cannot recreate that missing ending.</p>\n\n<section class=\"video-tutorial\" aria-labelledby=\"watch-reference-video\" style=\"margin:2rem 0;max-width:100%\">\n  <h2 id=\"watch-reference-video\">Watch: How to choose a reference video</h2>\n  <p>A 70-second overview explaining what a reference recording is, which camera settings matter, common mistakes to avoid, and what a reference can and cannot recover.</p>\n  <figure style=\"margin:1rem 0 0;max-width:100%\">\n    <video controls playsinline preload=\"metadata\" width=\"1920\" height=\"1080\" poster=\"https://revora-tech.vercel.app/assets/videos/revora-reference-video-thumbnail.jpg\" aria-label=\"How to Choose a Reference Video for MP4 and MOV Repair\" style=\"width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;display:block;background:#0d1b2a\">\n      <source src=\"https://revora-tech.vercel.app/assets/videos/revora-reference-video.mp4\" type=\"video/mp4\" />\n      <track kind=\"captions\" src=\"https://revora-tech.vercel.app/assets/videos/revora-reference-video-captions.vtt\" srclang=\"en\" label=\"English\" default />\n      Your browser does not support HTML5 video playback. Use the transcript below instead.\n    </video>\n    <figcaption style=\"margin-top:0.5rem;font-size:0.9rem;opacity:0.85\">How to Choose a Reference Video for MP4 &amp; MOV Repair (1:10, English captions included). <a href="/reference-video/watch/">Open the dedicated video page</a>.</figcaption>\n  </figure>\n  <details style=\"margin-top:1rem;padding:0.9rem 1rem;border:1px solid rgba(13,27,42,0.16);border-radius:10px;max-width:100%\">\n    <summary style=\"cursor:pointer;font-weight:600\">Read full video transcript</summary>\n    <div style=\"margin-top:0.75rem;line-height:1.6\">\n      <p><strong>Scene 1 — Introduction:</strong> Sometimes, repairing a damaged video requires more than the damaged file itself. A compatible healthy recording can help identify the structure of the original video.</p>\n      <p><strong>Scene 2 — Find a healthy recording:</strong> A reference video is a separate, healthy recording that can help identify how a camera encoded and structured its footage. Ideally, use another recording made with the same camera and recording mode.</p>\n      <p><strong>Scene 3 — Match the important settings:</strong> Matching the camera model alone isn't always enough. Resolution, frame rate, codec profile, bit depth, HDR settings and audio configuration can all matter. The closer the recording conditions match, the more useful the reference may be.</p>\n      <p><strong>Scene 4 — Avoid common mistakes:</strong> Choose an untouched recording straight from the camera whenever possible. Avoid edited or converted reference clips. And don't record new footage onto a card containing important damaged recordings.</p>\n      <p><strong>Scene 5 — Set realistic expectations:</strong> A reference recording can help reconstruct missing structural information. It cannot recreate missing video frames or guarantee that every damaged recording can be recovered. The result still needs to be verified.</p>\n      <p><strong>Scene 6 — Closing:</strong> Understand your recording before attempting recovery. Explore Revora's video-recovery guides and documented testing.</p>\n    </div>\n  </details>\n</section>\n\n<h2>Choose the closest recording match</h2>\n<p>Start with a clip made by the <strong>same camera model</strong>. If possible, use the same physical camera, firmware and recording configuration. The model name alone is not enough: one camera may produce different stream structures when you change resolution, frame rate, codec, bit depth, HDR mode or audio settings.</p>\n<div class=\"record-table-wrap\"><table class=\"evidence-table\"><thead><tr><th>Setting to compare</th><th>What to match</th><th>Why it matters</th></tr></thead><tbody>\n<tr><td><strong>Camera and firmware</strong></td><td>Same model; same physical unit and firmware where practical.</td><td>Different models or firmware may use different encoding defaults or metadata layouts.</td></tr>\n<tr><td><strong>Resolution</strong></td><td>Exact frame dimensions, such as 1920×1080 or 3840×2160.</td><td>A matching extension does not imply matching video stream parameters.</td></tr>\n<tr><td><strong>Frame rate</strong></td><td>Exact rate and mode: for example 25, 29.97, 30, 50 or 59.94 fps; check whether the recording is variable-frame-rate.</td><td>Nominally similar settings can still describe different timing and stream configurations.</td></tr>\n<tr><td><strong>Video codec and profile</strong></td><td>H.264/AVC versus HEVC/H.265, plus profile and level where reported.</td><td>Different codecs and profiles are not interchangeable reference sources.</td></tr>\n<tr><td><strong>Bit depth and colour</strong></td><td>8-bit versus 10-bit, HDR/SDR, transfer characteristics and colour metadata where known.</td><td>HDR and high-bit-depth modes can produce materially different streams.</td></tr>\n<tr><td><strong>Audio</strong></td><td>Codec, sample rate, channel count and relevant camera audio options.</td><td>The donor may need to describe the audio track structure as well as the video.</td></tr>\n<tr><td><strong>Extra tracks</strong></td><td>Telemetry, timecode, metadata or other data tracks, if the camera records them.</td><td>Action cameras and specialist devices may store useful information beyond picture and sound.</td></tr>\n</tbody></table></div>\n<p>When you cannot match every setting, do not guess that the reference is compatible. Record the differences and treat the result as uncertain until a recovery tool can diagnose the match. A file ending in <code>.MP4</code> or <code>.MOV</code> is not enough.</p>\n\n<h2>How to find a suitable clip safely</h2>\n<ol>\n<li><strong>Look for an existing healthy recording first.</strong> Choose another clip already recorded with the same camera and mode. A clip from the same session or card may be useful if it was completed normally, but do not put the damaged card back into service to make one.</li>\n<li><strong>Use the original camera file.</strong> Prefer the untouched file copied directly from the camera or card. Avoid clips that have been edited, trimmed, stabilised, transcoded, exported from an editor or sent through a messaging service.</li>\n<li><strong>Check that it plays normally.</strong> The reference should open, seek and play through to its expected end, with the expected audio and other tracks present.</li>\n<li><strong>Keep it separate.</strong> Make a clearly labelled copy for the repair workflow. Do not rename it over the damaged file or overwrite either original.</li>\n<li><strong>Keep related media.</strong> Preserve the camera's folder structure and companion files. Some devices split recordings or create metadata, proxy or sidecar files; do not assume the main video is the only useful item.</li>\n</ol>\n<div class=\"article-callout\"><p><strong>No suitable reference already exists?</strong> Do not record onto the affected card. Check whether you have another card or an existing clip made with the same settings. If you cannot establish a close match, say so rather than choosing a random MP4/MOV file.</p></div>\n\n<h2>How close is close enough? What Revora's tests show</h2>\n<p>The current evidence illustrates why reference type must be reported, not hidden behind a simple “reference used” label.</p>\n<div class=\"record-table-wrap\"><table class=\"evidence-table\"><thead><tr><th>Tested recording</th><th>Reference actually used</th><th>What the test demonstrated</th></tr></thead><tbody>\n<tr><td><strong>Canon EOS 6D</strong><br>MOV · H.264 High · 1080p25 · PCM 48 kHz</td><td>A different healthy EOS 6D clip, <code>mvi_9113.mov</code>.</td><td>Three tracks rebuilt after controlled <code>moov</code> removal. Native FFmpeg full decode reported zero errors; browser WebCodecs sampled 10 frames and remained partially validated.</td></tr>\n<tr><td><strong>GoPro HERO5 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps</td><td>An intact copy of the exact same original recording before damage.</td><td>Five tracks rebuilt and GPMF telemetry preserved byte-for-byte. Native video/audio decode passed; browser sample validation remained partial.</td></tr>\n<tr><td><strong>GoPro HERO6 Black</strong><br>MP4 · H.264 · 848×480 · 29.97 fps</td><td>An intact copy of the exact same original recording before damage.</td><td>Five tracks rebuilt and GPMF telemetry preserved byte-for-byte. Native video/audio decode passed; browser sample validation remained partial.</td></tr>\n<tr><td><strong>Apple iPhone 14</strong><br>MOV · HEVC Main 10 HDR HLG · 1080p30</td><td>An intact copy of the exact same original recording before damage.</td><td>Three tracks rebuilt and native FFmpeg decode passed. Browser verification was inconclusive because the test browser lacked an HEVC Main 10 decoder.</td></tr>\n</tbody></table></div>\n<p><strong>Important:</strong> the Canon test is the independent-reference example: its donor was a different recording from the same camera model. The GoPro and iPhone tests used <em>self-reference</em>—an intact copy of the same recording that was later damaged. Self-reference is a controlled test condition and does not prove that a separately recorded donor clip will work equally well.</p>\n<p>There were also no-reference attempts. The GoPro HERO5 and HERO6 profile selector chose incompatible resolution/frame-rate profiles, and the verifier blocked the outputs. The iPhone 14 no-reference selector chose an iPhone 12 Pro profile in a 99.9% tie and strict decoding reported errors. These are documented failures, not evidence that a reference is optional for those cases.</p>\n<p>Read the <a href=\"/recovery-evidence/#canon-independent\">Canon independent-reference record</a>, <a href=\"/recovery-evidence/#gopro\">GoPro records</a> and <a href=\"/recovery-evidence/#iphone\">iPhone 14 record</a>. The <a href=\"/compatibility/\">compatibility page</a> lists the exact tested modes and untested device categories.</p>\n\n<h2>Compare the two files with FFprobe</h2>\n<p>If FFprobe can parse the files, inspect the damaged copy and reference separately. Run these read-only commands against working copies:</p>\n<pre><code>ffprobe -v error -show_format -show_streams -of json \"damaged-copy.mov\"\nffprobe -v error -show_format -show_streams -of json \"healthy-reference.mov\"</code></pre>\n<p>Compare the reported container, video codec and profile, dimensions, frame rate, pixel format, bit depth and colour information, audio codec, sample rate, channel layout and any data tracks. FFprobe's <a href=\"https://ffmpeg.org/ffprobe.html\">official documentation</a> describes the format and stream inspection options.</p>\n<p>If the damaged file has a missing index, FFprobe may fail or return incomplete information. That does not automatically mean the encoded media is gone. Use the camera's known recording settings and a healthy reference to fill in context, but do not treat an assumed match as verified.</p>\n<p>These commands only inspect the files; they do not repair them or modify their contents.</p>
 
@@ -313,9 +313,9 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 PAGES["/"] = {
     "title": "Free Online MP4 & MOV Video Repair | Revora",
     "description": "Free online MP4 and MOV video repair for corrupted or damaged recordings. Diagnose missing moov metadata, interrupted recordings and other file problems with Revora.",
-    "label": "Free online video repair · MP4 and MOV",
-    "h1": "Free online video repair for damaged MP4 and MOV.",
-    "lead": "Revora is a free browser-based MP4 and MOV video repair tool. Select a damaged recording, review its diagnosis and recovery requirements, run an appropriate repair attempt, then verify and export the result. Recovery depends on the media data that remains.",
+    "label": "Free online MP4 and MOV video repair",
+    "h1": "Free online MP4 & MOV video repair.",
+    "lead": "Diagnose a damaged MP4 or MOV in your browser, attempt a supported recovery method, verify the output and export it. Repair processing runs locally; the video is not uploaded to a remote server for repair. No account or payment is required, while practical limits depend on your browser, device, format support and the media data that remains.",
     "type": "home",
     "content": (ROOT / "homepage.html").read_text(encoding="utf-8"),
 }
@@ -337,12 +337,12 @@ PAGES["/moov-atom-not-found/"]["content"] += r"""
 """
 
 PAGES["/reference-video/watch/"] = {
-    "title": "Video Repair Reference: Quick Guide | Revora",
-    "description": "Watch Revora’s short guide to choosing a healthy reference video for MP4 and MOV repair.",
+    "title": "Video Repair Reference Guide: Match a Healthy Clip | Revora",
+    "description": "Watch Revora’s 70-second guide to matching camera, resolution, frame rate, codec, HDR and audio settings in a healthy reference clip for MP4/MOV repair.",
     "label": "Reference video tutorial",
     "type": "video-watch",
-    "h1": "How to choose a reference video for MP4 and MOV repair",
-    "lead": "A short visual guide to matching a healthy reference recording, preserving the damaged original and understanding what reference-assisted recovery can—and cannot—do.",
+    "h1": "Watch the MP4 & MOV Video Repair Reference Guide",
+    "lead": "Watch a 70-second walkthrough of how to choose a healthy reference clip for MP4/MOV repair, which recording settings need to match and what a reference cannot restore.",
     "content": r"""<section class="video-tutorial" aria-labelledby="watch-reference-video" style="margin:0 auto 2rem;max-width:960px">
   <h2 id="watch-reference-video">Watch the 70-second guide</h2>
   <figure style="margin:1rem 0 0;max-width:100%">
@@ -398,24 +398,28 @@ PAGES["/reference-video/"]["content"] += r"""
 <h2>Technical references</h2><ul><li><a href="https://developer.apple.com/documentation/quicktime-file-format/movie_atoms">Apple QuickTime File Format documentation</a> — describes movie atoms and track/sample metadata.</li><li><a href="https://ffmpeg.org/ffprobe.html">FFmpeg FFprobe documentation</a> — inspect file formats, streams and media parameters.</li></ul>
 """
 
-PAGES["/how-it-works/"]["title"] = "How Revora MP4 & MOV Video Repair Works | Revora"
-PAGES["/how-it-works/"]["description"] = "See how Revora diagnoses damaged MP4 and MOV recordings, selects a supported recovery method, uses a reference when required and verifies the exported result."
-PAGES["/how-it-works/"]["h1"] = "How Revora's MP4 and MOV repair workflow works"
-PAGES["/how-it-works/"]["lead"] = "See how the workflow distinguishes container diagnosis, reference requirements, bounded recovery attempts and output verification."
+PAGES["/how-it-works/"]["title"] = "How Revora's Online MP4 & MOV Video Repair Works | Revora"
+PAGES["/how-it-works/"]["description"] = "See how Revora repairs MP4/MOV in your browser: diagnose the damage, choose a supported method, use a reference when needed, then verify and export."
+PAGES["/how-it-works/"]["h1"] = "How Revora's Browser-Based MP4 and MOV Repair Works"
+PAGES["/how-it-works/"]["lead"] = "Follow the browser-based workflow from file diagnosis and recovery-method selection to independent checks, result labels and export."
 PAGES["/how-it-works/"]["content"] = (ROOT / "how-it-works.html").read_text(encoding="utf-8")
-PAGES["/compatibility/"]["title"] = "MP4 & MOV Video Repair Compatibility: Tested Cameras & Formats | Revora"
-PAGES["/compatibility/"]["description"] = "See exact Canon, GoPro and iPhone recording tests, reference types, recovery outcomes, verification limits and camera formats not yet validated."
+PAGES["/compatibility/"]["title"] = "MP4 & MOV Repair Compatibility: Tested Cameras | Revora"
+PAGES["/compatibility/"]["description"] = "Check Revora’s tested MP4/MOV camera samples, exact damage scenarios, reference types and verification results, plus formats and devices not yet validated."
+PAGES["/compatibility/"]["h1"] = "MP4 and MOV Compatibility: The Camera Tests Revora Has Published"
+PAGES["/compatibility/"]["lead"] = "Review exact camera samples, recording settings, damage scenarios, reference conditions and verification results. A model name alone is not a compatibility guarantee."
 PAGES["/compatibility/"]["content"] = (ROOT / "compatibility.html").read_text(encoding="utf-8")
-PAGES["/about/"]["title"] = "About Revora: Free Online MP4 & MOV Video Repair"
-PAGES["/about/"]["description"] = "Learn about Revora's free browser-based MP4/MOV video repair tool, its recovery methods, controlled tests and transparent limitations."
+PAGES["/about/"]["title"] = "About Revora: Free Browser-Based MP4 & MOV Repair | Revora"
+PAGES["/about/"]["description"] = "Learn who maintains Revora, how its free browser-based MP4/MOV repair workflow works, what has been tested and how recovery claims are checked and corrected."
+PAGES["/about/"]["h1"] = "About Revora's Free Browser-Based Video Repair Project"
+PAGES["/about/"]["lead"] = "Learn who maintains Revora, why the project focuses on MP4/MOV recovery, how its controlled tests are documented and how to question or correct a claim."
 PAGES["/about/"]["content"] = (ROOT / "about.html").read_text(encoding="utf-8")
 
 PAGES["/recovery-evidence/"] = {
-    "title": "Video Repair Test Results | Revora",
-    "description": "Inspect controlled MP4/MOV recovery tests for Canon, GoPro and iPhone recordings, including reference requirements, decode checks, failed cases and limitations.",
+    "title": "MP4 & MOV Video Repair Test Results & Evidence | Revora",
+    "description": "Review controlled MP4/MOV recovery tests for Canon, GoPro and iPhone, including damage methods, reference conditions, hashes, decode checks and failed cases.",
     "label": "Public recovery evidence",
-    "h1": "Recovery results, with the details left in.",
-    "lead": "Explore the exact recordings, controlled damage scenarios, recovery methods and verification results behind Revora's current tests. Successful, failed and inconclusive cases are all documented.",
+    "h1": "MP4 and MOV Recovery Test Results",
+    "lead": "Inspect the exact camera-origin samples, controlled damage, recovery methods, reference types, output hashes and verification outcomes. Successful, failed, partial and inconclusive cases remain visible.",
     "content": (ROOT / "recovery-evidence.html").read_text(encoding="utf-8"),
 }
 
@@ -455,7 +459,7 @@ PAGES["/"]["title"] = "Free MP4 & MOV Video Repair Tool Online | Revora"
 PAGES["/"]["description"] = "Free online MP4 and MOV video repair with unlimited repair attempts and no daily or monthly quota. Diagnose damaged recordings and review recovery evidence."
 PAGES["/"]["h1"] = "Free online MP4 and MOV video repair."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
-PAGE_REVIEWED_DATES["/"] = "2026-12-26"
+PAGE_REVIEWED_DATES["/"] = "2026-12-27"
 
 
 def icon_svg() -> str:
