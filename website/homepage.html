@@ -41,6 +41,39 @@
   </div>
 </div></section>
 
+<section class="section repair-pathway-section" id="repair-pathway" aria-labelledby="repair-pathway-title">
+  <div class="wrap">
+    <div class="section-heading section-heading--split">
+      <div><span class="eyebrow">A safer first step</span><h2 id="repair-pathway-title">What happened to your MP4 or MOV?</h2></div>
+      <p>Choose the symptom you recognise to get a practical next step and the most relevant Revora guide. This helper does not inspect, upload or change your video, and it does not diagnose a failed component.</p>
+    </div>
+    <div class="repair-pathway-panel">
+      <div class="repair-pathway-controls">
+        <label for="repair-pathway-symptom">What best describes the problem?</label>
+        <select id="repair-pathway-symptom" name="repair-pathway-symptom">
+          <option value="">Choose a symptom</option>
+          <option value="moov">The player says “moov atom not found”.</option>
+          <option value="interrupted">The camera lost power or stopped recording.</option>
+          <option value="truncated">The video opens but ends too early.</option>
+          <option value="playback">The picture freezes, turns black or has no sound.</option>
+          <option value="storage">The memory card disconnects or copying reports errors.</option>
+          <option value="unknown">The file will not open and I do not know why.</option>
+        </select>
+        <button class="button button--dark" id="repair-pathway-submit" type="button">Show my next step</button>
+      </div>
+      <div class="repair-pathway-result" id="repair-pathway-result" aria-live="polite" aria-atomic="true" hidden>
+        <span class="repair-pathway-kicker">Suggested next step</span>
+        <h3 id="repair-pathway-heading"></h3>
+        <p id="repair-pathway-copy"></p>
+        <ul id="repair-pathway-actions"></ul>
+        <a class="repair-pathway-link" id="repair-pathway-link" href="/">Read the relevant guide</a>
+      </div>
+      <p class="repair-pathway-note">Safety first: keep an untouched copy of important footage. If the storage device is physically failing or returning read errors, stop repeated attempts before trying container repair.</p>
+      <noscript><p class="repair-pathway-note">JavaScript is required for the symptom helper. You can still use the <a href="/moov-atom-not-found/">moov atom guide</a>, <a href="/recover-interrupted-recording/">interrupted-recording guide</a> and <a href="/compatibility/">compatibility evidence</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+
 <section class="section format-repair-section" aria-labelledby="format-repair-title"><div class="wrap">
   <div class="section-heading section-heading--split"><div><span class="eyebrow">Repair by video format</span><h2 id="format-repair-title">Free online MP4 and MOV video repair.</h2></div><p>Looking to repair an MP4 file for free or fix a damaged MOV recording? Both formats can become unreadable when container metadata is missing, a recording is interrupted or media data is damaged. The right recovery path depends on what remains in the file.</p></div>
   <div class="card-grid">
@@ -52,12 +85,12 @@
 <section class="section device-source-section" aria-labelledby="device-sources-title"><div class="wrap">
   <div class="section-heading section-heading--split"><div><span class="eyebrow">Where the footage comes from</span><h2 id="device-sources-title">MP4 and MOV video repair for footage from cameras, phones, drones and more.</h2></div><p>MP4 and MOV recordings come from many devices. The source helps explain how a clip was recorded, but the actual file structure, codec, recording mode and type of damage determine what can be inspected or recovered.</p></div>
   <div class="device-source-grid">
-    <article class="device-source-card"><span class="device-source-label">DIGITAL CAMERAS</span><h3>DSLR and mirrorless cameras</h3><p>Canon, Sony, Nikon, Panasonic and other cameras can create MP4 or MOV footage. A camera video that will not open may have an unfinished container, damaged metadata, an incomplete copy or a different playback issue.</p><p class="device-source-examples">Common searches: <em>Canon MOV won't open</em>, <em>Sony MP4 corrupted</em>, <em>camera video file repair</em>.</p></article>
-    <article class="device-source-card"><span class="device-source-label">ACTION CAMERAS</span><h3>GoPro and action-camera footage</h3><p>Action-camera recordings may be interrupted by battery loss, shutdowns, card problems or an impact. Revora has documented controlled recovery tests for specific GoPro HERO5 Black and HERO6 Black samples—not every GoPro model or recording mode.</p><p class="device-source-examples">Common searches: <em>GoPro video corrupted</em>, <em>GoPro MP4 won't play</em>.</p></article>
-    <article class="device-source-card"><span class="device-source-label">DRONES</span><h3>DJI and other drone recordings</h3><p>A drone recording may be cut off if the aircraft or camera loses power, the recording is interrupted or storage fails. Revora's current published model-specific recovery tests do not yet include DJI drone footage.</p><p class="device-source-examples">Common searches: <em>DJI video corrupted</em>, <em>drone footage won't open</em>, <em>recover interrupted drone recording</em>.</p></article>
-    <article class="device-source-card"><span class="device-source-label">DASHCAMS</span><h3>Dashcam and car-camera videos</h3><p>Dashcam clips may be affected by sudden power loss, loop-recording behaviour, memory-card errors or an interrupted file write. Compatibility depends on the exported file: this project focuses on MP4 and MOV, not every proprietary dashcam format.</p><p class="device-source-examples">Common searches: <em>dashcam video won't play</em>, <em>corrupted dashcam MP4</em>.</p></article>
-    <article class="device-source-card"><span class="device-source-label">MOBILE PHONES</span><h3>iPhone and Android videos</h3><p>Phone recordings can also be incomplete or unreadable after storage, app or transfer problems. A controlled iPhone 14 HEVC/HDR development test is documented; that does not establish compatibility with every iPhone or Android device.</p><p class="device-source-examples">Common searches: <em>iPhone video corrupted</em>, <em>Android MP4 won't play</em>.</p></article>
-    <article class="device-source-card"><span class="device-source-label">OTHER VIDEO SOURCES</span><h3>Camcorders, CCTV and surveillance exports</h3><p>Consumer camcorders, security cameras and NVR systems may export standard MP4/MOV files, but some use proprietary containers or codecs. Only compatible MP4/MOV exports are within the scope described here.</p><p class="device-source-examples">Common searches: <em>camcorder video file repair</em>, <em>CCTV export won't play</em>.</p></article>
+    <article class="device-source-card"><span class="device-source-label">DIGITAL CAMERAS</span><h3>DSLR and mirrorless cameras</h3><p>Canon, Sony, Nikon, Panasonic and other cameras can create MP4 or MOV footage. A camera video that will not open may have an unfinished container, damaged metadata, an incomplete copy or a different playback issue.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> note the camera model, resolution, frame rate and codec. Keep the original MOV or MP4 file unchanged while you inspect a copy.</p></article>
+    <article class="device-source-card"><span class="device-source-label">ACTION CAMERAS</span><h3>GoPro and action-camera footage</h3><p>Action-camera recordings may be interrupted by battery loss, shutdowns, card problems or an impact. Revora has documented controlled recovery tests for specific GoPro HERO5 Black and HERO6 Black samples—not every GoPro model or recording mode.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> preserve the original MP4 and any chapter or companion files. A test for one HERO model and recording mode does not establish support for every GoPro file.</p></article>
+    <article class="device-source-card"><span class="device-source-label">DRONES</span><h3>DJI and other drone recordings</h3><p>A drone recording may be cut off if the aircraft or camera loses power, the recording is interrupted or storage fails. Revora's current published model-specific recovery tests do not yet include DJI drone footage.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> preserve the card contents and note the exact camera settings. DJI-specific recovery has not yet been validated in Revora's published tests.</p></article>
+    <article class="device-source-card"><span class="device-source-label">DASHCAMS</span><h3>Dashcam and car-camera videos</h3><p>Dashcam clips may be affected by sudden power loss, loop-recording behaviour, memory-card errors or an interrupted file write. Compatibility depends on the exported file: this project focuses on MP4 and MOV, not every proprietary dashcam format.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> save the affected clip separately before loop recording overwrites it. Confirm whether the export is standard MP4/MOV or a proprietary format.</p></article>
+    <article class="device-source-card"><span class="device-source-label">MOBILE PHONES</span><h3>iPhone and Android videos</h3><p>Phone recordings can also be incomplete or unreadable after storage, app or transfer problems. A controlled iPhone 14 HEVC/HDR development test is documented; that does not establish compatibility with every iPhone or Android device.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> note whether the clip uses HEVC, 10-bit HDR or a high-frame-rate mode. A test on one phone model does not establish support for every mobile recording.</p></article>
+    <article class="device-source-card"><span class="device-source-label">OTHER VIDEO SOURCES</span><h3>Camcorders, CCTV and surveillance exports</h3><p>Consumer camcorders, security cameras and NVR systems may export standard MP4/MOV files, but some use proprietary containers or codecs. Only compatible MP4/MOV exports are within the scope described here.</p><p class="device-source-examples"><strong>Before troubleshooting:</strong> confirm that the exported file is genuinely MP4 or MOV. Some CCTV/NVR systems use proprietary containers or codecs.</p></article>
   </div>
   <p class="device-source-note"><strong>Compatibility is not implied by a device name.</strong> Published controlled camera-file tests currently cover specific Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14 samples. DJI, dashcam, Android, CCTV and other model-specific recovery cases remain unvalidated. Revora provides browser-based MP4/MOV repair attempts, with outcomes and limitations reported clearly.</p>
   <p class="device-source-links">See the <a href="/compatibility/">tested compatibility details</a> and <a href="/recovery-evidence/">underlying recovery evidence</a>.</p>
