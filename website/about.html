@@ -37,7 +37,7 @@
 <h2>What the public product does</h2>
 <p>Revora provides a browser-based MP4/MOV recovery workflow. A user selects a damaged recording, reviews the diagnosis and any reference requirement, runs a supported recovery attempt, checks the reported verification status and exports the resulting file. The tool is designed to keep the original separate from the working and output data.</p>
 <p>The recovery methods have been tested against controlled damaged copies of authentic device-origin recordings. The public evidence library identifies the exact camera samples, damage patterns, reference conditions, decode checks and failures. These tests do not establish universal support for every model, codec or naturally damaged recording.</p>
-<p>Video processing is performed in the browser using the recovery engine and browser-managed job storage. The website also makes ordinary hosting requests to deliver the application and its assets. This description is not a claim that the entire website makes no network requests; users should review the privacy notice for the scope of file handling and technical requests.</p>
+<p>Repair processing runs in the browser using the recovery engine and browser-managed job storage. The selected MP4 or MOV is not uploaded to a remote repair server for processing. The website still makes ordinary hosting requests to deliver pages, scripts, styles and application assets; this is not a claim that the entire website makes no network requests. The file-handling and hosting distinction is described in the <a href="/privacy/">privacy information</a>.</p>
 
 <h2>Development environment behind the published evidence</h2>
 <p>The evidence snapshot dated 22 December 2026 was produced with a browser-local development build on macOS 26.6.2, Apple M2 with 8 GiB RAM, headless Chromium 160.0.8195.19, FFmpeg/FFprobe 9.0.2, Rust 1.100.1 and wasm-pack 0.15.2. The FootageFix source was pinned to commit <code>3cdb49db2a41fdab7c03daf86c941d242476c39f</code>.</p>
@@ -47,7 +47,7 @@
 <p>For a correction or technical question, open an issue in the <a href="https://github.com/shaunaukb29/video_money/issues">public project issue tracker</a>. Include the page URL, the exact sentence in question and—where relevant—the source document, test identifier or reproducible steps. This makes it possible to investigate a concrete claim rather than a general disagreement.</p>
 <p><strong>Do not attach private recordings, personal information, passwords or other sensitive material to a public issue.</strong> The issue tracker is public. If a report requires sharing a private file, describe the problem without uploading the footage.</p>
 <p>The <a href="https://github.com/shaunaukb29/video_money">repository history</a> records website source changes. The evidence page identifies the separate engine branch and pinned engine commit associated with the published development test snapshot.</p>
-<p><strong>Content and evidence reviewed:</strong> 23 December 2026. The review date records this page's editorial review; it is not a claim that the recovery engine passed live-production verification on that date.</p>
+<p><strong>Content and evidence reviewed:</strong> 27 December 2026. The review date records this page's editorial review; it is not a claim that the recovery engine passed live-production verification on that date.</p>
 
 <h2>Technical references</h2>
 <ul>
