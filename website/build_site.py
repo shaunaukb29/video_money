@@ -203,7 +203,7 @@ PAGES = {
 </ul>"""
     },
     "/reference-video/": {
-        "title": "How to Choose a Reference Video for MP4 & MOV Repair | Revora",
+        "title": "Choose a Reference Video for MP4 & MOV Repair | Revora",
         "description": "Choose a compatible MP4/MOV reference video for recovery. Match camera mode, codec, frame rate, bit depth and audio, and learn what a reference can rebuild.",
         "label": "Choosing a compatible reference",
         "h1": "How to Choose a Reference Video for MP4 & MOV Repair",
