@@ -2,6 +2,8 @@
 """Generate Revora's static, crawlable website using only Python's standard library."""
 from pathlib import Path
 from html import escape
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse, unquote
 import shutil
 import datetime
 import json
@@ -639,6 +641,192 @@ def page_html(path: str, page: dict) -> str:
 '''
 
 
+
+class SearchReadinessParser(HTMLParser):
+    """Small standard-library audit for generated pages and JSON-LD."""
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.titles = []
+        self.descriptions = []
+        self.canonicals = []
+        self.robots = []
+        self.h1_count = 0
+        self.links = []
+        self.ids = set()
+        self.duplicate_ids = set()
+        self.missing_image_alt = 0
+        self.jsonld_blocks = []
+        self._in_title = False
+        self._in_jsonld = False
+        self._jsonld_buffer = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        tag = tag.lower()
+        if "id" in attrs:
+            value = attrs["id"]
+            if value in self.ids:
+                self.duplicate_ids.add(value)
+            self.ids.add(value)
+        if tag == "title":
+            self._in_title = True
+            self.titles.append("")
+        elif tag == "h1":
+            self.h1_count += 1
+        elif tag == "meta":
+            name = (attrs.get("name") or "").lower()
+            if name == "description":
+                self.descriptions.append(attrs.get("content", "").strip())
+            elif name == "robots":
+                self.robots.append(attrs.get("content", "").strip().lower())
+        elif tag == "link":
+            rel = (attrs.get("rel") or "").lower().split()
+            if "canonical" in rel:
+                self.canonicals.append(attrs.get("href", "").strip())
+        elif tag == "a":
+            href = attrs.get("href")
+            if href is not None:
+                self.links.append(href.strip())
+        elif tag == "img" and "alt" not in attrs:
+            self.missing_image_alt += 1
+        elif tag == "script" and (attrs.get("type") or "").lower() == "application/ld+json":
+            self._in_jsonld = True
+            self._jsonld_buffer = []
+
+    def handle_data(self, data):
+        if self._in_title and self.titles:
+            self.titles[-1] += data
+        if self._in_jsonld:
+            self._jsonld_buffer.append(data)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag == "title":
+            self._in_title = False
+        elif tag == "script" and self._in_jsonld:
+            self.jsonld_blocks.append("".join(self._jsonld_buffer).strip())
+            self._jsonld_buffer = []
+            self._in_jsonld = False
+
+
+def validate_search_ready_output() -> None:
+    """Fail the build on broken crawlability, metadata, links, anchors or structured data."""
+    page_audits = {}
+    page_files = {}
+    unique_titles = {}
+    unique_descriptions = {}
+    public_routes = set(PUBLIC_PATHS)
+
+    for route in PAGES:
+        relative = Path("index.html") if route == "/" else Path(route.strip("/")) / "index.html"
+        file_path = DIST / relative
+        if not file_path.is_file():
+            raise RuntimeError(f"Missing generated page for route {route}: {file_path}")
+        source = file_path.read_text(encoding="utf-8")
+        audit = SearchReadinessParser()
+        audit.feed(source)
+        audit.close()
+        page_audits[route] = audit
+        page_files[route] = file_path
+
+        if audit.h1_count != 1:
+            raise RuntimeError(f"{route} must have exactly one H1; found {audit.h1_count}")
+        if audit.duplicate_ids:
+            raise RuntimeError(f"{route} has duplicate HTML ids: {sorted(audit.duplicate_ids)}")
+        if audit.missing_image_alt:
+            raise RuntimeError(f"{route} has {audit.missing_image_alt} image(s) without an alt attribute")
+
+        if route in public_routes:
+            if len(audit.titles) != 1 or not audit.titles[0].strip():
+                raise RuntimeError(f"{route} must have exactly one non-empty title element")
+            if len(audit.descriptions) != 1 or not audit.descriptions[0]:
+                raise RuntimeError(f"{route} must have exactly one non-empty meta description")
+            if audit.canonicals != [BASE_URL + route]:
+                raise RuntimeError(f"{route} must have one self-referencing canonical; found {audit.canonicals}")
+            if len(audit.robots) != 1 or not audit.robots[0].startswith("index, follow"):
+                raise RuntimeError(f"{route} must be explicitly indexable; found robots={audit.robots}")
+            if not audit.jsonld_blocks:
+                raise RuntimeError(f"{route} is missing its intended structured data")
+            title_key = audit.titles[0].strip().casefold()
+            description_key = audit.descriptions[0].casefold()
+            if title_key in unique_titles:
+                raise RuntimeError(f"Duplicate page title: {route} and {unique_titles[title_key]}")
+            if description_key in unique_descriptions:
+                raise RuntimeError(f"Duplicate page description: {route} and {unique_descriptions[description_key]}")
+            unique_titles[title_key] = route
+            unique_descriptions[description_key] = route
+
+        for block in audit.jsonld_blocks:
+            try:
+                json.loads(block)
+            except json.JSONDecodeError as error:
+                raise RuntimeError(f"Invalid JSON-LD on {route}: {error}") from error
+
+    # Check all site-owned links from both public and noindex pages.
+    for source_route, audit in page_audits.items():
+        for href in audit.links:
+            if not href or href.startswith("#"):
+                target_url = urljoin(BASE_URL + source_route, href or "")
+            else:
+                target_url = urljoin(BASE_URL + source_route, href)
+            parsed = urlparse(target_url)
+            if parsed.netloc and parsed.netloc.lower() != urlparse(BASE_URL).netloc.lower():
+                continue
+            target_path = unquote(parsed.path or "/")
+            candidate = DIST / target_path.lstrip("/")
+            if target_path.endswith("/") or candidate.is_dir() or not candidate.suffix:
+                candidate = candidate / "index.html"
+            if not candidate.is_file():
+                raise RuntimeError(f"Broken internal link on {source_route}: {href} (expected {candidate})")
+
+            if parsed.fragment and candidate.suffix.lower() in {".html", ""}:
+                target_route = target_path if target_path.endswith("/") else target_path + "/"
+                target_audit = page_audits.get(target_route)
+                if target_audit is None:
+                    target_source = candidate.read_text(encoding="utf-8")
+                    target_audit = SearchReadinessParser()
+                    target_audit.feed(target_source)
+                    target_audit.close()
+                if unquote(parsed.fragment) not in target_audit.ids:
+                    raise RuntimeError(
+                        f"Broken internal anchor on {source_route}: {href} "
+                        f"(missing id {unquote(parsed.fragment)} on {target_route})"
+                    )
+
+    # Only the intended, indexable routes may be listed in the sitemap.
+    index_root = ET.parse(DIST / "sitemap.xml").getroot()
+    sitemap_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    listed_sitemaps = [node.text for node in index_root.findall("sm:sitemap/sm:loc", sitemap_ns)]
+    expected_sitemaps = [f"{BASE_URL}/sitemap-home.xml", f"{BASE_URL}/sitemap-pages.xml"]
+    if listed_sitemaps != expected_sitemaps:
+        raise RuntimeError(f"Unexpected sitemap index entries: {listed_sitemaps}")
+
+    home_root = ET.parse(DIST / "sitemap-home.xml").getroot()
+    pages_root = ET.parse(DIST / "sitemap-pages.xml").getroot()
+    listed_urls = (
+        [node.text for node in home_root.findall("sm:url/sm:loc", sitemap_ns)]
+        + [node.text for node in pages_root.findall("sm:url/sm:loc", sitemap_ns)]
+    )
+    expected_urls = [BASE_URL + route for route in PUBLIC_PATHS]
+    if listed_urls != expected_urls:
+        raise RuntimeError("Sitemap URLs do not exactly match the public indexable route list")
+
+    legal_routes = {"/privacy/", "/terms/", "/licenses/"}
+    for route in legal_routes:
+        if route in page_audits and not any(value.startswith("noindex") for value in page_audits[route].robots):
+            raise RuntimeError(f"Legal preview route must remain noindex: {route}")
+
+    home_source = page_files["/"].read_text(encoding="utf-8")
+    verification_tag = '<meta name="google-site-verification"'
+    if home_source.count(verification_tag) != 1:
+        raise RuntimeError("Google Search Console verification tag must appear exactly once on the homepage")
+
+    print(
+        f"Search-readiness audit passed: {len(PUBLIC_PATHS)} indexable pages, "
+        f"{len(unique_titles)} unique titles, crawlable internal links, valid anchors and JSON-LD."
+    )
+
+
 def main() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -748,6 +936,8 @@ def main() -> None:
     watch_page = (DIST / "reference-video" / "watch" / "index.html").read_text(encoding="utf-8")
     if "<video " not in watch_page or '"VideoObject"' not in watch_page:
         raise RuntimeError("Dedicated video watch page is missing its player or VideoObject schema")
+
+    validate_search_ready_output()
 
     print(f"Validated {len(PUBLIC_PATHS)} indexable pages, 1 video sitemap entry, and source/dist CSS parity.")
     print(f"Generated {len(PAGES)} static pages in {DIST}; {len(PUBLIC_PATHS)} indexable URLs; base URL {BASE_URL}")
