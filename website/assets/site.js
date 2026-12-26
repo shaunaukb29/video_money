@@ -15,6 +15,104 @@
     });
   }
 
+  // Symptom-led guidance is a local helper; it never reads or uploads a selected file.
+  const pathwaySelect = document.getElementById('repair-pathway-symptom');
+  const pathwaySubmit = document.getElementById('repair-pathway-submit');
+  const pathwayResult = document.getElementById('repair-pathway-result');
+  if (pathwaySelect && pathwaySubmit && pathwayResult) {
+    const pathwayHeading = document.getElementById('repair-pathway-heading');
+    const pathwayCopy = document.getElementById('repair-pathway-copy');
+    const pathwayActions = document.getElementById('repair-pathway-actions');
+    const pathwayLink = document.getElementById('repair-pathway-link');
+    const pathways = {
+      moov: {
+        heading: 'Preserve the file and investigate the missing movie index.',
+        copy: '“Moov atom not found” means the player or parser could not find a usable MP4/MOV movie index. It does not prove that all encoded video and audio data is intact or recoverable.',
+        actions: [
+          'Keep the original recording unchanged and inspect a separate copy.',
+          'Do not assume renaming .MOV to .MP4 or running a normal remux will rebuild a missing index.',
+          'Some supported reconstruction methods may need a healthy reference recorded with closely matching settings.'
+        ],
+        link: '/moov-atom-not-found/',
+        linkText: 'Read the moov atom recovery guide'
+      },
+      interrupted: {
+        heading: 'Protect the card before trying to repair the file.',
+        copy: 'A battery failure, shutdown or interrupted write can leave the container unfinished, truncate the media, or cause both problems. The symptom alone cannot show which data was saved.',
+        actions: [
+          'Stop recording to the affected card and do not format it.',
+          'If the card reads reliably, make a separate copy; stop if it disconnects or reports read errors.',
+          'Keep any healthy reference clip separate and preserve the full original recording folder.'
+        ],
+        link: '/recover-interrupted-recording/',
+        linkText: 'Follow the interrupted-recording safe-first guide'
+      },
+      truncated: {
+        heading: 'Check whether the missing ending was ever written.',
+        copy: 'A clip that stops early may be truncated, but playback or decoder problems can look similar. A container repair may make surviving media readable; it cannot recreate frames or audio that were never saved.',
+        actions: [
+          'Compare the file size and duration with other clips from the same recording session, if available.',
+          'Keep the source untouched and work on a copy.',
+          'After any recovery, check duration, the ending, audio synchronisation and playback beyond the first few seconds.'
+        ],
+        link: '/recover-interrupted-recording/',
+        linkText: 'Read how interrupted and truncated recordings differ'
+      },
+      playback: {
+        heading: 'Do not assume a playback symptom proves file corruption.',
+        copy: 'Freezing, a black picture or missing sound can involve the media data, an individual track, codec support or the playback application. A file opening successfully is not proof that every stream is healthy.',
+        actions: [
+          'Note whether the problem occurs in more than one current media player.',
+          'Record the camera model, recording mode, codec and whether audio or video is affected.',
+          'Compare your case with the tested and untested scenarios before relying on a recovery claim.'
+        ],
+        link: '/compatibility/',
+        linkText: 'Review tested formats, cameras and limits'
+      },
+      storage: {
+        heading: 'Stop repeated reads before attempting container repair.',
+        copy: 'Card disconnections and read errors can indicate a storage, reader or filesystem problem. A video-container repair cannot make unreadable sectors readable.',
+        actions: [
+          'Stop recording to the card and do not format it.',
+          'Avoid repeated copy attempts if the device disconnects or file sizes change.',
+          'For important footage on unstable media, consider specialist data-recovery help before software repair.'
+        ],
+        link: '/recover-interrupted-recording/',
+        linkText: 'Read the source-preservation checklist'
+      },
+      unknown: {
+        heading: 'Start with the exact file and error, not a guessed repair.',
+        copy: '“Corrupted video” can describe a missing index, an incomplete recording, damaged media samples, an unsupported codec or a failed copy. These cases need different checks.',
+        actions: [
+          'Keep an untouched copy of the MP4 or MOV.',
+          'Write down the full error message and the camera recording settings, if known.',
+          'Review the published compatibility evidence before choosing a recovery method.'
+        ],
+        link: '/compatibility/',
+        linkText: 'Check the compatibility evidence'
+      }
+    };
+    pathwaySubmit.addEventListener('click', () => {
+      const selectedPathway = pathways[pathwaySelect.value];
+      if (!selectedPathway) {
+        pathwaySelect.focus();
+        return;
+      }
+      pathwayHeading.textContent = selectedPathway.heading;
+      pathwayCopy.textContent = selectedPathway.copy;
+      pathwayActions.replaceChildren();
+      for (const action of selectedPathway.actions) {
+        const item = document.createElement('li');
+        item.textContent = action;
+        pathwayActions.appendChild(item);
+      }
+      pathwayLink.href = selectedPathway.link;
+      pathwayLink.textContent = selectedPathway.linkText;
+      pathwayResult.hidden = false;
+      pathwayHeading.focus?.();
+    });
+  }
+
   const input = document.getElementById('revora-video-file');
   const inspectButton = document.getElementById('revora-inspect-button');
   const resetButton = document.getElementById('revora-reset-button');
