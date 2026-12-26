@@ -66,3 +66,9 @@ The homepage promotes Revora's browser-based MP4/MOV repair workflow: diagnose t
 - Failed, partially validated and inconclusive cases remain visible.
 - `SITE_REVIEWED_DATE` in `build_site.py` is a fixed content-review date; update it only when content is substantively reviewed again.
 - The three legal notice pages remain noindex until final policies and software disclosures are ready.
+
+## Release validation
+
+Every website build runs an automated search-readiness audit. It checks that public pages have unique titles and descriptions, one H1, a self-referencing canonical, an indexable robots directive and valid JSON-LD. It also checks internal links and fragment targets, image alt attributes, sitemap coverage, the intended noindex status of legal preview pages and the homepage Search Console verification tag.
+
+GitHub Actions runs the same build on pushes to `main` and `revora-website-foundation`, and checks the Python generator and website JavaScript syntax before generating the site.
