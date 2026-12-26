@@ -452,10 +452,10 @@ PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-
 
 # The homepage fragment is the source of truth for its complete, search-intent-led content.
 PAGES["/"]["title"] = "Free MP4 & MOV Video Repair Tool Online | Revora"
-PAGES["/"]["description"] = "Free online MP4 and MOV video repair. Diagnose and recover corrupted recordings from cameras, drones, dashcams and more."
+PAGES["/"]["description"] = "Free online MP4 and MOV video repair with unlimited repair attempts and no daily or monthly quota. Diagnose damaged recordings and review recovery evidence."
 PAGES["/"]["h1"] = "Free online MP4 and MOV video repair."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
-PAGE_REVIEWED_DATES["/"] = "2026-12-24"
+PAGE_REVIEWED_DATES["/"] = "2026-12-26"
 
 
 def icon_svg() -> str:
