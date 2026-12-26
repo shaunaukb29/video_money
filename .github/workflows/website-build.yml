@@ -3,6 +3,7 @@ name: Validate Revora website
 on:
   push:
     branches:
+      - main
       - revora-website-foundation
     paths:
       - "website/**"
@@ -11,7 +12,7 @@ on:
 
 jobs:
   build:
-    name: Build and validate static website
+    name: Build and audit static website
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,6 +23,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build and validate website
+      - name: Check Python syntax
+        working-directory: website
+        run: python -m py_compile build_site.py
+
+      - name: Check website JavaScript syntax
+        working-directory: website
+        run: node --check assets/site.js
+
+      - name: Build and audit generated pages
         working-directory: website
         run: python build_site.py
