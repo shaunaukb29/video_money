@@ -455,9 +455,9 @@ PAGES["/compatibility/"]["content"] = r"""<section class="article-callout" aria-
 
 
 # The homepage fragment is the source of truth for its complete, search-intent-led content.
-PAGES["/"]["title"] = "Free MP4 & MOV Video Repair Tool Online | Revora"
-PAGES["/"]["description"] = "Free online MP4 and MOV video repair with unlimited repair attempts and no daily or monthly quota. Diagnose damaged recordings and review recovery evidence."
-PAGES["/"]["h1"] = "Free online MP4 and MOV video repair."
+PAGES["/"]["title"] = "Free Online MP4 & MOV Video Repair Tool | Revora"
+PAGES["/"]["description"] = "Repair corrupted MP4 and MOV videos free in your browser. Diagnose moov errors and interrupted recordings, then review recovery checks and export the result."
+PAGES["/"]["h1"] = "Free online MP4 & MOV video repair."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
 PAGE_REVIEWED_DATES["/"] = "2026-12-27"
 
