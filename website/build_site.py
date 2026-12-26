@@ -20,7 +20,7 @@ NAV = [
 ]
 
 SITE_REVIEWED_DATE = "2026-12-27"
-PAGE_REVIEWED_DATES = {"/": "2026-12-27", "/moov-atom-not-found/": "2026-12-27", "/recover-interrupted-recording/": "2026-12-27", "/compatibility/": "2026-12-27", "/reference-video/": "2026-12-27", "/reference-video/watch/": "2026-12-27", "/recovery-evidence/": "2026-12-27", "/how-it-works/": "2026-12-27", "/about/": "2026-12-27"}
+PAGE_REVIEWED_DATES = {"/": "2026-12-27", "/moov-atom-not-found/": "2026-12-27", "/recover-interrupted-recording/": "2026-12-27", "/compatibility/": "2026-12-27", "/reference-video/": "2026-12-27", "/reference-video/watch/": "2026-12-27", "/recovery-evidence/": "2026-12-27", "/how-it-works/": "2026-12-27", "/about/": "2026-12-27", "/privacy/": "2026-12-24", "/terms/": "2026-12-24", "/licenses/": "2026-12-24"}
 
 PAGES = {
     "/": {
