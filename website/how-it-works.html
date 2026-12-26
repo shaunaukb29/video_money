@@ -17,7 +17,7 @@
 <p>Use the diagnosis and verification status to understand the result, not as a guarantee that every part of the original recording has been restored. If the storage card is disconnecting or returning read errors, preserve the media and address the storage problem before further recovery attempts.</p>
 
 <h2>How the browser recovery engine works</h2>
-<p>The browser engine is designed around local processing. It imports a source file into browser-managed storage, keeps working and output data separate from the input, runs a selected recovery method and then checks the result. The source file is not intentionally overwritten by a repair attempt.</p>
+<p>The browser engine processes the selected video locally. It imports the MP4 or MOV into browser-managed storage, keeps the input, working data and output separate, runs a supported recovery method and checks the result. The video is not uploaded to a remote repair server for processing, and a repair attempt does not intentionally overwrite the original. The website still makes ordinary requests to load its pages and application assets.</p>
 <p>The engine uses a WebAssembly-based recovery component and browser storage (Origin Private File System, or OPFS) for job data. Files are imported in chunks rather than being treated as one small in-memory object. Each job separates input, working data and output. Browser verification uses WebCodecs where the browser has a suitable decoder; unsupported codecs can leave browser verification inconclusive even when another decoder can read the output.</p>
 <p>These choices address practical constraints, but they do not remove them. Browser memory, available disk space, decoder support, browser isolation headers and the user's device all affect what can be processed reliably. The current published large-file benchmark reaches approximately 320 MB using synthetic footage; 500 MiB and 1 GiB end-to-end cases have not been tested. Firefox and Safari have not been benchmarked in the documented test environment.</p>
 
@@ -96,6 +96,14 @@
 <p>For a step-by-step response to a camera that stopped recording unexpectedly, see <a href="/recover-interrupted-recording/">the interrupted-recording guide</a>.</p>
 
 <div class="article-callout"><p><strong>Revora's approach:</strong> identify the actual failure, preserve the source, use a method that fits the evidence, reject incompatible outputs and report what remains uncertain. A repair claim is only as strong as the tests behind it.</p></div>
+
+<h2>Common questions about the repair process</h2>
+<h3>Is my video uploaded to a repair server?</h3>
+<p>No. Repair processing runs locally in your browser using browser-managed job storage. The website itself still makes normal network requests to deliver its pages, scripts, styles and application assets; those requests are separate from processing the selected video.</p>
+<h3>Does every MP4 or MOV repair need a reference video?</h3>
+<p>No. Some supported truncation and remux cases can be attempted from the damaged file alone. Reconstructing missing movie metadata may require a healthy reference with closely matched camera and recording settings. The diagnosis and method determine whether a reference is needed.</p>
+<h3>Does a successful export mean the whole video is restored?</h3>
+<p>No. An output file can still be missing frames, tracks or the end of the recording. Read the verification status, check playback and audio from beginning to end, and compare the result with the <a href="/recovery-evidence/">documented test outcomes</a>.</p>
 
 <h2>Technical references</h2>
 <ul>
