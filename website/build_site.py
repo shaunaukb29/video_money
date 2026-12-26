@@ -770,6 +770,8 @@ def validate_search_ready_output() -> None:
             else:
                 target_url = urljoin(BASE_URL + source_route, href)
             parsed = urlparse(target_url)
+            if parsed.scheme and parsed.scheme.lower() not in {"http", "https"}:
+                continue
             if parsed.netloc and parsed.netloc.lower() != urlparse(BASE_URL).netloc.lower():
                 continue
             target_path = unquote(parsed.path or "/")
