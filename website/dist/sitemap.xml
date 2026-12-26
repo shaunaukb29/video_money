@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://revora-tech.vercel.app/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/moov-atom-not-found/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/recover-interrupted-recording/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/reference-video/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/reference-video/watch/</loc><lastmod>2026-12-24</lastmod><video:video><video:thumbnail_loc>https://revora-tech.vercel.app/assets/videos/revora-reference-video-thumbnail.jpg</video:thumbnail_loc><video:title>How to Choose a Reference Video for MP4 and MOV Repair</video:title><video:description>A 70-second guide to choosing a compatible healthy reference recording for MP4 and MOV repair, matching camera settings and understanding recovery limitations.</video:description><video:content_loc>https://revora-tech.vercel.app/assets/videos/revora-reference-video.mp4</video:content_loc><video:duration>70</video:duration><video:publication_date>2026-12-24</video:publication_date><video:family_friendly>yes</video:family_friendly><video:requires_subscription>no</video:requires_subscription><video:live>no</video:live><video:tag>MP4 MOV video repair</video:tag><video:tag>reference video</video:tag></video:video></url>
-  <url><loc>https://revora-tech.vercel.app/how-it-works/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/compatibility/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/about/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://revora-tech.vercel.app/recovery-evidence/</loc><lastmod>2026-12-24</lastmod></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://revora-tech.vercel.app/sitemap-home.xml</loc><lastmod>2026-12-24</lastmod></sitemap>
+  <sitemap><loc>https://revora-tech.vercel.app/sitemap-pages.xml</loc><lastmod>2026-12-24</lastmod></sitemap>
+</sitemapindex>

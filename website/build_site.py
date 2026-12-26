@@ -649,7 +649,8 @@ def main() -> None:
         destination.write_text(page_html(path, page), encoding="utf-8")
     (DIST / "404.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page not found | Revora</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>{header("")}<main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">404 · Page not found</span><h1>This page isn't here.</h1><p class="lead">The address may have changed or the page may not exist. Head back to Revora or explore the recovery guides.</p><p class="return-link"><a class="button button--dark" href="/">Return to Revora</a></p></div></section></main>{footer()}</body></html>''', encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
-    url_entries = []
+    home_entries = []
+    page_entries = []
     for path in PUBLIC_PATHS:
         entry = f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE)}</lastmod>'
         if path == "/reference-video/watch/":
@@ -668,10 +669,28 @@ def main() -> None:
                 '<video:tag>reference video</video:tag>'
                 '</video:video>'
             )
-        url_entries.append(entry + '</url>')
-    urls = "\n".join(url_entries)
+        entry += '</url>'
+        if path == "/":
+            home_entries.append(entry)
+        else:
+            page_entries.append(entry)
+
+    home_urls = "\n".join(home_entries)
+    page_urls = "\n".join(page_entries)
+    (DIST / "sitemap-home.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{home_urls}\n</urlset>\n',
+        encoding="utf-8",
+    )
+    (DIST / "sitemap-pages.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{page_urls}\n</urlset>\n',
+        encoding="utf-8",
+    )
     (DIST / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{urls}\n</urlset>\n',
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <sitemap><loc>{BASE_URL}/sitemap-home.xml</loc><lastmod>{SITE_REVIEWED_DATE}</lastmod></sitemap>\n'
+        f'  <sitemap><loc>{BASE_URL}/sitemap-pages.xml</loc><lastmod>{SITE_REVIEWED_DATE}</lastmod></sitemap>\n'
+        '</sitemapindex>\n',
         encoding="utf-8",
     )
 
@@ -681,14 +700,24 @@ def main() -> None:
     if source_css != output_css:
         raise RuntimeError("Generated stylesheet differs from website/assets/site.css")
 
-    sitemap_root = ET.parse(DIST / "sitemap.xml").getroot()
     sitemap_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "video": "http://www.google.com/schemas/sitemap-video/1.1"}
-    sitemap_locs = [node.text for node in sitemap_root.findall("sm:url/sm:loc", sitemap_ns)]
+    index_root = ET.parse(DIST / "sitemap.xml").getroot()
+    index_locs = [node.text for node in index_root.findall("sm:sitemap/sm:loc", sitemap_ns)]
+    expected_index = [f"{BASE_URL}/sitemap-home.xml", f"{BASE_URL}/sitemap-pages.xml"]
+    if index_locs != expected_index:
+        raise RuntimeError(f"Sitemap index mismatch: expected {expected_index}, found {index_locs}")
+
+    home_root = ET.parse(DIST / "sitemap-home.xml").getroot()
+    pages_root = ET.parse(DIST / "sitemap-pages.xml").getroot()
+    sitemap_locs = (
+        [node.text for node in home_root.findall("sm:url/sm:loc", sitemap_ns)]
+        + [node.text for node in pages_root.findall("sm:url/sm:loc", sitemap_ns)]
+    )
     expected_locs = [BASE_URL + path for path in PUBLIC_PATHS]
     if sitemap_locs != expected_locs:
         raise RuntimeError(f"Sitemap URL set/order mismatch: expected {len(expected_locs)}, found {len(sitemap_locs)}")
 
-    video_entries = sitemap_root.findall("sm:url/video:video", sitemap_ns)
+    video_entries = pages_root.findall("sm:url/video:video", sitemap_ns)
     if len(video_entries) != 1:
         raise RuntimeError(f"Expected one video sitemap entry, found {len(video_entries)}")
 
