@@ -25,6 +25,7 @@ dist/
 *.dat
 *.DAT
 tests/fixtures/
+test_corpus/
 tmp/
 /tmp/
 

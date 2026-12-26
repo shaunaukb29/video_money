@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Online Video Repair Tool | Repair Corrupted MP4 &amp; MOV</title>
+  <meta name="description" content="Diagnose and attempt to repair corrupted MP4 and MOV videos online. Recover damaged recordings locally in your browser and verify repaired files." />
+  <link rel="canonical" href="https://example.com/" />
+  <meta property="og:title" content="Free Online Video Repair Tool | Repair Corrupted MP4 &amp; MOV" />
+  <meta property="og:description" content="Diagnose and attempt to repair corrupted MP4 and MOV recordings locally in your browser using WebAssembly and OPFS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Free Online Video Repair</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#supported-formats">Supported formats</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <span class="privacy-pill">Browser-Local • No Uploads</span>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <h1>Repair corrupted videos online.</h1>
+      <p>Diagnose damaged MP4 and MOV recordings, attempt recovery and verify the results — directly in your browser.</p>
+      <p class="hero-note">Your videos are processed locally on your device. No registration or payment required.</p>
+    </section>
+
+    <section class="card" aria-labelledby="repair-tool-heading">
+      <h2 id="repair-tool-heading" style="margin-top:0">Video Diagnosis &amp; Recovery</h2>
+
+      <div id="compat-banner" class="banner banner-err" style="display:none" role="alert"></div>
+
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Select or drop an MP4 or MOV video">
+        <div class="drop-title">Drop your damaged video here, or click to choose</div>
+        <div class="drop-sub">Supported: MP4, MOV • Processed locally via OPFS &amp; WebAssembly</div>
+        <input id="file-input" type="file" accept=".mp4,.mov,video/mp4,video/quicktime" style="display:none" />
+      </div>
+
+      <div id="quota-info" class="stage-text" aria-live="polite">Checking browser storage availability...</div>
+
+      <div id="file-meta" class="meta-grid" style="display:none">
+        <div class="meta-item"><div class="meta-label">Filename</div><div id="meta-name" class="meta-val"></div></div>
+        <div class="meta-item"><div class="meta-label">File Size</div><div id="meta-size" class="meta-val"></div></div>
+        <div class="meta-item"><div class="meta-label">Format</div><div id="meta-format" class="meta-val">—</div></div>
+        <div class="meta-item"><div class="meta-label">Strategy</div><div id="meta-strategy" class="meta-val">—</div></div>
+      </div>
+
+      <div id="progress-wrap" class="progress-wrap" style="display:none">
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <div id="stage-text" class="stage-text" aria-live="polite"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-repair" class="btn btn-primary" type="button" disabled>Attempt Video Recovery</button>
+        <button id="btn-cancel" class="btn btn-danger" type="button" style="display:none">Cancel</button>
+        <button id="btn-export" class="btn btn-primary" type="button" style="display:none">Save Repaired Video</button>
+        <button id="btn-clear" class="btn" type="button" style="display:none">Clear Job</button>
+      </div>
+
+      <div id="diag-banner" class="banner" style="display:none" aria-live="polite"></div>
+      <div id="ref-wrap" class="banner banner-info" style="display:none">
+        <div><strong>Optional reference recordings (up to 3 candidates):</strong></div>
+        <div style="font-size:0.88rem;margin:0.25rem 0 0.5rem">You can try recovery using built-in camera profiles first, or add up to 3 healthy MP4/MOV clips from the same camera to check compatibility locally.</div>
+        <input id="ref-input" type="file" multiple accept=".mp4,.mov,video/mp4,video/quicktime" />
+        <div id="ref-status" class="stage-text" aria-live="polite"></div>
+        <div id="ref-candidates" style="margin-top:0.5rem;display:grid;gap:0.4rem"></div>
+      </div>
+      <div id="recovery-banner" class="banner" style="display:none" aria-live="polite"></div>
+      <div id="verify-banner" class="banner" style="display:none" aria-live="polite"></div>
+      <div id="export-banner" class="banner" style="display:none" aria-live="polite"></div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Local import (OPFS):</strong> Your selected video is copied in bounded chunks into your browser's Origin Private File System. Nothing is uploaded.</li>
+        <li><strong>Diagnosis (FootageFix WASM):</strong> A Dedicated Web Worker inspects the container structure (`ftyp`, `moov`, `mdat`) to identify truncation or missing indexes.</li>
+        <li><strong>Recovery &amp; Independent Verification:</strong> Supported truncated MP4/MOV files are rebuilt using `remux`, and sampled frames are decoded locally with WebCodecs.</li>
+      </ol>
+    </section>
+
+    <section id="supported-formats" class="section">
+      <h2>Supported formats and limitations</h2>
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Status</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MP4 / MOV Diagnosis</td><td>Supported</td><td>Detects healthy, truncated, missing-index, and unsupported files.</td></tr>
+          <tr><td>Truncated MP4 / MOV (`remux`)</td><td>Supported</td><td>Rebuilds the index for files cut off at the end when `moov` is present.</td></tr>
+          <tr><td>Missing-index (`generic_scan`)</td><td>Not yet available in browser</td><td>Detected during diagnosis; browser OPFS writer integration is pending.</td></tr>
+          <tr><td>Browser Decode Verification</td><td>H.264 / HEVC (WebCodecs)</td><td>Samples keyframe segments; ProRes and unsupported codecs report `inconclusive`.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary><strong>Do my videos leave my device?</strong></summary>
+        <p>No. All diagnosis, recovery, and WebCodecs verification run inside your browser using WebAssembly and OPFS.</p>
+      </details>
+      <details>
+        <summary><strong>Why might verification be inconclusive?</strong></summary>
+        <p>If your browser's WebCodecs decoder does not support the video's codec (such as Apple ProRes), structural checks still run but frame decoding is marked inconclusive.</p>
+      </details>
+      <details>
+        <summary><strong>Why can't every damaged video be repaired?</strong></summary>
+        <p>If the underlying media data (`mdat`) is overwritten or missing, or if the recording requires `generic_scan` (not yet enabled in the browser worker), recovery cannot be completed.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    Free Online Video Repair • Powered by FootageFix WebAssembly &amp; OPFS
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

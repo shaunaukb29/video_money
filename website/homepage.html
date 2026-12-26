@@ -10,20 +10,8 @@
     <div class="workspace-card-top"><span class="workspace-kicker">REVORA VIDEO WORKSPACE</span><span class="workspace-status"><i aria-hidden="true"></i> BROWSER VIDEO REPAIR</span></div>
     <h2 id="workspace-title">Check a damaged MP4 or MOV file.</h2>
     <p class="workspace-intro">Diagnose a damaged MP4 or MOV, attempt a supported recovery method, verify the result and export the recovered file. Some cases require a compatible reference video.</p>
-    <label class="workspace-picker" for="revora-video-file">
-      <span class="workspace-upload-icon" aria-hidden="true">↑</span>
-      <strong>Choose a damaged video</strong>
-      <span>MP4 or MOV · Processed locally in your browser</span>
-      <span class="workspace-picker-cta">Select video</span>
-    </label>
-    <input class="visually-hidden" id="revora-video-file" type="file" accept=".mp4,.mov,video/mp4,video/quicktime" aria-describedby="workspace-privacy-note">
-    <div class="workspace-selected" id="revora-selected-file" hidden></div>
-    <button class="button button--workspace" id="revora-inspect-button" type="button" disabled>Inspect container structure</button>
-    <button class="workspace-reset" id="revora-reset-button" type="button" hidden>Choose a different file</button>
-    <p class="workspace-privacy" id="workspace-privacy-note"><strong>Protect your original:</strong> keep an untouched copy of the damaged recording. Revora works through a separate recovery job and reports what could be verified; a successful attempt is not a guarantee that every frame or track is intact.</p>
-    <div class="workspace-result" id="revora-inspection-result" role="status" aria-live="polite" hidden></div>
+    <div class="repair-embed-shell"><iframe src="/repair/" title="Revora Browser Video Repair Workspace" class="repair-embed-frame" allow="cross-origin-isolated" loading="eager"></iframe></div>
     <noscript><p class="workspace-noscript">Enable JavaScript to use Revora's browser-based video repair tool. The recovery guides and evidence pages remain available without it.</p></noscript>
-    
   </section>
 </div></section>
 

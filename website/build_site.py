@@ -836,6 +836,8 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", DIST / "assets")
     if (ROOT / "data").exists():
         shutil.copytree(ROOT / "data", DIST / "data")
+    if (ROOT / "repair").exists():
+        shutil.copytree(ROOT / "repair", DIST / "repair")
     for path, page in PAGES.items():
         relative_path = Path("index.html") if path == "/" else Path(path.strip("/")) / "index.html"
         destination = DIST / relative_path
