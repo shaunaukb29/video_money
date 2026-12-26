@@ -688,11 +688,16 @@ def main() -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{page_urls}\n</urlset>\n',
         encoding="utf-8",
     )
+    home_sitemap_lastmod = PAGE_REVIEWED_DATES.get("/", SITE_REVIEWED_DATE)
+    pages_sitemap_lastmod = max(
+        (PAGE_REVIEWED_DATES.get(path, SITE_REVIEWED_DATE) for path in PUBLIC_PATHS if path != "/"),
+        default=SITE_REVIEWED_DATE,
+    )
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <sitemap><loc>{BASE_URL}/sitemap-home.xml</loc><lastmod>{SITE_REVIEWED_DATE}</lastmod></sitemap>\n'
-        f'  <sitemap><loc>{BASE_URL}/sitemap-pages.xml</loc><lastmod>{SITE_REVIEWED_DATE}</lastmod></sitemap>\n'
+        f'  <sitemap><loc>{BASE_URL}/sitemap-home.xml</loc><lastmod>{home_sitemap_lastmod}</lastmod></sitemap>\n'
+        f'  <sitemap><loc>{BASE_URL}/sitemap-pages.xml</loc><lastmod>{pages_sitemap_lastmod}</lastmod></sitemap>\n'
         '</sitemapindex>\n',
         encoding="utf-8",
     )
