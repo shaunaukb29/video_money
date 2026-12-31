@@ -461,7 +461,7 @@ PAGES["/"]["title"] = "Free Online MP4 & MOV Video Repair Tool | Revora"
 PAGES["/"]["description"] = "Diagnose an MP4 or MOV video that will not play. Inspect its structure first, attempt a supported recovery and review verification before export."
 PAGES["/"]["h1"] = "Video won’t play? Diagnose the MP4 or MOV first."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
-PAGE_REVIEWED_DATES["/"] = "2026-12-27"
+PAGE_REVIEWED_DATES["/"] = "2026-12-31"
 
 
 def icon_svg() -> str:
