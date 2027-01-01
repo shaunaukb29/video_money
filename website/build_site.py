@@ -461,7 +461,434 @@ PAGES["/"]["title"] = "Free Online MP4 & MOV Video Repair Tool | Revora"
 PAGES["/"]["description"] = "Diagnose an MP4 or MOV video that will not play. Inspect its structure first, attempt a supported recovery and review verification before export."
 PAGES["/"]["h1"] = "Video won’t play? Diagnose the MP4 or MOV first."
 PAGES["/"]["content"] = (ROOT / "homepage.html").read_text(encoding="utf-8")
-PAGE_REVIEWED_DATES["/"] = "2026-12-31"
+PAGE_REVIEWED_DATES["/"] = "2027-01-01"
+PAGE_REVIEWED_DATES["/compatibility/"] = "2027-01-01"
+
+# Device-specific landing pages must be backed by the exact recovery evidence published on the site.
+PAGES["/gopro-video-repair/"] = {
+    "title": "GoPro Video Repair: Fix a Corrupted MP4 | Revora",
+    "description": "GoPro video won't play? Try GoPro's built-in file repair first, protect the MP4 and review Revora's tested HERO5/HERO6 recovery limits.",
+    "label": "GoPro MP4 recovery guide",
+    "h1": "GoPro video won't play? Check these steps before repair.",
+    "lead": "A GoPro recording that will not open may be unfinished, truncated, missing MP4 metadata or affected by a storage problem. Start with the camera's own file-repair process, preserve the original and identify the actual failure. Revora is free and processes selected media locally in your browser, and accepts MP4/MOV recordings from different device sources. The published HERO5 Black and HERO6 Black cases below are specific test examples, not a device whitelist.",
+    "content": r"""<section class="article-callout" aria-label="Important GoPro compatibility limit">
+<p><strong>Format scope is broader than the published device tests:</strong> Revora’s repair workflow is intended for MP4 and MOV recordings from different devices. GoPro owners can submit MP4/MOV files for diagnosis and a supported recovery attempt; they do not need a HERO5 or HERO6. The published evidence below documents two specific controlled missing-index tests at 848×480, 29.97 fps, H.264. Both used an intact copy of the same original recording as the reference and browser validation was partial. These records are examples of tested outcomes, not a whitelist of supported camera models or a guarantee that every damage type can be reversed.</p>
+<p><a href="/compatibility/">See the complete compatibility evidence</a> before treating a camera name as a support guarantee.</p>
+</section>
+
+<section class="article-callout" aria-label="First steps for a damaged GoPro recording">
+<p><strong>If your GoPro just stopped recording:</strong> if the camera displays its own file-repair icon or “REPAIRING FILE” message, let that built-in process finish and follow the instructions for your model. Do not remove the card or interrupt the camera while it is repairing the file.</p>
+<ul>
+<li>After the camera finishes, copy the affected recording and related files to another storage device if they can be read reliably.</li>
+<li>Keep the original microSD card and an untouched copy of every source file. Test only a separate working copy.</li>
+<li>If the card disconnects, reports read errors or causes repeated I/O failures, stop repeated attempts and do not format it just to clear the warning.</li>
+</ul>
+<p>GoPro documents its on-camera file-repair indicator for recordings that were not properly saved. See <a href="https://community.gopro.com/s/article/The-File-Repair-Icon-is-Displayed-on-the-Camera?language=en_US" target="_blank" rel="noopener noreferrer">GoPro's file-repair instructions</a>.</p>
+</section>
+
+<h2>Why a GoPro MP4 might not open</h2>
+<p>“Corrupted GoPro video” can describe several different problems. The correct next step depends on which one occurred; a repair tool cannot infer the exact cause from the camera brand or the <code>.MP4</code> extension alone.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>What you notice</th><th>What it may indicate</th><th>What to do first</th></tr></thead><tbody>
+<tr><td>The camera stopped abruptly and shows a repair message.</td><td>The last recording may not have been finalised correctly.</td><td>Let the camera's built-in file-repair process complete, following its model-specific instructions.</td></tr>
+<tr><td>The MP4 exists but a player says it cannot open the file or reports a missing movie index.</td><td>The MP4 container metadata may be missing, incomplete or unreadable. Encoded media may or may not remain intact.</td><td>Preserve the original and inspect a separate copy. Read the <a href="/moov-atom-not-found/">moov atom guide</a> if that is the reported error.</td></tr>
+<tr><td>The video plays but ends before the expected point.</td><td>The recording may be truncated, or later media data may be missing or damaged.</td><td>Keep all chapter files and compare the expected recording with the files that were actually saved.</td></tr>
+<tr><td>Copying the MP4 causes read errors or the card repeatedly disconnects.</td><td>The storage or card-reader path may be unreliable; this is not simply a container-index problem.</td><td>Stop repeated reads and protect the card. A browser-based container repair cannot fix failing physical media.</td></tr>
+</tbody></table></div>
+
+<h2>Check GoPro's own file-repair process first</h2>
+<p>GoPro cameras include an on-camera file-repair feature for certain recordings that were interrupted or not saved properly. Depending on the model and situation, the camera may show a file-repair icon or a “REPAIRING FILE” message. Allow the on-camera process to finish and follow the instructions for that camera.</p>
+<p>This built-in step is different from using a separate desktop or browser repair utility. If the camera reports that its repair failed, or the file still will not open afterwards, preserve the original and continue with read-only checks on a copy. Do not assume that a completed camera message proves every frame or track is intact; play and verify the resulting clip.</p>
+<p>GoPro's support article explains the <a href="https://community.gopro.com/s/article/The-File-Repair-Icon-is-Displayed-on-the-Camera?language=en_US" target="_blank" rel="noopener noreferrer">file-repair icon and camera recovery steps</a>. Exact controls can vary by camera generation, so use the manual for your model.</p>
+
+<h2>Understand GoPro chaptered recordings</h2>
+<p>GoPro cameras can split longer recordings into multiple file chapters. This is intentional camera behaviour, not automatically a sign of corruption. GoPro explains that chaptering helps limit the portion of a recording affected if a jolt or crash damages one file. The exact chapter behaviour depends on the camera model.</p>
+<p>When one segment is unreadable, check the other files from the same recording session before concluding that the entire capture is lost. Preserve the complete folder and all chapter files. Do not rename, merge, trim or convert the only copies before you have backed them up.</p>
+<p>See <a href="https://community.gopro.com/s/article/GoPro-Camera-File-Chaptering-Information?language=en_US" target="_blank" rel="noopener noreferrer">GoPro's camera file-chaptering information</a> for model-specific details. Revora's published recovery tests do not validate multi-chapter reconstruction or every companion-file workflow.</p>
+
+<h2>What Revora has actually tested with GoPro files</h2>
+<p>The published tests use GoPro-origin sample recordings from the <a href="https://github.com/gopro/gpmf-parser/tree/main/samples" target="_blank" rel="noopener noreferrer">GoPro GPMF parser sample repository</a>. The damaged inputs were disposable copies created by deliberately removing the trailing <code>moov</code> atom. These are controlled development tests, not naturally corrupted files recovered from a user's camera.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Test</th><th>Source configuration</th><th>Reference condition</th><th>Observed result</th></tr></thead><tbody>
+<tr><td><strong>GoPro HERO5 Black</strong></td><td>MP4 · H.264 · 848×480 · 29.97 fps · AAC audio plus three data tracks</td><td>An intact copy of the same original recording, before damage was introduced.</td><td>Five tracks were rebuilt. The 164,664-byte GPMF telemetry payload was byte-identical to the original. Native video/audio decoding reported no errors; browser WebCodecs sampled 12 frames. Overall browser validation remained partial.</td></tr>
+<tr><td><strong>GoPro HERO6 Black</strong></td><td>MP4 · H.264 · 848×480 · 29.97 fps · AAC audio plus three data tracks</td><td>An intact copy of the same original recording, before damage was introduced.</td><td>Five tracks were rebuilt. The 108,868-byte GPMF telemetry payload was byte-identical to the original. Native video/audio decoding reported no errors; browser WebCodecs sampled 12 frames. Overall browser validation remained partial.</td></tr>
+</tbody></table></div>
+<p><strong>How to interpret this evidence:</strong> MP4/MOV is the product’s input-format scope; the HERO5/HERO6 entries are published examples of specific GoPro recovery tests, not an exhaustive device list. These self-reference tests do not establish that a separately recorded donor clip will work for the same GoPro model. They also do not prove that every 4K, high-frame-rate, HEVC, 360-degree, multi-chapter or later-generation recording will recover successfully. The test environment sampled selected frames in the browser; it did not perform full-file visual verification. Each recovery outcome still depends on the actual structure and surviving media data in the file.</p>
+<p>The no-reference profile-selection attempts also did not produce a successful recovery: the selected profiles did not match the source's 848×480, 29.97 fps configuration, so the verifier blocked the incompatible outputs. That is a safe rejection, not evidence of no-reference GoPro repair.</p>
+<p>Read the <a href="/recovery-evidence/#gopro">HERO5 and HERO6 recovery records</a> for test provenance, track details and the rejected attempts. The <a href="/compatibility/">compatibility matrix</a> distinguishes recovery outcome from browser-verification status.</p>
+
+<h2>How to prepare a GoPro file for diagnosis</h2>
+<ol>
+<li><strong>Finish any camera recovery prompt.</strong> Do not interrupt an in-camera repair that is already running.</li>
+<li><strong>Preserve the recording session.</strong> Copy the affected full-resolution MP4, neighbouring chapter files and related companion files if they are readable. Keep the card structure intact in your backup.</li>
+<li><strong>Work from a copy.</strong> Do not overwrite, rename, trim or re-export the original while investigating. If the card is unstable, stop and seek specialist storage help rather than repeatedly reading it.</li>
+<li><strong>Record the camera details.</strong> Note the exact GoPro model, firmware if known, resolution, frame rate, codec or recording mode, approximate clip duration and what happened before the file failed.</li>
+<li><strong>Identify the error.</strong> Record the exact message from the player, editor or camera. “Cannot play”, “moov atom not found”, a zero-duration display and read errors do not all mean the same thing.</li>
+<li><strong>Use a reference carefully.</strong> Some structural recovery methods require a healthy reference file with closely matching camera settings. Revora's GoPro sample tests used an intact copy of the same source recording, not a separately recorded donor clip. Do not assume a different clip is validated by those tests. Read <a href="/reference-video/">how reference-video matching works</a>.</li>
+</ol>
+
+<h2>Try a free local MP4 diagnosis</h2>
+<p>Revora's browser workflow can inspect a selected MP4 or MOV and attempt supported structural recovery. Processing runs locally in the browser; the selected video is not uploaded to a remote repair server for the repair operation. The website still makes normal network requests to deliver its pages and application files.</p>
+<p>Use an untouched copy of the source recording. Review the diagnosis and any reference requirement before starting recovery. A file being created is not proof that the whole GoPro clip, every media track or every telemetry item has been restored. Check playback, duration, seeking and audio before relying on an export.</p>
+<p><a class="button button--dark" href="/#repair-workspace">Diagnose a GoPro MP4 with Revora</a></p>
+<p>Revora is free to use and is designed for MP4/MOV recordings from different device sources. It does not promise that every damaged file can be recovered; the published GoPro evidence applies to the exact HERO5/HERO6 sample files and test conditions described above.</p>
+
+<h2>When software repair is not the right next step</h2>
+<ul>
+<li><strong>The card has physical or read errors:</strong> stop repeated attempts. A container repair tool cannot restore bytes that the storage device cannot supply.</li>
+<li><strong>The clip is shorter than the event:</strong> a recovered container cannot recreate frames or sound that were never written.</li>
+<li><strong>The file uses an unsupported container or codec:</strong> changing its extension does not convert the internal media structure.</li>
+<li><strong>The footage is important for legal, insurance or safety purposes:</strong> preserve the original card and all copies. Do not rely on one repaired export as the only record; consider a qualified data-recovery specialist when storage integrity is in doubt.</li>
+</ul>
+
+<h2>GoPro video repair questions</h2>
+<h3>Can I use Revora with MP4 or MOV footage from any GoPro model?</h3>
+<p>GoPro owners can use Revora’s MP4/MOV diagnosis and supported recovery workflow; the file does not need to come from a HERO5 or HERO6. The published HERO5/HERO6 entries are specific controlled test examples, not a device whitelist or a guarantee that every GoPro file will recover. Outcomes depend on the file’s structure, damage pattern and media data that remains. See the <a href="/compatibility/">published compatibility evidence</a>.</p>
+<h3>Should I let the GoPro repair the file itself first?</h3>
+<p>Yes. If the camera displays its file-repair icon or “REPAIRING FILE” message, let that built-in process complete and follow the instructions for your exact model. Do not remove the card or interrupt the camera while it is working. GoPro's <a href="https://community.gopro.com/s/article/The-File-Repair-Icon-is-Displayed-on-the-Camera?language=en_US" target="_blank" rel="noopener noreferrer">file-repair support article</a> explains the indicator.</p>
+<h3>My GoPro recording is split into several files. Is that corruption?</h3>
+<p>Not necessarily. GoPro uses file chaptering for longer recordings. Preserve every segment from the session and check which file is actually unreadable. GoPro's <a href="https://community.gopro.com/s/article/GoPro-Camera-File-Chaptering-Information?language=en_US" target="_blank" rel="noopener noreferrer">chaptering guidance</a> explains that this is intentional camera behaviour.</p>
+<h3>Can I use a different healthy GoPro recording as a reference?</h3>
+<p>Some recovery methods require a healthy reference with closely matching recording settings. However, Revora's published HERO5/HERO6 tests used an intact copy of the same original recording as the reference. They do not prove that a separately recorded donor clip will work for your file. Keep the donor unchanged and review the <a href="/reference-video/">reference-video guide</a>.</p>
+<h3>Will a repair restore missing GoPro frames or telemetry?</h3>
+<p>Not in general. The two published controlled tests preserved their GPMF telemetry payload byte-for-byte, but that does not guarantee telemetry preservation for other files. A container rebuild cannot recreate frames or audio that were never saved, overwritten or cannot be read.</p>
+<h3>Are my GoPro videos uploaded to Revora?</h3>
+<p>The selected video is processed locally in your browser rather than uploaded to a remote server for the repair operation. The website still makes normal requests to load pages and application assets. See the <a href="/privacy/">privacy information</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://community.gopro.com/s/article/The-File-Repair-Icon-is-Displayed-on-the-Camera?language=en_US" target="_blank" rel="noopener noreferrer">GoPro: The file-repair icon is displayed on the camera</a> — manufacturer guidance for the built-in file-repair process.</li>
+<li><a href="https://community.gopro.com/s/article/GoPro-Camera-File-Chaptering-Information?language=en_US" target="_blank" rel="noopener noreferrer">GoPro: Camera file chaptering information</a> — explains why long recordings may be split into chapters.</li>
+<li><a href="https://github.com/gopro/gpmf-parser" target="_blank" rel="noopener noreferrer">GoPro GPMF parser</a> — describes GoPro telemetry tracks in MP4 files.</li>
+<li><a href="/recovery-evidence/#gopro">Revora's GoPro recovery test records</a> — exact sample provenance, reference conditions and verification limitations.</li>
+</ul>
+<p>GoPro is a trademark of its respective owner. Revora is an independent project and is not affiliated with or endorsed by GoPro. Manufacturer links are provided as technical references; they do not imply endorsement of Revora.</p>""",
+}
+PAGE_REVIEWED_DATES["/gopro-video-repair/"] = "2027-01-01"
+
+PAGES["/canon-mov-video-repair/"] = {
+    "title": "Canon MOV Video Repair: Fix a Damaged File | Revora",
+    "description": "A Canon MOV won't play? Preserve the original, understand common file problems and review Revora's exact EOS 6D recovery tests before trying free local diagnosis.",
+    "label": "Canon MOV recovery guide",
+    "h1": "Canon MOV won't play? Diagnose the file before repair.",
+    "lead": "A Canon MOV recording that will not open may have an incomplete movie index, truncated media data, a transfer problem or a playback/codec mismatch. Preserve the original first. Revora is a free browser-based MP4/MOV recovery tool; its published Canon evidence covers controlled damage tests on one authentic EOS 6D H.264 MOV configuration, not every Canon camera or recording mode.",
+    "content": r"""<section class="article-callout" aria-label="Canon test evidence limits">
+<p><strong>What Revora has actually tested:</strong> one authentic Canon EOS 6D MOV sample at 1920×1080, 25 fps, H.264 High, with 48 kHz PCM audio. Three controlled damage tests were run on disposable copies: missing-<code>moov</code> recovery with a different healthy EOS 6D reference clip, plus two truncated-file remux attempts without a reference. All three are classified as partial outcomes. This is evidence for those exact conditions, not a guarantee for every Canon EOS, PowerShot or Cinema EOS recording.</p>
+<p>The repair tool accepts MP4 and MOV files from different device sources. A model not listed in the test matrix is not blocked from diagnosis, but its recovery outcome is not established by the EOS 6D tests. See the <a href="/compatibility/">format and test compatibility page</a>.</p>
+</section>
+
+<h2>First, protect the Canon recording</h2>
+<ol>
+<li><strong>Stop using the affected card for new recordings.</strong> New footage can overwrite data that may still be recoverable. Do not format the card to clear an error before you have a safe copy.</li>
+<li><strong>Copy the complete file and recording folder.</strong> Use a compatible card reader or Canon's transfer software. Keep the original card, the unmodified source file and an untouched backup.</li>
+<li><strong>Work from a separate copy.</strong> Do not trim, re-encode, rename over or resave the only copy of the MOV. Keep other files from the same recording session.</li>
+<li><strong>Stop if the card reports read errors.</strong> Repeated disconnects, I/O errors or changing file sizes suggest a storage problem that a browser-based container repair cannot fix.</li>
+</ol>
+<p>Canon's <a href="https://support.usa.canon.com/kb/s/article/ART143848" target="_blank" rel="noopener noreferrer">playback-error guidance</a> discusses unsupported formats, modified or renamed files, and corrupted image or card data. Check the file on a computer and take care with card transfers. Do not follow a format prompt until important files are backed up.</p>
+
+<h2>Why a Canon MOV file may not play</h2>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Symptom</th><th>Possible explanation</th><th>Safe next step</th></tr></thead><tbody>
+<tr><td>Player reports that the movie cannot be opened or that movie metadata is missing.</td><td>The MOV container's <code>moov</code> index may be missing, incomplete or unreadable even if media data remains.</td><td>Preserve the original and run a diagnosis on a copy. Read <a href="/moov-atom-not-found/">what “moov atom not found” means</a>.</td></tr>
+<tr><td>The MOV plays but stops before the recording should end.</td><td>The file may be truncated. Some complete earlier samples may remain, while the missing ending is no longer present in the file.</td><td>Compare the copy size with the original if available, then inspect a separate copy. Do not expect a repair to recreate unwritten frames.</td></tr>
+<tr><td>The file is split into multiple clips after a long recording.</td><td>This may be expected file-splitting behaviour for the card/file-system combination, not corruption.</td><td>Preserve and play every segment separately. Canon's EOS 6D documentation describes movie-file splitting for certain FAT32/SDHC recordings over 4 GB.</td></tr>
+<tr><td>The MOV transfers but only some applications can play it.</td><td>The container may be intact while the codec, audio format or profile is unsupported by a particular player or browser.</td><td>Check the file with a compatible media player and compare its reported codecs. A decoder limitation is not proof of file corruption.</td></tr>
+<tr><td>The file is 0 bytes or the card cannot read it consistently.</td><td>There may be no media data in the file, or the storage device may be failing.</td><td>Do not run repeated repair attempts against an empty or unreadable source. Restore from another copy or seek storage-recovery help.</td></tr>
+</tbody></table></div>
+<p>Canon's <a href="https://cam.start.canon/en/C004/manual/c004.pdf" target="_blank" rel="noopener noreferrer">EOS 6D instruction manual</a> explains that recordings exceeding 4 GB on camera-formatted FAT32 SDHC cards may be split into separate movie files. The manual also distinguishes SDHC/FAT32 and SDXC/exFAT card formats. Separate files from one long capture should not automatically be treated as damaged or concatenated blindly.</p>
+
+<h2>What Revora tested with a Canon EOS 6D MOV</h2>
+<p>The source was an authentic Canon EOS 6D recording, <code>mvi_9112.mov</code>, from the FFmpeg sample collection. Its recorded configuration was MOV, H.264 High, 1920×1080 at 25 fps and PCM audio at 48 kHz. The damage was created on disposable copies of this source. These were controlled tests, not videos collected from users with naturally occurring camera failures.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Controlled test</th><th>Reference</th><th>Observed output</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td><strong>Missing-<code>moov</code> index</strong><br>Atom-aware removal</td><td>Different healthy Canon EOS 6D clip, <code>mvi_9113.mov</code></td><td>Three tracks rebuilt. Input 19,383,100 bytes; output 19,585,648 bytes. Native FFmpeg full decode exited with code 0 and no reported errors. Browser WebCodecs decoded 10 sampled frames.</td><td><strong>Partially validated.</strong> Native decoding passed, but browser sampling covered only selected frames.</td></tr>
+<tr><td><strong>Mild truncation</strong><br>92% of source retained</td><td>No reference</td><td>Input 17,900,259 bytes; output 18,421,232 bytes. FFmpeg reported no decode errors; 12 ending frames remained missing.</td><td><strong>Partially recovered.</strong> The exported file decoded, but the missing ending was not recreated.</td></tr>
+<tr><td><strong>Moderate truncation</strong><br>70% of source retained</td><td>No reference</td><td>Input 13,619,762 bytes; output 14,002,064 bytes. FFmpeg reported no decode errors; 39 ending frames remained missing.</td><td><strong>Partially recovered.</strong> The output retained usable media but did not restore the missing tail.</td></tr>
+</tbody></table></div>
+<p>The terms matter: “partially recovered” describes what remained in the output; “partially validated” describes the limited browser checks. A clean FFmpeg exit is not proof that all original frames are present. Read the <a href="/recovery-evidence/#canon-independent">independent-reference test</a> and <a href="/recovery-evidence/#canon-truncation">two truncation records</a> for the recorded details.</p>
+<p>Source sample: <a href="https://samples.ffmpeg.org/mov/canon_6d/mvi_9112.mov" target="_blank" rel="noopener noreferrer">Canon EOS 6D MOV file in the FFmpeg sample collection</a>. The sample is an authentic source recording; Revora's damaged inputs were separate test copies.</p>
+
+<h2>When a reference MOV may help</h2>
+<p>When the <code>moov</code> atom is missing, a repair method may need track descriptions, codec configuration and timing information that the damaged file no longer contains. A healthy reference can provide compatible structural information if it was recorded with sufficiently similar settings.</p>
+<p>In Revora's Canon test, the reference was a <strong>different healthy clip from the same EOS 6D model</strong>, not the damaged source itself. It used a matching H.264 MOV configuration. This demonstrates that one independent same-model reference worked for that controlled test; it does not prove that any Canon MOV from any camera or mode can serve as a donor.</p>
+<p>Keep the reference unchanged and match the camera, resolution, frame rate, codec/profile, audio format and other recording settings as closely as possible. Read <a href="/reference-video/">how to choose a reference video</a> before selecting one. Do not record new footage onto the affected card just to create a donor clip.</p>
+
+<h2>Try free local MP4/MOV diagnosis</h2>
+<p>Revora accepts MP4 and MOV files from different recording devices for diagnosis and applicable supported recovery attempts. Select an untouched copy in the browser workspace, read the detected structure and review any reference requirement before starting recovery. The selected video is processed locally in your browser rather than uploaded to a remote repair server for the repair operation.</p>
+<p>A recovery attempt is not a guarantee. A repair can only work with media data that remains readable; it cannot reconstruct frames or audio that were never written or have been overwritten. The output is checked separately, and browser sample decoding is not the same as a full end-to-end review of every frame.</p>
+<p><a class="button button--dark" href="/#repair-workspace">Diagnose a Canon MOV with Revora</a></p>
+<p>Revora is free to use. It does not require a Canon camera model to be on the published device-test list before an MP4/MOV file can be checked. The EOS 6D test evidence above remains specific to the exact configuration and damage cases described.</p>
+
+<h2>Canon MOV repair questions</h2>
+<h3>Does Revora repair every Canon camera?</h3>
+<p>No universal Canon-model guarantee is made. Revora accepts MP4 and MOV files from different devices for diagnosis and supported recovery attempts, but its published Canon test evidence is for one EOS 6D H.264 High 1080p25 MOV configuration. Other models and recording modes have not been established by that test.</p>
+<h3>Can a Canon MOV with a missing moov atom be repaired without a reference?</h3>
+<p>The published EOS 6D missing-index test used a different healthy clip from the same camera model as a reference. Revora's two Canon truncation tests did not use a reference, but those were different damage scenarios. Do not treat the truncation result as evidence that missing-index recovery never needs a reference.</p>
+<h3>Will repair restore the missing ending of a truncated Canon video?</h3>
+<p>No. The two EOS 6D truncation tests produced outputs that decoded without reported FFmpeg errors, but 12 and 39 ending frames respectively remained missing. A container repair cannot recreate media bytes that are absent.</p>
+<h3>Why does my Canon recording appear as several files?</h3>
+<p>That can be normal for some card/file-system combinations. Canon's EOS 6D manual states that recordings exceeding 4 GB on camera-formatted FAT32 SDHC cards may be split into new movie files. Preserve all segments and play them individually; do not assume they are separate corruption events.</p>
+<h3>Can Revora repair a Canon MOV that is 0 KB?</h3>
+<p>No video data is present in a zero-byte file. A repair tool cannot reconstruct footage that is not contained in the file. Check the source card, backups or recovery options before creating more data on the card.</p>
+<h3>Are Canon MOV files uploaded to Revora?</h3>
+<p>The selected video is processed locally in your browser and is not uploaded to a remote repair server for the repair operation. The website still makes normal requests to load its pages and application assets. See the <a href="/privacy/">privacy information</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://cam.start.canon/en/C004/manual/c004.pdf" target="_blank" rel="noopener noreferrer">Canon EOS 6D instruction manual</a> — movie-file splitting behaviour for SDHC/FAT32 and SDXC/exFAT cards.</li>
+<li><a href="https://support.usa.canon.com/kb/s/article/ART143848" target="_blank" rel="noopener noreferrer">Canon support: unidentified image and playback errors</a> — general causes and safe transfer guidance for camera playback problems.</li>
+<li><a href="https://samples.ffmpeg.org/mov/canon_6d/mvi_9112.mov" target="_blank" rel="noopener noreferrer">FFmpeg sample: Canon EOS 6D MOV</a> — source recording used for the controlled development tests.</li>
+<li><a href="/recovery-evidence/#canon-independent">Revora's Canon EOS 6D test record</a> — exact test methods, input/output measurements and validation limits.</li>
+</ul>
+<p>Canon is a trademark of Canon Inc. Revora is an independent project and is not affiliated with or endorsed by Canon. Manufacturer references are provided for technical context only.</p>""",
+}
+PAGE_REVIEWED_DATES["/canon-mov-video-repair/"] = "2027-01-01"
+
+PAGES["/iphone-video-repair/"] = {
+    "title": "iPhone Video Repair: Fix a Corrupted MOV or MP4 | Revora",
+    "description": "iPhone video won't play? Check iCloud originals, HEVC compatibility and MOV file damage. Diagnose an MP4/MOV free in your browser with Revora.",
+    "label": "iPhone MOV and MP4 recovery guide",
+    "h1": "iPhone video won't play? Check the original file first.",
+    "lead": "An iPhone video that will not open may be a valid HEVC recording your player cannot decode, an iCloud-optimised item whose original is not downloaded, an incomplete transfer or a damaged MOV/MP4 container. Preserve the original and identify which problem you have before attempting repair. Revora is free and processes selected MP4/MOV files locally in your browser.",
+    "content": r"""<section class="article-callout" aria-label="iPhone recovery evidence limits">
+<p><strong>Published iPhone test:</strong> one camera-original iPhone 14 MOV, HEVC Main 10 HDR HLG, 1920×1080 at 30 fps with AAC audio. A disposable copy had its trailing <code>moov</code> atom removed. Recovery used an intact copy of the <strong>same original recording</strong> as the reference. Three tracks were rebuilt and native FFmpeg full decode reported zero errors. Browser verification was inconclusive because the test Chromium build did not have an HEVC Main 10 WebCodecs decoder. This is one controlled test, not a guarantee for every iPhone, codec or damage scenario.</p>
+<p>Revora accepts MP4 and MOV files from different device sources. The iPhone 14 test describes the evidence available; it is not a device whitelist.</p>
+</section>
+
+<h2>First make sure you have the original video</h2>
+<p>An iPhone may show a video in Photos even when the full-resolution original is stored in iCloud and the device is keeping an optimised copy to save local space. A transfer, share or download may therefore produce a different file from the original camera recording. Check that the file you are diagnosing is fully downloaded and that its size and duration look plausible.</p>
+<ol>
+<li><strong>Download the original from iCloud Photos.</strong> If the item is not stored locally at full resolution, connect to a reliable network and let the original download. Apple explains that iCloud Photos can keep device-optimised versions on the iPhone while originals remain in iCloud.</li>
+<li><strong>Export an unmodified original.</strong> In Photos, use the export option that preserves the original format rather than a converted or edited copy. Apple documents the “Export Unmodified Original” workflow.</li>
+<li><strong>Keep the source untouched.</strong> Preserve the original iPhone library item, the exported file and a second backup. Run diagnosis on another copy where possible.</li>
+<li><strong>Do not repeatedly re-share or re-encode the only copy.</strong> Messaging apps and editing tools may create a new compressed or converted file. That is not the same source for diagnosing the original recording.</li>
+</ol>
+<p>Apple's guidance: <a href="https://support.apple.com/en-us/108306" target="_blank" rel="noopener noreferrer">download and export unmodified copies from iCloud</a> and <a href="https://support.apple.com/en-us/120267" target="_blank" rel="noopener noreferrer">transfer photos and videos from iPhone to Mac or PC</a>.</p>
+
+<h2>HEVC is not the same as corruption</h2>
+<p>iPhone video can use HEVC (H.265) or H.264, depending on the camera format setting and recording mode. HEVC stores video more efficiently, but support varies between operating systems, browsers, editing applications and hardware. A player that cannot decode a particular HEVC profile may show an error or blank preview even when the container and encoded media are intact.</p>
+<p>Apple documents HEVC support and notes that older devices can have limits based on resolution and frame rate. Before treating a valid MOV as corrupted, try a current compatible player. Do not rename <code>.MOV</code> to <code>.MP4</code>; changing the extension does not convert the codec or repair the container.</p>
+<p>For future recordings where broad compatibility matters more than storage efficiency, Apple's <strong>Most Compatible</strong> camera format setting records new videos using H.264. Changing this setting does not convert existing files or fix damage already present.</p>
+<p>References: <a href="https://support.apple.com/en-ae/116944" target="_blank" rel="noopener noreferrer">Apple: using HEIF or HEVC media on Apple devices</a> and <a href="https://support.apple.com/en-us/111850" target="_blank" rel="noopener noreferrer">iPhone 14 technical specifications</a>.</p>
+
+<h2>Common reasons an iPhone video may not play</h2>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Symptom</th><th>Possible explanation</th><th>Safe next step</th></tr></thead><tbody>
+<tr><td>Video appears in Photos but will not download, share or transfer at full size.</td><td>The full-resolution original may still be in iCloud, or the transfer may be incomplete.</td><td>Download the original, export an unmodified copy and compare file size before diagnosing.</td></tr>
+<tr><td>One player says the MOV is unsupported, but another device plays it.</td><td>The video may use HEVC, HDR or a codec profile the first player cannot decode.</td><td>Check the codec and try a current compatible player. A playback limitation is not proof of structural corruption.</td></tr>
+<tr><td>The file reports a missing movie index or cannot open as a movie.</td><td>The MOV/MP4 container metadata, including the <code>moov</code> atom, may be missing or unreadable.</td><td>Preserve the original and diagnose a copy. Read <a href="/moov-atom-not-found/">the moov atom error guide</a>.</td></tr>
+<tr><td>The recording stops earlier than expected.</td><td>The file may be truncated or the transfer may have stopped before all bytes were copied.</td><td>Compare size and duration with another copy. A repair cannot recreate frames that were never written.</td></tr>
+<tr><td>The file is 0 bytes or copying produces read errors.</td><td>The export may be empty, the source may be unavailable, or storage/transfer may be failing.</td><td>Check iCloud and backups first. Do not overwrite the only available copy.</td></tr>
+</tbody></table></div>
+
+<h2>What Revora tested with an iPhone 14 MOV</h2>
+<p>The published test used camera-original recording <code>IMG_1860_2.MOV</code>, HEVC Main 10 HDR HLG, 1920×1080 at 30 fps, with AAC audio. A disposable copy had its trailing <code>moov</code> atom removed. Recovery used an intact copy of that same recording as the reference, not a different iPhone clip as a donor.</p>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>Test detail</th><th>Recorded result</th></tr></thead><tbody>
+<tr><td>Damaged input</td><td>11,327,191 bytes</td></tr>
+<tr><td>Recovered output</td><td>11,336,998 bytes</td></tr>
+<tr><td>Tracks rebuilt</td><td>3</td></tr>
+<tr><td>Native FFmpeg full decode</td><td>Completed with zero reported errors</td></tr>
+<tr><td>Browser verification</td><td>Inconclusive: the test Chromium build lacked an HEVC Main 10 WebCodecs decoder; only metadata-level checking was available</td></tr>
+<tr><td>Reference</td><td>Intact copy of the same original recording</td></tr>
+</tbody></table></div>
+<p>This demonstrates one controlled container-reconstruction case. It does not show that every iPhone HEVC file will recover, that an independently recorded donor clip will work, or that the browser can play every recovered HEVC profile. See the <a href="/recovery-evidence/#iphone">full iPhone 14 test record</a> and the <a href="/compatibility/">compatibility and verification notes</a>.</p>
+
+<h2>Prepare an iPhone MOV or MP4 for diagnosis</h2>
+<ol>
+<li><strong>Get the complete original.</strong> Wait for iCloud Photos to download the full-resolution file, or export the unmodified original to a computer or external drive.</li>
+<li><strong>Preserve the iPhone copy.</strong> Keep the Photos item and a separate backup.</li>
+<li><strong>Check the actual format.</strong> Confirm the exported file is MP4 or MOV and note whether it uses HEVC or H.264, its resolution, frame rate and HDR mode if known.</li>
+<li><strong>Check whether the problem is only playback.</strong> If the file works in a compatible player but not a browser or older editor, the issue may be decoder support rather than file damage.</li>
+<li><strong>Diagnose a copy locally.</strong> Select the MP4/MOV in Revora's browser workspace, review the structural diagnosis and any reference requirement, then choose whether to attempt a supported recovery.</li>
+<li><strong>Verify the export separately.</strong> A generated file is not proof that all frames, HDR metadata or audio have been preserved.</li>
+</ol>
+
+<h2>Try free local iPhone video diagnosis</h2>
+<p>Revora accepts MP4 and MOV files from different recording devices. The selected video is processed locally in your browser rather than uploaded to a remote repair server for the repair operation. The page and application assets still require normal network requests.</p>
+<p>Diagnosis and recovery are separate steps. Some missing-index cases may require a healthy reference with closely matching stream settings. A recovery attempt cannot recreate video or audio bytes that are absent, overwritten or unreadable.</p>
+<p><a class="button button--dark" href="/#repair-workspace">Diagnose an iPhone MOV or MP4 with Revora</a></p>
+<p>Revora is free to use. Other iPhone models and recording modes can be checked, but their recovery outcomes are not established by the single iPhone 14 test above.</p>
+
+<h2>iPhone video repair questions</h2>
+<h3>Does Revora repair videos from every iPhone?</h3>
+<p>Revora accepts MP4 and MOV files from iPhone and other device sources for diagnosis and applicable supported recovery attempts. The published iPhone evidence covers one controlled iPhone 14 HEVC Main 10 HDR HLG MOV missing-index test. It is not a guarantee for every model, codec, iOS version or damage type.</p>
+<h3>Why does an iPhone MOV play on my iPhone but not my computer?</h3>
+<p>The computer or application may not support the video's HEVC profile, HDR mode or resolution. Download the original, check the codec and try a current compatible player before assuming the MOV container is damaged.</p>
+<h3>Can I use a video downloaded from iCloud?</h3>
+<p>Yes, but make sure it is the full-resolution original and not an incomplete or optimised copy. Apple provides an Export Unmodified Original option. Keep a backup before testing.</p>
+<h3>Can a missing moov atom be repaired without a reference video?</h3>
+<p>It depends on the method and the information still present. Revora's published iPhone 14 test used an intact copy of the same original recording as its reference; that does not prove a no-reference method will work for other iPhone MOV files.</p>
+<h3>Will repair restore missing frames from an interrupted iPhone recording?</h3>
+<p>No. If video data was never written or has been overwritten, a container repair cannot recreate those frames. It may be possible to retain complete samples that remain in a truncated file, but the result can be partial.</p>
+<h3>Are iPhone videos uploaded to Revora?</h3>
+<p>The selected video is processed locally in your browser rather than uploaded to a remote repair server for repair. The website still makes normal requests to load pages and application assets. See the <a href="/privacy/">privacy information</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://support.apple.com/en-ae/116944" target="_blank" rel="noopener noreferrer">Apple: using HEIF or HEVC media on Apple devices</a> — HEVC support and format settings.</li>
+<li><a href="https://support.apple.com/en-us/108306" target="_blank" rel="noopener noreferrer">Apple: archive or make copies of iCloud information</a> — download originals and export unmodified files.</li>
+<li><a href="https://support.apple.com/en-us/120267" target="_blank" rel="noopener noreferrer">Apple: transfer photos and videos from iPhone to Mac or PC</a> — original downloads and transfer options.</li>
+<li><a href="https://support.apple.com/en-us/111850" target="_blank" rel="noopener noreferrer">Apple: iPhone 14 technical specifications</a> — recording and playback formats.</li>
+<li><a href="/recovery-evidence/#iphone">Revora's iPhone 14 controlled recovery test</a> — exact reference and browser-verification limitation.</li>
+</ul>
+<p>iPhone is a product name of Apple Inc. Revora is independent and is not affiliated with or endorsed by Apple. Manufacturer links are provided for technical reference only.</p>""",
+}
+PAGE_REVIEWED_DATES["/iphone-video-repair/"] = "2027-01-01"
+
+PAGES["/dji-video-repair/"] = {
+    "title": "DJI Drone Video Repair: Fix a Corrupted MP4 | Revora",
+    "description": "DJI drone video won't play? Find the original microSD footage, distinguish H.264 and H.265 exports, and diagnose an MP4/MOV free in your browser.",
+    "label": "DJI drone video recovery guide",
+    "h1": "DJI drone video won't play? Find the original file first.",
+    "lead": "A DJI recording that will not open may be an incomplete transfer, a missing MP4 movie index, truncated media data, a storage-card problem or a codec playback mismatch. First locate the original full-resolution footage and preserve the card. Revora is a free browser-based MP4/MOV recovery tool; it accepts files from different recording devices, but its published model-specific tests do not yet include DJI drone footage.",
+    "content": r"""<section class="article-callout" aria-label="DJI recovery evidence limits"><p><strong>Compatibility boundary:</strong> Revora can inspect MP4 and MOV files exported from DJI drones and may offer a supported recovery path when the file structure matches an existing method. No DJI drone model or recording mode has a published Revora recovery test. File acceptance is not a promise that its specific damage can be repaired.</p></section>
+
+<h2>Find the original drone footage first</h2>
+<p>DJI explains that original photos and videos may be stored in aircraft internal storage or on the microSD card installed in the aircraft. The correct source depends on the model and configuration. Before running a repair, identify where the original recording was saved and copy it to a computer or another storage device.</p>
+<ol>
+<li><strong>Check aircraft and card storage separately.</strong> Do not assume the clip shown in DJI Fly or a phone preview is the same file as the full-resolution original stored on the aircraft.</li>
+<li><strong>Export the original recording.</strong> DJI documents QuickTransfer, app download, direct USB connection to a computer and card-reader methods. Use the method supported by your exact model.</li>
+<li><strong>Keep a complete copy of the card contents.</strong> Preserve neighbouring clips and the folder structure. Do not rename, re-encode or overwrite the only copy while investigating.</li>
+<li><strong>Stop if the card reports errors.</strong> If the aircraft or computer repeatedly loses the card, reports read errors or cannot copy the file consistently, avoid repeated attempts and do not format before backing up important data.</li>
+</ol>
+<p>DJI's <a href="https://support.dji.com/help/content?customId=01700006743&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">Drone Photo or Video Files Export Guide</a> describes the available export paths. It notes that certain smartphone export workflows support H.264, while H.265 footage requires a computer for export.</p>
+
+<h2>H.264 and H.265 can behave differently</h2>
+<p>DJI cameras may record H.264 or H.265 (HEVC), depending on product and settings. A smartphone app may not export every encoding through the same workflow. DJI's guide specifically directs H.265 users to a computer for some export paths.</p>
+<p>Do not assume an H.265 recording is corrupted just because a phone app cannot export or preview it. First copy the original to a computer and check playback in a player that supports the codec. A playback or transfer limitation is different from a damaged MP4 container. Changing a file extension from <code>.MP4</code> to <code>.MOV</code> does not convert the codec or repair the file.</p>
+
+<h2>Common DJI video problems</h2>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>What happened</th><th>What it may indicate</th><th>Safe next step</th></tr></thead><tbody>
+<tr><td>The video appears in DJI Fly but the downloaded file is much smaller or shorter.</td><td>The file may be a preview/cache copy, an incomplete transfer or a lower-resolution export rather than the original recording.</td><td>Locate the original in internal storage or on the aircraft microSD card and export it again using the computer/card-reader method for your model.</td></tr>
+<tr><td>QuickTransfer or app download stops before completion.</td><td>The phone may lack storage, the wireless connection may have dropped or the transfer may have been interrupted.</td><td>Do not diagnose the partial download as the original. Keep the source on the aircraft/card and make a fresh complete copy.</td></tr>
+<tr><td>The computer reports an unsupported video.</td><td>The file may use H.265 or another codec/profile that the current player does not support.</td><td>Check the codec and try a compatible desktop player before assuming the container is damaged.</td></tr>
+<tr><td>The MP4 reports a missing movie index or cannot open as a movie.</td><td>The container's <code>moov</code> metadata may be missing or unreadable even when some media data remains.</td><td>Keep the original and diagnose a separate copy. Read <a href="/moov-atom-not-found/">the moov atom error guide</a>.</td></tr>
+<tr><td>The drone or app reports a microSD-card error.</td><td>The card may be incompatible, damaged or not recognised.</td><td>Back up readable files first. DJI's card-error guidance discusses compatible cards and checking whether another device can read the card. Do not format before preserving important footage.</td></tr>
+</tbody></table></div>
+<p>DJI's official troubleshooting includes <a href="https://repair.dji.com/help/content?customId=01700006779&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">Aircraft Failure to Capture Photos/Record Videos</a>, <a href="https://repair.dji.com/help/content?customId=01700006806&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">Aircraft MicroSD Card Recognition Error</a> and <a href="https://support.dji.com/help/content?customId=01700011149&lang=en&paperDocType=ARTICLE&re=ID&spaceId=17" target="_blank" rel="noopener noreferrer">QuickTransfer troubleshooting</a>.</p>
+
+<h2>What Revora has and has not validated for DJI</h2>
+<p>Revora's browser workflow accepts MP4 and MOV files from different device sources. Its current published device-specific recovery records cover Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14 sample files. They do not include a DJI drone recording. This guide provides DJI-specific file-preservation and export guidance; it does not claim that a DJI Neo, Mini, Air, Mavic or Avata model has passed a Revora recovery test.</p>
+<p>Even where two devices create MP4 files, codec, resolution, frame rate, audio tracks, metadata and container layout can differ. A generic MP4 label does not guarantee that a particular damaged recording has a supported recovery path. See the <a href="/compatibility/">compatibility and test evidence</a>.</p>
+
+<h2>Prepare a DJI MP4 or MOV for diagnosis</h2>
+<ol>
+<li><strong>Locate the full-resolution original.</strong> Identify whether the source is aircraft internal storage or microSD, following your model's instructions.</li>
+<li><strong>Copy before troubleshooting.</strong> Make a complete copy to a computer or external drive. Preserve the card and related files.</li>
+<li><strong>Confirm the transfer finished.</strong> Compare file size and duration with the source when possible. Do not use an interrupted download as though it were the original.</li>
+<li><strong>Note recording settings.</strong> Record the drone model, resolution, frame rate, H.264/H.265 setting and what happened before the file became unreadable.</li>
+<li><strong>Diagnose a copy locally.</strong> Select the MP4/MOV in Revora's browser workspace, read the diagnosis and any reference requirement, then choose whether to attempt a supported recovery.</li>
+<li><strong>Check the output independently.</strong> Review duration, seeking, audio and playback in a compatible player. An export is not proof that every frame or metadata track is intact.</li>
+</ol>
+
+<h2>Try free local DJI video diagnosis</h2>
+<p>Revora is free and processes the selected MP4/MOV locally in your browser rather than uploading the video to a remote repair server for the repair operation. The website and its application assets still require normal network requests.</p>
+<p>Diagnosis comes before recovery. The tool inspects observable structure and recommends a supported method when it recognises one. It cannot recreate media bytes that were never written, overwritten or are unreadable because storage has failed.</p>
+<p><a class="button button--dark" href="/#repair-workspace">Diagnose a DJI MP4 or MOV with Revora</a></p>
+
+<h2>DJI video repair questions</h2>
+<h3>Does Revora repair every DJI drone model?</h3>
+<p>No DJI model-specific recovery test is currently published. Revora accepts MP4 and MOV files from different devices for diagnosis and applicable supported recovery attempts, but this is not a guarantee for every drone or recording mode.</p>
+<h3>Where are original DJI videos stored?</h3>
+<p>Depending on the product, footage may be saved to aircraft internal storage or the microSD card. DJI's export guide describes QuickTransfer, app downloads, USB connection and card-reader methods.</p>
+<h3>Why can I export H.264 to my phone but not H.265?</h3>
+<p>DJI's export guide notes that some smartphone export workflows support H.264 only and direct H.265 users to a computer. This is an export-path limitation, not proof the H.265 file is corrupt.</p>
+<h3>Can I repair a partial QuickTransfer download?</h3>
+<p>First obtain a complete copy from the aircraft or card. A partial phone download may simply be an incomplete transfer and should not replace the original for diagnosis.</p>
+<h3>Should I format a DJI microSD card if the drone reports an error?</h3>
+<p>Do not format before copying important footage. Follow the DJI card troubleshooting steps only after preserving the files that remain readable.</p>
+<h3>Are DJI videos uploaded to Revora?</h3>
+<p>The selected video is processed locally in your browser rather than uploaded to a remote repair server for repair. See the <a href="/privacy/">privacy information</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://support.dji.com/help/content?customId=01700006743&documentType=&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">DJI: Drone Photo or Video Files Export Guide</a> — original storage and export methods, with H.264/H.265 notes.</li>
+<li><a href="https://repair.dji.com/help/content?customId=01700006779&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">DJI: Aircraft Failure to Capture Photos/Record Videos</a> — storage-card and camera troubleshooting.</li>
+<li><a href="https://repair.dji.com/help/content?customId=01700006806&lang=en&paperDocType=ARTICLE&re=US&spaceId=17" target="_blank" rel="noopener noreferrer">DJI: Aircraft MicroSD Card Recognition Error</a> — card recognition and backup-first guidance.</li>
+<li><a href="https://support.dji.com/help/content?customId=01700011149&lang=en&paperDocType=ARTICLE&re=ID&spaceId=17" target="_blank" rel="noopener noreferrer">DJI: QuickTransfer troubleshooting</a> — interrupted transfers and device-storage checks.</li>
+<li><a href="/compatibility/">Revora's compatibility and test records</a> — published model-specific recovery evidence and limits.</li>
+</ul>
+<p>DJI is a trademark of SZ DJI Technology Co., Ltd. Revora is independent and is not affiliated with or endorsed by DJI. Manufacturer links are provided for technical reference only.</p>""",
+}
+PAGE_REVIEWED_DATES["/dji-video-repair/"] = "2027-01-01"
+
+
+PAGES["/dashcam-video-repair/"] = {
+    "title": "Dashcam Video Repair: Fix a Corrupted MP4 | Revora",
+    "description": "Dashcam video won't play? Preserve the memory card, prevent loop-recording overwrites and diagnose an MP4/MOV locally for free with Revora.",
+    "label": "Dashcam video recovery guide",
+    "h1": "Dashcam video won't play? Protect the original recording first.",
+    "lead": "A dashcam video that will not open may be an incomplete transfer, a damaged MP4/MOV container, a truncated recording or an unsupported export format. Because dashcams often record in loops, protecting the source card and identifying the exact clip matters before repair. Revora is a free browser-based MP4/MOV recovery tool; its published tests do not yet include a dashcam model.",
+    "content": r"""<section class="article-callout" aria-label="Dashcam recovery evidence limits"><p><strong>Compatibility boundary:</strong> Revora accepts MP4 and MOV files from different recording devices for diagnosis and applicable supported recovery attempts. No dashcam model-specific recovery result has been published. Device examples below explain storage workflows; they do not imply that every dashcam export format or recording mode is supported.</p></section>
+
+<h2>Protect the footage before loop recording overwrites it</h2>
+<p>Many dashcams record continuously to a memory card and reuse space when the card fills. Depending on camera and settings, the oldest unsaved footage may be overwritten to make room for new recordings. Event-detected or manually saved clips may be stored separately, but exact behaviour varies by model.</p>
+<ol>
+<li><strong>Stop using the camera if the footage is important.</strong> Turn off loop recording or power down the dashcam when safe. Avoid making new recordings over the section you need.</li>
+<li><strong>Use the camera's save/lock control if the clip is still available.</strong> Some models protect event recordings or allow manual saving. Follow the manual for your exact device.</li>
+<li><strong>Copy the complete card before troubleshooting.</strong> Preserve all folders, event clips, adjacent segments and metadata files. Keep the original card unchanged.</li>
+<li><strong>Do not format the card just because the camera reports an error.</strong> Back up all readable recordings first. If the card repeatedly disconnects or produces read errors, stop repeated attempts and consider specialist storage recovery.</li>
+</ol>
+<p>For example, Garmin manuals describe continuous loop recording, automatic deletion of the oldest unsaved video when storage fills, and options to save or protect important clips. This is model-specific guidance, not a rule for every dashcam: <a href="https://www8.garmin.com/manuals/webhelp/GUID-C4D79BA0-3BA1-4AD4-8E26-9B5A95FB9350/EN-US/GUID-39BB7445-FF9C-4CC2-89AF-07311CAF07C9.html" target="_blank" rel="noopener noreferrer">Garmin dashcam recording behaviour</a> and <a href="https://www8.garmin.com/manuals/webhelp/GUID-C4D79BA0-3BA1-4AD4-8E26-9B5A95FB9350/EN-US/GUID-2283AB45-7127-4FAC-9216-5C3B05AA42BE.html" target="_blank" rel="noopener noreferrer">saving a video recording</a>.</p>
+
+<h2>Check whether you have the original dashcam file</h2>
+<p>A dashcam app may show a preview or let you download an edited clip. For diagnosis, use the original file copied from the camera's memory card or internal storage whenever possible. Some models store videos in folders for event, saved, parked or unsaved footage. Other brands use different folder structures or proprietary formats.</p>
+<p>Check the file extension and actual container before selecting it. Revora's workflow is for MP4 and MOV files. Some dashcams export other containers; renaming one of those files to <code>.MP4</code> does not convert it.</p>
+<p>Keep neighbouring clips from the same time period. A dashcam may deliberately split longer recordings into smaller files. Separate segments are not automatically corrupted, and deleting adjacent clips can make it harder to reconstruct the sequence of events.</p>
+
+<h2>Common dashcam video problems</h2>
+<div class="record-table-wrap"><table class="evidence-table"><thead><tr><th>What you notice</th><th>What it may indicate</th><th>Safe next step</th></tr></thead><tbody>
+<tr><td>Important footage is missing after a drive.</td><td>The clip may not have been saved/locked, or loop recording may have overwritten unsaved footage.</td><td>Stop recording, copy the card and review event/saved/unsaved folders before creating new data.</td></tr>
+<tr><td>A clip plays but ends early or stops between files.</td><td>The camera may have created separate segments, or a transfer/file write may have been interrupted.</td><td>Preserve all neighbouring clips and verify the original file size before diagnosing.</td></tr>
+<tr><td>The app previews a clip but the downloaded video will not open.</td><td>The app may have exported a partial copy, proxy or different format from the original card recording.</td><td>Copy the original file directly from card/camera storage and compare it with the app export.</td></tr>
+<tr><td>The file reports a missing movie index or cannot open as a movie.</td><td>The MP4/MOV container metadata, including the <code>moov</code> atom, may be missing or unreadable.</td><td>Preserve the source and diagnose a separate copy. Read <a href="/moov-atom-not-found/">the moov atom error guide</a>.</td></tr>
+<tr><td>The card reports errors or copies inconsistently.</td><td>The card may be incompatible, worn or physically failing.</td><td>Stop repeated reads and preserve the source. A container repair tool cannot fix unreadable physical storage.</td></tr>
+</tbody></table></div>
+
+<h2>Use the correct file when the recording is evidence</h2>
+<p>If footage relates to a collision, insurance claim, workplace incident or other dispute, keep the original card and an untouched copy. Do not trim, re-encode, add overlays or overwrite the source before preserving it. Store a repaired export separately from the source, and document the original file name and timestamps where possible.</p>
+<p>Some dashcam systems save event clips separately from continuous-loop footage. Garmin, for example, describes event and saved folders alongside unsaved video that may be overwritten when the card fills. Other models behave differently, so refer to the camera's own manual.</p>
+
+<h2>What Revora has and has not validated for dashcams</h2>
+<p>Revora accepts MP4 and MOV files from different recording devices for diagnosis and applicable supported recovery attempts. The current published device-specific recovery tests cover Canon EOS 6D, GoPro HERO5/HERO6 and iPhone 14 samples. They do not include a dashcam model or dashcam-specific recording mode.</p>
+<p>That does not mean a dashcam MP4/MOV cannot be checked. It means no model-specific result is published. The outcome depends on the actual container, codec, file structure, recording settings and media data that remains. See the <a href="/compatibility/">compatibility and verification page</a>.</p>
+
+<h2>Prepare a dashcam MP4 or MOV for diagnosis</h2>
+<ol>
+<li><strong>Protect the memory card.</strong> Stop loop recording when safe and avoid creating footage over the incident.</li>
+<li><strong>Copy the entire card structure.</strong> Include saved/event folders, adjacent segments and companion files where available.</li>
+<li><strong>Confirm the format.</strong> Use an original MP4/MOV file, not a renamed proprietary export or app-generated preview.</li>
+<li><strong>Keep an untouched original.</strong> Make a separate working copy for diagnosis.</li>
+<li><strong>Run local diagnosis.</strong> Select the file in Revora's browser workspace, review the structural diagnosis and any reference requirement, then choose whether to attempt a supported recovery.</li>
+<li><strong>Check the result independently.</strong> Review duration, playback, timestamps and audio. A generated file does not prove that every frame or evidentiary metadata has been preserved.</li>
+</ol>
+
+<h2>Try free local dashcam video diagnosis</h2>
+<p>Revora is free to use. The selected MP4/MOV file is processed locally in your browser rather than uploaded to a remote repair server for the repair operation. The website still makes normal network requests to load pages and application assets.</p>
+<p>Diagnosis comes before recovery. The tool inspects observable structure and recommends a supported method when it recognises one. It cannot recreate video that has already been overwritten, was never written or cannot be read from a failing card.</p>
+<p><a class="button button--dark" href="/#repair-workspace">Diagnose a dashcam MP4 or MOV with Revora</a></p>
+
+<h2>Dashcam video repair questions</h2>
+<h3>Does Revora repair every dashcam?</h3>
+<p>No dashcam model-specific recovery test is currently published. Revora accepts MP4 and MOV files from different sources for diagnosis and applicable supported recovery attempts, but that is not a guarantee for every dashcam, codec or proprietary export.</p>
+<h3>Can loop recording overwrite a video I need?</h3>
+<p>On some dashcams, the oldest unsaved video is overwritten when the memory card fills. Save or lock the required clip using the camera's controls, then copy the full card before continuing to record. Check the manual for your exact model.</p>
+<h3>Why is my dashcam video split into several files?</h3>
+<p>Many cameras record in short segments as a normal storage strategy. Separate files do not automatically indicate corruption. Preserve neighbouring clips and check the camera's manual for its segment length and folder structure.</p>
+<h3>Can I repair a proprietary dashcam file by changing its extension to MP4?</h3>
+<p>No. Renaming a file does not convert its container or codec. Revora's workflow is for actual MP4/MOV files; preserve the original before using any converter.</p>
+<h3>Will repair restore footage that loop recording has overwritten?</h3>
+<p>No. If new recordings replaced the old data, a container repair cannot recreate the overwritten frames. Stop using the card and seek suitable data-recovery advice if the recording is important.</p>
+<h3>Are dashcam videos uploaded to Revora?</h3>
+<p>The selected video is processed locally in your browser rather than uploaded to a remote repair server for repair. See the <a href="/privacy/">privacy information</a>.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://www8.garmin.com/manuals/webhelp/GUID-05C32B20-1E3D-4193-88A0-507B33C3434E/EN-US/GUID-39BB7445-FF9C-4CC2-89AF-07311CAF07C9.html" target="_blank" rel="noopener noreferrer">Garmin Dash Cam Live: dashcam recording</a> — loop recording and unsaved-clip handling.</li>
+<li><a href="https://www8.garmin.com/manuals/webhelp/GUID-C4D79BA0-3BA1-4AD4-8E26-9B5A95FB9350/EN-US/GUID-2283AB45-7127-4FAC-9216-5C3B05AA42BE.html" target="_blank" rel="noopener noreferrer">Garmin Dash Cam 47/57/67W: saving a video recording</a> — protect and transfer saved event footage.</li>
+<li><a href="https://www8.garmin.com/manuals/webhelp/GUID-C4D79BA0-3BA1-4AD4-8E26-9B5A95FB9350/EN-US/GUID-39BB7445-FF9C-4CC2-89AF-07311CAF07C9.html" target="_blank" rel="noopener noreferrer">Garmin Dash Cam 47/57/67W: recording behaviour</a> — loop storage and overwriting of unsaved clips.</li>
+<li><a href="/compatibility/">Revora's compatibility and test records</a> — published device-specific recovery evidence and limits.</li>
+</ul>
+<p>Garmin is a trademark of Garmin Ltd. Revora is independent and is not affiliated with or endorsed by Garmin. These examples are model-specific and do not imply that every dashcam operates identically.</p>""",
+}
+PAGE_REVIEWED_DATES["/dashcam-video-repair/"] = "2027-01-01"
+
+
 
 
 def icon_svg() -> str:
@@ -471,6 +898,8 @@ def icon_svg() -> str:
 PUBLIC_PATHS = [
     "/", "/moov-atom-not-found/", "/recover-interrupted-recording/",
     "/reference-video/", "/reference-video/watch/", "/how-it-works/", "/compatibility/",
+    "/gopro-video-repair/", "/canon-mov-video-repair/", "/iphone-video-repair/",
+    "/dji-video-repair/", "/dashcam-video-repair/",
     "/about/", "/recovery-evidence/",
 ]
 NOINDEX_PATHS = {"/privacy/", "/terms/", "/licenses/"}
@@ -489,7 +918,7 @@ def header(path: str) -> str:
 
 
 def footer() -> str:
-    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>Free MP4/MOV video-recovery tools and guidance, grounded in documented tests and honest result reporting.</p><p class="footer-disclaimer">Recovery depends on the condition of the original recording. Test results apply only to the exact files and settings documented.</p></div><div class="footer-col"><h2>Recovery guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Formats and compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/recovery-evidence/">Recovery evidence</a><a href="/how-it-works/">How it works</a><a href="/about/">About and editorial standards</a><a href="https://github.com/shaunaukb29/video_money/issues">Report a correction ↗</a><a href="/privacy/">Privacy information</a><a href="/terms/">Terms</a><a href="/licenses/">Third-party licenses</a><a href="https://github.com/shaunaukb29/video_money">Public project repository ↗</a></div></div><div class="footer-bottom"><span>© 2026 Revora.</span><span>Independent video-recovery project · Free by design</span></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/">{icon_svg()}<span class="brand-name">Revora</span></a><p>Free MP4/MOV video-recovery tools and guidance, grounded in documented tests and honest result reporting.</p><p class="footer-disclaimer">Recovery depends on the condition of the original recording. Test results apply only to the exact files and settings documented.</p></div><div class="footer-col"><h2>Recovery guides</h2><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/gopro-video-repair/">GoPro video repair</a><a href="/canon-mov-video-repair/">Canon MOV video repair</a><a href="/dji-video-repair/">DJI video repair</a><a href="/dashcam-video-repair/">Dashcam video repair</a><a href="/iphone-video-repair/">iPhone video repair</a><a href="/reference-video/">Reference video guide</a><a href="/compatibility/">Formats and compatibility</a></div><div class="footer-col"><h2>Revora</h2><a href="/recovery-evidence/">Recovery evidence</a><a href="/how-it-works/">How it works</a><a href="/about/">About and editorial standards</a><a href="https://github.com/shaunaukb29/video_money/issues">Report a correction ↗</a><a href="/privacy/">Privacy information</a><a href="/terms/">Terms</a><a href="/licenses/">Third-party licenses</a><a href="https://github.com/shaunaukb29/video_money">Public project repository ↗</a></div></div><div class="footer-bottom"><span>© 2026 Revora.</span><span>Independent video-recovery project · Free by design</span></div></div></footer>'''
 
 
 def page_html(path: str, page: dict) -> str:
@@ -514,7 +943,7 @@ def page_html(path: str, page: dict) -> str:
     elif page.get("type") == "video-watch":
         main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/reference-video/">Reference video guide</a> <span aria-hidden="true">/</span> Watch</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p></div></section><div class="wrap"><article class="article-body" style="max-width:960px;margin:2rem auto">{content}</article></div></main>'''
     else:
-        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{content}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
+        main = f'''<main id="main"><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {escape(page['label'])}</div><span class="eyebrow">{escape(page['label'])}</span><h1>{escape(page['h1'])}</h1><p class="lead">{escape(page['lead'])}</p><div class="article-byline"><span>Maintained by the <a href="/about/">Revora project</a></span><span>Last reviewed <time datetime="{reviewed_date}">{reviewed_display_date}</time></span><a href="/about/#editorial-standards">Editorial and testing standards</a></div></div></section><div class="wrap article-layout"><article class="article-body">{content}</article><aside class="article-aside" aria-label="Explore Revora"><h2>Explore Revora</h2><a href="/recovery-evidence/">Recovery test evidence</a><a href="/moov-atom-not-found/">Moov atom not found</a><a href="/recover-interrupted-recording/">Interrupted recordings</a><a href="/gopro-video-repair/">GoPro video repair</a><a href="/reference-video/">Choosing a reference video</a><a href="/compatibility/">Formats and compatibility</a><a href="/how-it-works/">How it works</a></aside></div></main>'''
     og_image = BASE_URL + ("/assets/videos/revora-reference-video-thumbnail.jpg" if path == "/reference-video/watch/" else "/assets/og-image.png")
     og_image_width = "1280" if path == "/reference-video/watch/" else "1200"
     og_image_height = "720" if path == "/reference-video/watch/" else "630"
@@ -565,7 +994,7 @@ def page_html(path: str, page: dict) -> str:
             {"@type": "WebPage", "name": page["title"], "description": page["description"], "url": canonical, "dateModified": reviewed_date, "publisher": project_ref},
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
         ]
-        if path in {"/moov-atom-not-found/", "/recover-interrupted-recording/", "/reference-video/", "/how-it-works/", "/compatibility/", "/recovery-evidence/"}:
+        if path in {"/moov-atom-not-found/", "/recover-interrupted-recording/", "/reference-video/", "/how-it-works/", "/compatibility/", "/recovery-evidence/", "/gopro-video-repair/", "/canon-mov-video-repair/", "/iphone-video-repair/", "/dji-video-repair/", "/dashcam-video-repair/"}:
             graph.append({
                 "@type": "TechArticle",
                 "headline": page["h1"],
@@ -640,7 +1069,7 @@ def page_html(path: str, page: dict) -> str:
   <link rel="preload" href="/assets/site.css" as="style">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
-  {'<script src="/assets/weekly-experiment.js" defer></script>' if path == "/" else ""}
+  {'<script src="/assets/weekly-experiment.js" defer></script>' if path not in NOINDEX_PATHS else ""}
   {jsonld}
 </head>
 <body>{header(path)}{main}{footer()}</body>

@@ -3,18 +3,43 @@
 
   const PRODUCT = "revora";
   const VARIANT = "diagnostic_first";
+  const PAGE_PATH = window.location.pathname || "/";
+  const PAGE_SLUG = PAGE_PATH === "/" ? "homepage" : PAGE_PATH.replace(/^\\/+|\\/+$/g, "").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
   const dataLayer = (window.dataLayer = window.dataLayer || []);
   const trackedFrames = new WeakSet();
+
+  let referrerPagePath = "";
+  try {
+    const referrer = new URL(document.referrer);
+    if (referrer.origin === window.location.origin) {
+      referrerPagePath = referrer.pathname || "";
+    }
+  } catch {}
+
+  const REFERRER_SLUG = referrerPagePath
+    ? referrerPagePath === "/" ? "homepage" : referrerPagePath.replace(/^\\/+|\\/+$/g, "").replace(/[^a-z0-9]+/gi, "_").toLowerCase()
+    : "external_or_direct";
 
   function emit(name, parameters = {}) {
     dataLayer.push({
       event: PRODUCT + "_" + name,
-      experiment_id: "video_repair_homepage_split_v1",
-      experiment_variant: VARIANT,
       product: PRODUCT,
+      page_path: PAGE_PATH,
+      entry_point: PAGE_SLUG,
+      referrer_page_path: referrerPagePath,
+      referrer_entry_point: REFERRER_SLUG,
       ...parameters
     });
   }
+
+  emit("landing_page_view");
+  document.addEventListener("click", (event) => {
+    const link = event.target && event.target.closest ? event.target.closest('a[href*="#repair-workspace"]') : null;
+    if (!link) return;
+    emit("repair_cta_click", {
+      cta_destination: "/#repair-workspace"
+    });
+  }, true);
 
   function bannerKind(element) {
     const kind = Array.from(element.classList).find((name) => name.indexOf("banner-") === 0);
@@ -58,7 +83,11 @@
     if (!frameDocument || !frameDocument.getElementById("file-input")) return;
 
     trackedFrames.add(frame);
-    emit("workspace_loaded");
+    emit("workspace_loaded", {
+      workspace_path: "/",
+      experiment_id: PAGE_PATH === "/" ? "video_repair_homepage_split_v1" : undefined,
+      experiment_variant: PAGE_PATH === "/" ? VARIANT : undefined
+    });
 
     const fileInput = frameDocument.getElementById("file-input");
     const dropZone = frameDocument.getElementById("drop-zone");
