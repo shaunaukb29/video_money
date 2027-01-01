@@ -572,6 +572,7 @@ PAGES["/canon-mov-video-repair/"] = {
     "lead": "A Canon MOV recording that will not open may have an incomplete movie index, truncated media data, a transfer problem or a playback/codec mismatch. Preserve the original first. Revora is a free browser-based MP4/MOV recovery tool; its published Canon evidence covers controlled damage tests on one authentic EOS 6D H.264 MOV configuration, not every Canon camera or recording mode.",
     "content": r"""<section class="article-callout" aria-label="Canon test evidence limits">
 <p><strong>What Revora has actually tested:</strong> one authentic Canon EOS 6D MOV sample at 1920×1080, 25 fps, H.264 High, with 48 kHz PCM audio. Three controlled damage tests were run on disposable copies: missing-<code>moov</code> recovery with a different healthy EOS 6D reference clip, plus two truncated-file remux attempts without a reference. All three are classified as partial outcomes. This is evidence for those exact conditions, not a guarantee for every Canon EOS, PowerShot or Cinema EOS recording.</p>
+<p><strong>Live browser recheck — 2 January 2027:</strong> a controlled copy of <code>mvi_9112.mov</code> with its top-level <code>moov</code> atom removed was paired with the different healthy clip <code>mvi_9113.mov</code>. The browser-local reference check reported “Compatible” and matched 96.5% of the first 2 MB of media data. Recovery rebuilt three tracks into an 18.68 MB output. WebCodecs sampled 10 video frames; the result was classified as “partially recovered” and “partially validated”. This reproduces the reference-assisted case on the live site, but sampled decoding does not prove that the entire clip or every audio sample is intact.</p>
 <p>The repair tool accepts MP4 and MOV files from different device sources. A model not listed in the test matrix is not blocked from diagnosis, but its recovery outcome is not established by the EOS 6D tests. See the <a href="/compatibility/">format and test compatibility page</a>.</p>
 </section>
 
@@ -638,7 +639,7 @@ PAGES["/canon-mov-video-repair/"] = {
 </ul>
 <p>Canon is a trademark of Canon Inc. Revora is an independent project and is not affiliated with or endorsed by Canon. Manufacturer references are provided for technical context only.</p>""",
 }
-PAGE_REVIEWED_DATES["/canon-mov-video-repair/"] = "2027-01-01"
+PAGE_REVIEWED_DATES["/canon-mov-video-repair/"] = "2027-01-02"
 
 PAGES["/iphone-video-repair/"] = {
     "title": "iPhone Video Repair: Fix a Corrupted MOV or MP4 | Revora",
