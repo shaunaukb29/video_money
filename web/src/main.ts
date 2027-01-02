@@ -34,6 +34,7 @@ function sanitizeEngineMessage(msg: string): string {
     .replace(/\s*\(`footagefix\s+[^`]*`\)/gi, "")
     .replace(/\s*with\s+`footagefix\s+[^`]*`/gi, "")
     .replace(/`footagefix\s+[^`]*`/gi, "")
+    .replace(/(^|[.!?]\s+)FootageFix\b/g, "$1This tool")
     .replace(/\bFootageFix\b/g, "this tool")
     .replace(/\s{2,}/g, " ")
     .replace(/\s+\./g, ".")

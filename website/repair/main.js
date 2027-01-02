@@ -236,7 +236,7 @@ function escapeHtml(text) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function sanitizeEngineMessage(msg) {
-  const cleaned = msg.replace(/\s*\(`footagefix\s+[^`]*`\)/gi, "").replace(/\s*with\s+`footagefix\s+[^`]*`/gi, "").replace(/`footagefix\s+[^`]*`/gi, "").replace(/\bFootageFix\b/g, "this tool").replace(/\s{2,}/g, " ").replace(/\s+\./g, ".").trim();
+  const cleaned = msg.replace(/\s*\(`footagefix\s+[^`]*`\)/gi, "").replace(/\s*with\s+`footagefix\s+[^`]*`/gi, "").replace(/`footagefix\s+[^`]*`/gi, "").replace(/(^|[.!?]\s+)FootageFix\b/g, "$1This tool").replace(/\bFootageFix\b/g, "this tool").replace(/\s{2,}/g, " ").replace(/\s+\./g, ".").trim();
   return escapeHtml(cleaned);
 }
 var compatBanner = document.getElementById("compat-banner");
