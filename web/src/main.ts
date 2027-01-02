@@ -20,6 +20,27 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeEngineMessage(msg: string): string {
+  const cleaned = msg
+    .replace(/\s*\(`footagefix\s+[^`]*`\)/gi, "")
+    .replace(/\s*with\s+`footagefix\s+[^`]*`/gi, "")
+    .replace(/`footagefix\s+[^`]*`/gi, "")
+    .replace(/\bFootageFix\b/g, "this tool")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+\./g, ".")
+    .trim();
+  return escapeHtml(cleaned);
+}
+
 const compatBanner = document.getElementById("compat-banner") as HTMLDivElement;
 const dropZone = document.getElementById("drop-zone") as HTMLDivElement;
 const fileInput = document.getElementById("file-input") as HTMLInputElement;
@@ -51,6 +72,9 @@ interface RefCandidate {
   status: string;
   coveragePct: number;
   reason: string;
+  codec?: string | null;
+  resolution?: string | null;
+  fps?: number | null;
 }
 let refCandidates: RefCandidate[] = [];
 let selectedRefPath: string | null = null;
@@ -397,7 +421,7 @@ async function handleFileSelected(file: File): Promise<void> {
     if (myGen !== workerGeneration) return;
 
     setJobState("diagnosing");
-    stageText.textContent = "Loading FootageFix WebAssembly engine...";
+    stageText.textContent = "Loading WebAssembly repair engine...";
     await callWorker("INITIALIZE");
     if (myGen !== workerGeneration) return;
     stageText.textContent = "Analysing recording...";
@@ -412,17 +436,18 @@ async function handleFileSelected(file: File): Promise<void> {
     metaFormat.textContent = (diag.format || "unknown").toUpperCase();
     metaStrategy.textContent = diag.recommended_strategy || "None";
 
+    const safeProblem = sanitizeEngineMessage(diag.detected_problem || "");
     if (diag.status === "healthy") {
-      setBanner(diagBanner, "ok", `<strong>Healthy:</strong> ${diag.detected_problem}`);
+      setBanner(diagBanner, "ok", `<strong>Healthy:</strong> ${safeProblem}`);
       btnRepair.disabled = true;
       setJobState("ready");
     } else if (diag.status === "repairable") {
       setBanner(
         diagBanner,
         "info",
-        `<strong>What we detected:</strong> ${diag.detected_problem}` +
+        `<strong>What we detected:</strong> ${safeProblem}` +
           `<br><strong>Confidence:</strong> Confirmed structural issue` +
-          `<br><strong>Recommended method:</strong> ${diag.recommended_strategy} (no reference required)` +
+          `<br><strong>Recommended method:</strong> ${escapeHtml(String(diag.recommended_strategy || ""))} (no reference required)` +
           `<br><strong>What may be lost:</strong> Frames past the end of a truncated file cannot be recovered.`
       );
       btnRepair.disabled = false;
@@ -431,7 +456,7 @@ async function handleFileSelected(file: File): Promise<void> {
       setBanner(
         diagBanner,
         "warn",
-        `<strong>What we detected:</strong> ${diag.detected_problem}` +
+        `<strong>What we detected:</strong> ${safeProblem}` +
           `<br><strong>Confidence:</strong> Confirmed structural issue` +
           `<br><strong>Recommended method:</strong> generic_scan (tries built-in camera profiles first, or uses your selected healthy reference)` +
           `<br><strong>Reference:</strong> Optional if a built-in camera profile matches; otherwise required.` +
@@ -441,7 +466,7 @@ async function handleFileSelected(file: File): Promise<void> {
       btnRepair.disabled = false;
       setJobState("ready");
     } else {
-      setBanner(diagBanner, "err", `<strong>Unsupported:</strong> ${diag.detected_problem}`);
+      setBanner(diagBanner, "err", `<strong>Unsupported:</strong> ${safeProblem}`);
       btnRepair.disabled = true;
       setJobState("failed");
     }
@@ -531,16 +556,19 @@ async function runRecovery(): Promise<void> {
       }
       setJobState("failed");
       btnRepair.disabled = false;
-      setBanner(recoveryBanner, "err", `<strong>Recovery failed:</strong> ${rep.error || "Unknown error"}`);
+      setBanner(recoveryBanner, "err", `<strong>Recovery failed:</strong> ${sanitizeEngineMessage(rep.error || "Unknown error")}`);
       return;
     }
 
     const recLabel = rep.partial ? "Partially recovered" : "Recovered";
+    const safeWarnings = Array.isArray(rep.warnings)
+      ? rep.warnings.map((w: string) => sanitizeEngineMessage(w)).join(" ")
+      : "";
     setBanner(
       recoveryBanner,
       rep.partial ? "warn" : "ok",
-      `<strong>Recovery: ${recLabel}</strong> (${rep.strategy_used}, ${formatBytes(rep.output_bytes)})` +
-        (rep.warnings?.length ? `<br>${rep.warnings.join(" ")}` : "")
+      `<strong>Recovery: ${recLabel}</strong> (${escapeHtml(String(rep.strategy_used || ""))}, ${formatBytes(rep.output_bytes)})` +
+        (safeWarnings ? `<br>${safeWarnings}` : "")
     );
 
     setJobState("verifying");
@@ -561,10 +589,14 @@ async function runRecovery(): Promise<void> {
         : ver.status === "inconclusive"
         ? "info"
         : "err";
+    const refFpsNote =
+      rep.strategy_used === "generic_scan" && (selectedRefPath || hasReferenceInOpfs)
+        ? `<br><strong>Check playback speed:</strong> Frame rate cannot be verified from a missing-index bitstream alone. Confirm the exported duration and speed match your original recording.`
+        : "";
     setBanner(
       verifyBanner,
       vKind,
-      `<strong>Verification: ${ver.status.replace("_", " ")}</strong> (coverage: ${ver.coverage}, decoded frames: ${ver.decodedVideoFrames})<br>${ver.explanation}`
+      `<strong>Verification: ${escapeHtml(String(ver.status).replace("_", " "))}</strong> (coverage: ${escapeHtml(String(ver.coverage))}, decoded frames: ${ver.decodedVideoFrames})<br>${escapeHtml(String(ver.explanation))}${refFpsNote}`
     );
 
     if (ver.status !== "invalid_output" && rep.output_bytes > 0) {
@@ -662,7 +694,16 @@ function renderRefCandidates(): void {
     row.style.cssText = "padding:0.45rem 0.6rem;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem";
     const info = document.createElement("div");
     const badge = c.status === "compatible" ? "Compatible" : c.status === "potentially_compatible" ? "Potentially compatible" : c.status === "incompatible" ? "Incompatible" : "Unable to determine";
-    info.innerHTML = `<strong>${c.name}</strong> (${formatBytes(c.size)}) — <em>${badge}</em><br><span style="color:#475569">${c.reason}</span>`;
+    const metaParts: string[] = [];
+    if (c.codec) metaParts.push(c.codec);
+    if (c.resolution) metaParts.push(c.resolution);
+    if (typeof c.fps === "number" && c.fps > 0) metaParts.push(`${c.fps} fps`);
+    const metaLabel = metaParts.length ? ` · ${escapeHtml(metaParts.join(" · "))}` : "";
+    const fpsCaveat =
+      c.status === "compatible" || c.status === "potentially_compatible"
+        ? `<br><span style="color:#b45309">Note: Probe checks bitstream data only — confirm the reference frame rate matches your original recording (mismatched fps can play at the wrong speed).</span>`
+        : "";
+    info.innerHTML = `<strong>${escapeHtml(c.name)}</strong> (${formatBytes(c.size)})${metaLabel} — <em>${badge}</em><br><span style="color:#475569">${escapeHtml(c.reason)}</span>${fpsCaveat}`;
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;gap:0.35rem;flex-shrink:0";
     const useBtn = document.createElement("button");
@@ -721,6 +762,9 @@ refInput.addEventListener("change", async () => {
       status: check.status || "unable_to_determine",
       coveragePct: check.coverage_pct || 0,
       reason: check.reason || "",
+      codec: check.codec ?? null,
+      resolution: check.resolution ?? null,
+      fps: typeof check.fps === "number" ? check.fps : null,
     };
     refCandidates.push(cand);
     if (!selectedRefPath && (cand.status === "compatible" || cand.status === "potentially_compatible")) {

@@ -232,6 +232,13 @@ function formatBytes(bytes) {
   if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
 }
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function sanitizeEngineMessage(msg) {
+  const cleaned = msg.replace(/\s*\(`footagefix\s+[^`]*`\)/gi, "").replace(/\s*with\s+`footagefix\s+[^`]*`/gi, "").replace(/`footagefix\s+[^`]*`/gi, "").replace(/\bFootageFix\b/g, "this tool").replace(/\s{2,}/g, " ").replace(/\s+\./g, ".").trim();
+  return escapeHtml(cleaned);
+}
 var compatBanner = document.getElementById("compat-banner");
 var dropZone = document.getElementById("drop-zone");
 var fileInput = document.getElementById("file-input");
@@ -554,7 +561,7 @@ async function handleFileSelected(file) {
     importAbort = null;
     if (myGen !== workerGeneration) return;
     setJobState("diagnosing");
-    stageText.textContent = "Loading FootageFix WebAssembly engine...";
+    stageText.textContent = "Loading WebAssembly repair engine...";
     await callWorker("INITIALIZE");
     if (myGen !== workerGeneration) return;
     stageText.textContent = "Analysing recording...";
@@ -567,15 +574,16 @@ async function handleFileSelected(file) {
     progressWrap.style.display = "none";
     metaFormat.textContent = (diag.format || "unknown").toUpperCase();
     metaStrategy.textContent = diag.recommended_strategy || "None";
+    const safeProblem = sanitizeEngineMessage(diag.detected_problem || "");
     if (diag.status === "healthy") {
-      setBanner(diagBanner, "ok", `<strong>Healthy:</strong> ${diag.detected_problem}`);
+      setBanner(diagBanner, "ok", `<strong>Healthy:</strong> ${safeProblem}`);
       btnRepair.disabled = true;
       setJobState("ready");
     } else if (diag.status === "repairable") {
       setBanner(
         diagBanner,
         "info",
-        `<strong>What we detected:</strong> ${diag.detected_problem}<br><strong>Confidence:</strong> Confirmed structural issue<br><strong>Recommended method:</strong> ${diag.recommended_strategy} (no reference required)<br><strong>What may be lost:</strong> Frames past the end of a truncated file cannot be recovered.`
+        `<strong>What we detected:</strong> ${safeProblem}<br><strong>Confidence:</strong> Confirmed structural issue<br><strong>Recommended method:</strong> ${escapeHtml(String(diag.recommended_strategy || ""))} (no reference required)<br><strong>What may be lost:</strong> Frames past the end of a truncated file cannot be recovered.`
       );
       btnRepair.disabled = false;
       setJobState("ready");
@@ -583,13 +591,13 @@ async function handleFileSelected(file) {
       setBanner(
         diagBanner,
         "warn",
-        `<strong>What we detected:</strong> ${diag.detected_problem}<br><strong>Confidence:</strong> Confirmed structural issue<br><strong>Recommended method:</strong> generic_scan (tries built-in camera profiles first, or uses your selected healthy reference)<br><strong>Reference:</strong> Optional if a built-in camera profile matches; otherwise required.<br><strong>What may be lost:</strong> Variable frame timing or minor metadata boxes.`
+        `<strong>What we detected:</strong> ${safeProblem}<br><strong>Confidence:</strong> Confirmed structural issue<br><strong>Recommended method:</strong> generic_scan (tries built-in camera profiles first, or uses your selected healthy reference)<br><strong>Reference:</strong> Optional if a built-in camera profile matches; otherwise required.<br><strong>What may be lost:</strong> Variable frame timing or minor metadata boxes.`
       );
       refWrap.style.display = "block";
       btnRepair.disabled = false;
       setJobState("ready");
     } else {
-      setBanner(diagBanner, "err", `<strong>Unsupported:</strong> ${diag.detected_problem}`);
+      setBanner(diagBanner, "err", `<strong>Unsupported:</strong> ${safeProblem}`);
       btnRepair.disabled = true;
       setJobState("failed");
     }
@@ -675,14 +683,15 @@ async function runRecovery() {
       }
       setJobState("failed");
       btnRepair.disabled = false;
-      setBanner(recoveryBanner, "err", `<strong>Recovery failed:</strong> ${rep.error || "Unknown error"}`);
+      setBanner(recoveryBanner, "err", `<strong>Recovery failed:</strong> ${sanitizeEngineMessage(rep.error || "Unknown error")}`);
       return;
     }
     const recLabel = rep.partial ? "Partially recovered" : "Recovered";
+    const safeWarnings = Array.isArray(rep.warnings) ? rep.warnings.map((w) => sanitizeEngineMessage(w)).join(" ") : "";
     setBanner(
       recoveryBanner,
       rep.partial ? "warn" : "ok",
-      `<strong>Recovery: ${recLabel}</strong> (${rep.strategy_used}, ${formatBytes(rep.output_bytes)})` + (rep.warnings?.length ? `<br>${rep.warnings.join(" ")}` : "")
+      `<strong>Recovery: ${recLabel}</strong> (${escapeHtml(String(rep.strategy_used || ""))}, ${formatBytes(rep.output_bytes)})` + (safeWarnings ? `<br>${safeWarnings}` : "")
     );
     setJobState("verifying");
     stageText.textContent = "Verifying output with WebCodecs...";
@@ -694,10 +703,11 @@ async function runRecovery() {
     if (myGen !== workerGeneration) return;
     progressWrap.style.display = "none";
     const vKind = ver.status === "fully_validated" ? "ok" : ver.status === "partially_validated" ? "warn" : ver.status === "inconclusive" ? "info" : "err";
+    const refFpsNote = rep.strategy_used === "generic_scan" && (selectedRefPath || hasReferenceInOpfs) ? `<br><strong>Check playback speed:</strong> Frame rate cannot be verified from a missing-index bitstream alone. Confirm the exported duration and speed match your original recording.` : "";
     setBanner(
       verifyBanner,
       vKind,
-      `<strong>Verification: ${ver.status.replace("_", " ")}</strong> (coverage: ${ver.coverage}, decoded frames: ${ver.decodedVideoFrames})<br>${ver.explanation}`
+      `<strong>Verification: ${escapeHtml(String(ver.status).replace("_", " "))}</strong> (coverage: ${escapeHtml(String(ver.coverage))}, decoded frames: ${ver.decodedVideoFrames})<br>${escapeHtml(String(ver.explanation))}${refFpsNote}`
     );
     if (ver.status !== "invalid_output" && rep.output_bytes > 0) {
       hasValidOutput = true;
@@ -789,7 +799,13 @@ function renderRefCandidates() {
     row.style.cssText = "padding:0.45rem 0.6rem;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem";
     const info = document.createElement("div");
     const badge = c.status === "compatible" ? "Compatible" : c.status === "potentially_compatible" ? "Potentially compatible" : c.status === "incompatible" ? "Incompatible" : "Unable to determine";
-    info.innerHTML = `<strong>${c.name}</strong> (${formatBytes(c.size)}) \u2014 <em>${badge}</em><br><span style="color:#475569">${c.reason}</span>`;
+    const metaParts = [];
+    if (c.codec) metaParts.push(c.codec);
+    if (c.resolution) metaParts.push(c.resolution);
+    if (typeof c.fps === "number" && c.fps > 0) metaParts.push(`${c.fps} fps`);
+    const metaLabel = metaParts.length ? ` \xB7 ${escapeHtml(metaParts.join(" \xB7 "))}` : "";
+    const fpsCaveat = c.status === "compatible" || c.status === "potentially_compatible" ? `<br><span style="color:#b45309">Note: Probe checks bitstream data only \u2014 confirm the reference frame rate matches your original recording (mismatched fps can play at the wrong speed).</span>` : "";
+    info.innerHTML = `<strong>${escapeHtml(c.name)}</strong> (${formatBytes(c.size)})${metaLabel} \u2014 <em>${badge}</em><br><span style="color:#475569">${escapeHtml(c.reason)}</span>${fpsCaveat}`;
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;gap:0.35rem;flex-shrink:0";
     const useBtn = document.createElement("button");
@@ -845,7 +861,10 @@ refInput.addEventListener("change", async () => {
       opfsPath: destPath,
       status: check.status || "unable_to_determine",
       coveragePct: check.coverage_pct || 0,
-      reason: check.reason || ""
+      reason: check.reason || "",
+      codec: check.codec ?? null,
+      resolution: check.resolution ?? null,
+      fps: typeof check.fps === "number" ? check.fps : null
     };
     refCandidates.push(cand);
     if (!selectedRefPath && (cand.status === "compatible" || cand.status === "potentially_compatible")) {
