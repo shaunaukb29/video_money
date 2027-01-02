@@ -67,7 +67,7 @@
       <div id="diag-banner" class="banner" style="display:none" aria-live="polite"></div>
       <div id="ref-wrap" class="banner banner-info" style="display:none">
         <div><strong>Optional reference recordings (up to 3 candidates):</strong></div>
-        <div style="font-size:0.88rem;margin:0.25rem 0 0.5rem">You can try recovery using built-in camera profiles first, or add up to 3 healthy MP4/MOV clips from the same camera to check compatibility locally.</div>
+        <div style="font-size:0.88rem;margin:0.25rem 0 0.5rem">You can try recovery using built-in camera profiles first, or add up to 3 healthy MP4/MOV clips from the same camera to check compatibility locally. Match the exact frame rate (for example, 24 fps vs 30 fps) — a mismatched frame rate can still decode cleanly while playing at the wrong speed.</div>
         <input id="ref-input" type="file" multiple accept=".mp4,.mov,video/mp4,video/quicktime" />
         <div id="ref-status" class="stage-text" aria-live="polite"></div>
         <div id="ref-candidates" style="margin-top:0.5rem;display:grid;gap:0.4rem"></div>
@@ -81,7 +81,7 @@
       <h2>How it works</h2>
       <ol>
         <li><strong>Local import (OPFS):</strong> Your selected video is copied in bounded chunks into your browser's Origin Private File System. Nothing is uploaded.</li>
-        <li><strong>Diagnosis (FootageFix WASM):</strong> A Dedicated Web Worker inspects the container structure (`ftyp`, `moov`, `mdat`) to identify truncation or missing indexes.</li>
+        <li><strong>Diagnosis (WebAssembly):</strong> A Dedicated Web Worker inspects the container structure (`ftyp`, `moov`, `mdat`) to identify truncation or missing indexes.</li>
         <li><strong>Recovery &amp; Independent Verification:</strong> Supported truncated MP4/MOV files are rebuilt using `remux`, and sampled frames are decoded locally with WebCodecs.</li>
       </ol>
     </section>
@@ -119,7 +119,7 @@
   </main>
 
   <footer class="site-footer container">
-    Free Online Video Repair • Powered by FootageFix WebAssembly &amp; OPFS
+    Free Online Video Repair • Powered by WebAssembly &amp; OPFS
   </footer>
 
   <script type="module" src="./main.js"></script>
